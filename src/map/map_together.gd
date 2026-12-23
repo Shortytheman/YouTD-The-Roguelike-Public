@@ -30,7 +30,7 @@ const LAP_STEP: int = 7
 # Road from where creeps spawn to the spiral
 const ENTRY_LENGTH: int = 9
 # Plateau around everything, in cells
-const MARGIN: int = 30
+const MARGIN: int = 70
 # Build area also this many cells outside the spiral
 const OUTER_BUILD_BAND: int = 3
 

@@ -211,9 +211,9 @@ func _make_classic_card(card_size: Vector2, clickable: bool) -> PanelContainer:
 	vbox.add_child(name_label)
 
 	var preview: TextureRect = TextureRect.new()
-	preview.texture = load("res://resources/icons/hud/research_elements.tres")
+	preview.texture = MapPreview.get_texture(-1)
 	preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	preview.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vbox.add_child(preview)
@@ -253,7 +253,7 @@ func _make_card(map_index: int, card_size: Vector2, clickable: bool) -> PanelCon
 	var preview: TextureRect = TextureRect.new()
 	preview.texture = MapPreview.get_texture(map_index)
 	preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	preview.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vbox.add_child(preview)

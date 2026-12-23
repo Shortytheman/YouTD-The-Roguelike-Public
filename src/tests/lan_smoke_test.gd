@@ -940,7 +940,7 @@ func _run_item_drag_test():
 #	NOTE: wait until the tower is hovered, hovering is found by
 #	physics picking a few frames after the mouse moves
 	await _send_mouse(get_tower_screen_pos.call(), null)
-	for i in range(30):
+	for i in range(180):
 		if game_scene._select_unit.get_hovered_unit() == tower:
 			break
 		await get_tree().physics_frame
@@ -3458,9 +3458,9 @@ func _run_map_screenshots():
 #	Close-ups of the prop scenes (camps, graveyard, ruins)
 	var map_props: MapProps = game_scene.find_children("MapProps", "MapProps", true, false).front() if !game_scene.find_children("MapProps", "MapProps", true, false).is_empty() else null
 	if map_props != null:
-		_log("prop scenes placed: %d of %d" % [map_props._scene_centers.size(), MapProps.SCENES.size()])
-		for i in range(map_props._scene_centers.size()):
-			camera.position = map_props._scene_centers[i]
+		_log("places on the map: %s" % [map_props._places.map(func(place): return place[0])])
+		for i in range(map_props._places.size()):
+			camera.position = map_props._places[i][1]
 			await get_tree().create_timer(0.5).timeout
 			await _save_screenshot(_screenshot_base + "_scene%d.png" % (i + 1))
 
@@ -4263,6 +4263,7 @@ func _run_banner_test():
 		await _save_screenshot(OS.get_user_data_dir().path_join("test_zoom_out_map%d.png" % _map_index))
 
 	var map_props: MapProps = _find_node_of_type(game_scene, MapProps)
+	await _check_props_off_build_area(game_scene, map_props)
 	var banner_texture: Texture2D = map_props._props["banner"]["texture"]
 	var banner_list: Array = map_props.get_children().filter(func(node) -> bool: return node is Sprite2D && node.texture == banner_texture)
 	_log("map %d: %d banners" % [_map_index, banner_list.size()])
@@ -6387,3 +6388,31 @@ func _ux_panels(game_scene: GameScene):
 	await get_tree().create_timer(0.5).timeout
 	await _ux_shot("run_end")
 	end_panel.queue_free()
+
+
+# Trees, houses and the like never stand on the two lanes next
+# to the road or cover them, and make way for towers elsewhere
+func _check_props_off_build_area(game_scene: GameScene, map_props: MapProps):
+	var on_build_area: Array = []
+	var sprites: Array = map_props._wild_layer.get_children() + map_props._build_layer.get_children()
+	for sprite in sprites:
+		var rect: Rect2 = sprite.get_global_transform() * sprite.get_rect()
+		for i in range(5):
+			for j in range(5):
+				var point: Vector2 = rect.position + rect.size * Vector2(0.08 + i * 0.21, 0.05 + j * 0.225)
+				if map_props._road_distance.get(map_props._tile_map.local_to_map(point), 1000) <= 2:
+					on_build_area.append([sprite.texture.resource_path.get_file(), sprite.position.round()])
+	_check("scenery: %d props, %d points of them on the lanes next to the road %s" % [sprites.size(), on_build_area.size(), on_build_area.slice(0, 3)], sprites.size() > 100 && on_build_area.is_empty())
+
+	if map_props._build_layer.get_child_count() == 0:
+		_log("scenery: no props on ground that can be built on")
+		return
+	var in_way: Sprite2D = map_props._build_layer.get_child(0)
+	var count: int = map_props._build_layer.get_child_count()
+	map_props.set_building(true)
+	await get_tree().create_timer(0.4).timeout
+	_check("scenery: see-through while placing (%.2f)" % map_props._build_layer.modulate.a, map_props._build_layer.modulate.a < 0.5)
+	map_props.set_building(false)
+	map_props.clear_for_tower(in_way.position)
+	await get_tree().create_timer(0.8).timeout
+	_check("scenery: %d of %d props made way for a tower" % [count - map_props._build_layer.get_child_count(), count], !is_instance_valid(in_way) && map_props._build_layer.get_child_count() > count - 30 && map_props._build_layer.modulate.a > 0.95)

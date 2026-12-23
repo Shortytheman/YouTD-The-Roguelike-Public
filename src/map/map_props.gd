@@ -1,16 +1,25 @@
 class_name MapProps extends Node2D
 
 
-# Places props on the map to make it feel lived in (see
-# data/map_props.json):
-# - scenes on plateau tops which aren't build areas: camps
-#   with buildings around a bonfire, a graveyard, ruins and
-#   groves, each laid out by hand in SCENES
-# - a few lone trees and rocks on plateau tops
-# - props at the foot of the walls, torches and the like hung
-#   up on the wall face ("raise")
-# - a little flat clutter on open road, under the creeps
+# Builds the land around the roads, from the map's theme in
+# MapScenery and the props in data/map_props.json:
+# - stone near the roads where the towers stand, natural ground
+#   further away (painted by MapPainter from the images made
+#   here)
+# - places laid out by hand on their own clearings, with
+#   footpaths between them
+# - woods and undergrowth around those, small things on open
+#   ground
+# - torches spread evenly along every wall, banners and the like
+#   halfway between them, webs in the corners
+# - small heaps of things on the road, under the creeps
 # Props with a "light" get a flickering glow.
+#
+# Nothing stands on the lanes next to the road, where players
+# build, or covers them. Further away the paving fades into
+# natural ground. Towers can be built there too in some maps:
+# props there turn see-through while placing a tower and make
+# way for it once it's built.
 #
 # Placement uses a fixed seed, so the map looks the same in
 # every game and for every player.
@@ -22,64 +31,123 @@ const PROPS_DIR: String = "res://art/map/props"
 const SEED: int = 20261017
 # Screen height of a plateau above the road, see MapPainter
 const PLATEAU_HEIGHT: float = 128.0
-# A wall prop stands this close to the foot of a wall
-const WALL_FOOT_RANGE: float = 28.0
-# Free space kept between props
-const SPACING: float = 12.0
-# How many loose props: one per this many road cells
-const ROAD_CELLS_PER_PROP: int = 150
-const ROAD_CELLS_PER_WALL_PROP: int = 120
-const LONE_PROP_COUNT: int = 6
-const LONE_PROPS: Array[String] = ["dead_tree", "dark_tree", "boulder", "rocks", "stump", "hollow_log"]
-# The same loose prop is never closer than this to itself
-const SAME_PROP_DISTANCE: float = 700.0
-# Scenes are at least this far apart
-const SCENE_DISTANCE: float = 1800.0
-const ATTEMPTS_PER_PROP: int = 25
-const ATTEMPTS_PER_SCENE: int = 400
 const LIGHT_ALPHA: float = 0.45
-# Torches along every lane, at these points of its path
-# (before the lanes meet)
-const LANE_TORCH: String = "torch"
-const LANE_TORCH_FRACTIONS: Array[float] = [0.08, 0.22, 0.36]
-const TORCH_SEARCH_RADIUS: int = 700
-# Torches along the Build together spiral
-const SPIRAL_TORCH_COUNT: int = 10
 # All props this much bigger than their size in props.json
 const SIZE_SCALE: float = 1.4
 
-# Each scene is a list of [prop, offset from the scene's
-# middle in screen pixels]. Props further down on screen
-# (bigger y) are in front.
-const SCENES: Array = [
-#	Camps around a bonfire
-	[["campfire", Vector2(0, 0)], ["goblin_hut", Vector2(-260, -110)], ["tent", Vector2(250, -100)], ["firewood", Vector2(-120, 70)], ["weapon_rack", Vector2(150, 80)], ["skull_pole", Vector2(-330, 60)]],
-	[["campfire", Vector2(0, 0)], ["tent", Vector2(-250, -100)], ["ruined_hut", Vector2(260, -120)], ["cooking_pot", Vector2(120, 70)], ["haystack", Vector2(-170, 90)], ["signpost", Vector2(300, 60)]],
-	[["brazier", Vector2(0, 0)], ["goblin_hut", Vector2(-250, -100)], ["watchtower", Vector2(240, -140)], ["crates", Vector2(-140, 80)], ["barrel", Vector2(-60, 110)], ["anvil", Vector2(140, 80)], ["palisade", Vector2(-450, -20)]],
-#	Graveyard
-	[["statue", Vector2(0, -110)], ["gravestones", Vector2(-100, 0)], ["gravestones", Vector2(110, -20)], ["dead_tree", Vector2(230, 50)], ["altar", Vector2(-220, 70)]],
-#	Ruins
-	[["archway", Vector2(0, -60)], ["fallen_pillar", Vector2(-200, 50)], ["obelisk", Vector2(230, -40)], ["rocks", Vector2(110, 90)], ["ferns", Vector2(-90, 110)]],
-#	Groves
-	[["dark_tree", Vector2(0, -40)], ["dead_tree", Vector2(-200, 30)], ["stump", Vector2(170, 50)], ["glow_mushrooms", Vector2(60, 100)], ["boulder", Vector2(-80, 110)]],
-	[["dead_tree", Vector2(0, 0)], ["hollow_log", Vector2(-190, 60)], ["thorn_bush", Vector2(170, 40)], ["crystals", Vector2(40, 110)]],
-]
+# What a plateau cell is
+enum Zone {
+#	The lanes players build on. No props but flat ones.
+	STONE,
+#	Natural ground
+	WILD,
+}
+# Lanes next to the road, one cell is one tower wide
+const STONE_CELLS: int = 2
+# How paved the ground is by cells from the road, soft from
+# stone to nature
+const PAVED_AMOUNTS: Array[float] = [1.0, 1.0, 1.0, 0.78, 0.56, 0.38, 0.22, 0.1]
+# Trees only stand this far from the road, and get thicker up to
+# the second distance
+const WOODS_START: float = 3.0
+const WOODS_FULL: float = 9.0
+# Props on ground which can be built on, while placing a tower
+const BUILDING_ALPHA: float = 0.35
+const CLEAR_TIME: float = 0.4
+# Props are placed this far outside of what the camera shows
+const VIEW_MARGIN: float = 450.0
+
+# One place per this many cells of natural ground
+const CELLS_PER_PLACE: int = 190
+const MAX_PLACES: int = 14
+const PLACE_CANDIDATES: int = 260
+const PLACE_DISTANCE: float = 1350.0
+const PLACE_MIN_DISTANCE: float = 1150.0
+# So many places of one kind in a map, each layout as often as
+# the map's list has it
+const MAX_OF_KIND: int = 3
+# Small things of a place which are sometimes missing. All the
+# rest has to be there, half a pair looks like a mistake.
+const MISSING_CHANCE: float = 0.3
+const LOOSE: Array[String] = ["cobblestones", "rubble", "bones", "grass_tuft", "ferns", "bush", "weeds", "mushrooms_small", "flowers", "barrel", "crates", "grain_sack", "broken_wheel", "helmet", "arrows", "broken_sword", "broken_shield", "thorn_bush", "stump"]
+# Turned to the middle of their place
+const FACING: Array[String] = ["gargoyle"]
+# Footpaths join places closer than this
+const PATH_MAX_LENGTH: float = 4200.0
+# Texels of the bare ground image per cell
+const DIRT_SCALE: int = 4
+
+const TORCH: String = "torch"
+const BANNER: String = "banner"
+# From a torch, in cells
+const BANNER_DISTANCE: float = 1.0
+# One torch in so many has banners
+const BANNER_TORCHES: int = 3
+# Between two torches
+const BARE_CHANCE: float = 0.4
+const WEBS: Array[String] = ["cobweb_spider", "web_strands"]
+# Cells of wall per torch
+const CELLS_PER_TORCH: float = 6.5
+# Nothing hangs closer than this to the end of a wall, in cells
+const WALL_END_MARGIN: float = 0.7
+const ROAD_CELLS_PER_HEAP: int = 45
+const SWAYING: Array[String] = ["dark_tree", "dead_tree", "leafy_tree", "autumn_tree", "pine_tall", "pine_small", "bush", "ferns", "thorn_bush", "weeds", "grass_tuft", "flowers", "reeds"]
+# Trees take much less ground than their crowns are wide
+const TREES: Array[String] = ["dark_tree", "dead_tree", "leafy_tree", "autumn_tree", "pine_tall", "pine_small"]
+# Green things that take the color of dead land
+const PLANTS: Array[String] = ["bush", "grass_tuft", "boulder", "ferns", "thorn_bush", "weeds"]
+# A round shadow doesn't suit these
+const NO_SHADOW: Array[String] = ["pond", "broken_wall", "broken_corner", "fence", "palisade", "archway"]
+const LAMP: String = "lamp_post"
+const LAMP_DISTANCE: float = 900.0
+const SWAY_SHADER: Shader = preload("res://src/map/map_sway.gdshader")
 
 var _tile_map: TileMap
+var _theme: Dictionary = {}
 var _top_cells: Dictionary = {}
 var _road_cells: Dictionary = {}
 var _build_cells: Dictionary = {}
+# Plateau cell -> Zone, and -> cells to the nearest road
+var _zones: Dictionary = {}
+var _road_distance: Dictionary = {}
+# Natural ground in and around the camera's area
+var _land: Array[Vector2i] = []
+var _view: Rect2
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
-var _placed_rects: Array[Rect2] = []
-# Prop name -> positions where it was placed
-var _placed_positions: Dictionary = {}
-var _scene_centers: Array[Vector2] = []
+# Feet of the placed props by grid square: [pos, radius]
+var _feet: Dictionary = {}
+var _wall_rects: Array[Rect2] = []
+var _lamps: Array[Vector2] = []
+# Areas on screen of places and lamps, nothing grows in front of
+# them: [rect, y of the feet]
+var _keep_visible: Array = []
+# [name, center] of each place
+var _places: Array = []
 var _props: Dictionary = {}
 var _lights: Array = []
 var _time: float = 0.0
+var _dirt: Image
+var _dirt_origin: Vector2i
+
+var _wild_layer: Node2D
+# Props in the way of a tower far from the road
+var _build_layer: Node2D
+var _shadows: PropShadows
+var _sway_material: ShaderMaterial
 
 static var _shadow_texture: Texture2D = null
 static var _glow_texture: Texture2D = null
+
+
+# All shadows in one node, they all have the same picture
+class PropShadows extends Node2D:
+	var texture: Texture2D
+#	Sprite -> its shadow's Rect2
+	var rects: Dictionary = {}
+
+	func _draw():
+		for sprite in rects:
+			draw_texture_rect(texture, rects[sprite], false)
 
 
 # Adds props to the map. Does nothing if the prop art isn't
@@ -104,36 +172,63 @@ func _process(delta: float):
 		glow.modulate.a = LIGHT_ALPHA * flicker
 
 
+#########################
+###       Public      ###
+#########################
+
+# Shows the ground behind the props while placing a tower
+func set_building(value: bool):
+	var tween: Tween = create_tween()
+	tween.tween_property(_build_layer, "modulate:a", BUILDING_ALPHA if value else 1.0, 0.2)
+
+
+# Removes the props where a tower now stands, and those in front
+# of it. pos is the middle of the tower's tile.
+func clear_for_tower(pos: Vector2):
+	var tower_rect: Rect2 = Rect2(pos - Vector2(100, 190), Vector2(200, 230))
+	for sprite in _build_layer.get_children():
+		if sprite.has_meta("cleared"):
+			continue
+		var is_on_tile: bool = _ground_distance(sprite.position, pos) < 150.0 + sprite.get_meta("foot")
+		var is_in_front: bool = sprite.position.y > pos.y && tower_rect.intersects(sprite.get_transform() * sprite.get_rect())
+		if !is_on_tile && !is_in_front:
+			continue
+		sprite.set_meta("cleared", true)
+		_shadows.rects.erase(sprite)
+		_shadows.queue_redraw()
+		_lights = _lights.filter(func(light: Array) -> bool: return light[0].get_parent() != sprite)
+		var tween: Tween = sprite.create_tween()
+		tween.tween_property(sprite, "modulate:a", 0.0, CLEAR_TIME)
+		tween.tween_callback(sprite.queue_free)
+
+
+#########################
+###   Ground and cells  #
+#########################
+
 func _place_all(map: Node2D, tile_map: TileMap, area_rect: Rect2):
 	_tile_map = tile_map
-	_rng.seed = SEED
+	_rng.seed = SEED + Globals.get_map_index() * 7919
+	_view = area_rect.grow(VIEW_MARGIN)
+	_theme = MapScenery.get_theme()
 	_load_props()
+	_make_layers()
 
 	for cell in tile_map.get_used_cells(MapPainter.LAYER_PLATEAU):
 		_top_cells[cell] = true
 	for cell in tile_map.get_used_cells(MapPainter.LAYER_ROAD):
 		_road_cells[cell] = true
 	_find_build_cells(map)
+	_find_zones()
 
-#	Only where the camera can go
-	var road_list: Array = []
-	for cell in _road_cells:
-		if area_rect.has_point(tile_map.map_to_local(cell)) && !_top_cells.has(cell):
-			road_list.append(cell)
-	var around_list: Array = []
-	for cell in _top_cells:
-		if area_rect.has_point(tile_map.map_to_local(cell)) && !_build_cells.has(cell):
-			around_list.append(cell)
-	road_list.sort()
-	around_list.sort()
-
-	_place_lane_torches(map, area_rect)
-	for scene in SCENES:
-		_place_scene(scene, around_list)
-	_place_minimums(road_list)
-	_place_random(LONE_PROPS, "around", around_list, LONE_PROP_COUNT)
-	_place_random(_get_names_for_place("wall"), "wall", road_list, road_list.size() / ROAD_CELLS_PER_WALL_PROP)
-	_place_random(_get_names_for_place("road"), "road", road_list, road_list.size() / ROAD_CELLS_PER_PROP)
+	_make_dirt_image()
+	_place_places(area_rect)
+	_draw_footpaths()
+	_grow_land()
+	_place_on_stone(area_rect)
+	_dress_walls(area_rect)
+	_place_road_heaps(area_rect)
+	_paint_ground(map)
 
 
 func _load_props():
@@ -150,438 +245,802 @@ func _load_props():
 			_props[prop["name"]] = entry
 
 
-func _get_names_for_place(place: String) -> Array[String]:
-	var names: Array[String] = []
-	for prop_name in _props:
-		if _props[prop_name]["place"] == place && prop_name != LANE_TORCH:
-			names.append(prop_name)
-
-	return names
-
-# The same torches along every creep lane, mirrored:
-# - lanes come in pairs which merge into one road, each the
-#   mirror image of the other across the shared stretch. One
-#   lane of a pair gets torches at points along its path, the
-#   other gets their mirror images.
-# - on the big map, lanes left of the portal mirror those on
-#   its right
-# Every torch then goes on the nearest wall spot.
-# NOTE: the paths are read from the scene, they may not be
-# ready (in their group) yet
-func _place_lane_torches(map: Node2D, area_rect: Rect2):
-	var path_container: Node = map.get_parent().get_node_or_null("PathContainer")
-	if path_container == null || !_props.has(LANE_TORCH):
-		return
-
-	var lane_list: Array = []
-	for node in path_container.get_children():
-		var path: WavePath = node as WavePath
-		if path != null && !path.is_air && path.curve.point_count > 1:
-			lane_list.append(path)
-	if lane_list.is_empty():
-		return
-
-#	Ladder maps: one road, every path is the same. Torches
-#	along it, spread out.
-	if Globals.uses_ladder_map():
-		_torch_offsets = _make_torch_offsets()
-		var spiral: Curve2D = lane_list[0].curve
-		var spiral_length: float = spiral.get_baked_length()
-		for i in range(SPIRAL_TORCH_COUNT):
-			var spot: Vector2 = _find_torch_spot(spiral.sample_baked(spiral_length * (i + 0.5) / SPIRAL_TORCH_COUNT), area_rect)
-			if spot != Vector2.INF && area_rect.has_point(spot):
-				_add_prop(_get_placement(LANE_TORCH, spot, "wall", false))
-
-		return
-
-	var last_curve: Curve2D = lane_list[0].curve
-	var portal: Vector2 = last_curve.get_point_position(last_curve.point_count - 1)
-	_torch_offsets = _make_torch_offsets()
-
-	var right_torches: Array[Vector2] = []
-	var done: Dictionary = {}
-	for path in lane_list:
-		if done.has(path) || path.curve.get_point_position(0).x < portal.x:
-			continue
-		done[path] = true
-
-		var lane_points: Array[Vector2] = []
-		var length: float = path.curve.get_baked_length()
-		for fraction in LANE_TORCH_FRACTIONS:
-			var lane_point: Vector2 = path.curve.sample_baked(length * fraction)
-			lane_points.append(lane_point)
-			var spot: Vector2 = _find_torch_spot(lane_point, area_rect)
-			if spot != Vector2.INF:
-				right_torches.append(spot)
-
-		var partner: Array = _find_partner_lane(path, lane_list, portal)
-		if partner.is_empty():
-			continue
-		done[partner[0]] = true
-#		NOTE: the same points along the partner's path, not the
-#		mirror images of the torches: the mirror image of a wall
-#		face we see is a face we don't see
-		for lane_point in lane_points:
-			var spot: Vector2 = _find_torch_spot(_reflect(lane_point, partner[1], partner[2]), area_rect)
-			if spot != Vector2.INF:
-				right_torches.append(spot)
-
-	var all_torches: Array[Vector2] = right_torches.duplicate()
-	for torch in right_torches:
-		var spot: Vector2 = _find_torch_spot(Vector2(2 * portal.x - torch.x, torch.y), area_rect)
-		if spot != Vector2.INF:
-			all_torches.append(spot)
-
-	for torch in all_torches:
-		if !area_rect.has_point(torch):
-			continue
-		var placement: Dictionary = _get_placement(LANE_TORCH, torch, "wall", false)
-		if !placement.is_empty():
-			_add_prop(placement)
+func _make_layers():
+#	NOTE: on plateau tops, like towers. The shadows are just
+#	below, so no shadow falls on another prop.
+	_shadows = PropShadows.new()
+	if _shadow_texture == null:
+		_shadow_texture = _make_radial_texture(Color(0, 0, 0, 0.6))
+	_shadows.texture = _shadow_texture
+	_shadows.z_index = 19
+	add_child(_shadows)
+	_wild_layer = Node2D.new()
+	_wild_layer.y_sort_enabled = true
+	add_child(_wild_layer)
+	_build_layer = Node2D.new()
+	_build_layer.y_sort_enabled = true
+	add_child(_build_layer)
+	_sway_material = ShaderMaterial.new()
+	_sway_material.shader = SWAY_SHADER
 
 
-# The other lane of a pair, on the same side of the portal,
-# which shares part of the road with this one, and the line
-# they're mirrored across: [lane, point on the line, line
-# direction], or empty
-func _find_partner_lane(path: WavePath, lane_list: Array, portal: Vector2) -> Array:
-	var curve: Curve2D = path.curve
-	for other in lane_list:
-		if other == path || other.curve.get_point_position(0).x < portal.x:
-			continue
-		var shared: Array[Vector2] = []
-		for i in range(1, curve.point_count - 1):
-			var point: Vector2 = curve.get_point_position(i)
-			if other.curve.get_closest_point(point).distance_to(point) < 12:
-				shared.append(point)
-		if shared.size() >= 2:
-#			The first shared stretch is where they merge
-			return [other, shared[0], (shared[1] - shared[0]).normalized()]
-
-	return []
-
-
-# Mirror image of point across the line, in the isometric
-# view: points move along the direction which is
-# perpendicular to the line on the ground
-func _reflect(point: Vector2, line_point: Vector2, line_direction: Vector2) -> Vector2:
-	var across: Vector2 = Vector2(line_direction.x, -line_direction.y)
-	var v: Vector2 = point - line_point
-#	v = a * line_direction + b * across
-	var det: float = line_direction.x * across.y - line_direction.y * across.x
-	var a: float = (v.x * across.y - v.y * across.x) / det
-	var b: float = (line_direction.x * v.y - line_direction.y * v.x) / det
-
-	return line_point + a * line_direction - b * across
-
-
-var _torch_offsets: Array[Vector2] = []
-
-
-# Search offsets around a spot, closest first
-func _make_torch_offsets() -> Array[Vector2]:
-	var offsets: Array[Vector2] = []
-	for dx in range(-TORCH_SEARCH_RADIUS, TORCH_SEARCH_RADIUS + 1, 12):
-		for dy in range(-TORCH_SEARCH_RADIUS, TORCH_SEARCH_RADIUS + 1, 6):
-			if Vector2(dx, dy).length() <= TORCH_SEARCH_RADIUS:
-				offsets.append(Vector2(dx, dy))
-	offsets.sort_custom(func(a: Vector2, b: Vector2) -> bool:
-		if !is_equal_approx(a.length(), b.length()):
-			return a.length() < b.length()
-		if a.x != b.x:
-			return a.x < b.x
-		return a.y < b.y)
-
-	return offsets
-
-
-# The wall spot for a torch closest to pos, or INF
-# NOTE: on the small map the mirror images of the torches are
-# far outside of where the camera can go (area_rect) and have
-# no wall spot. Skipping those saves a slow search through
-# every offset.
-func _find_torch_spot(pos: Vector2, area_rect: Rect2) -> Vector2:
-	if !area_rect.grow(TORCH_SEARCH_RADIUS).has_point(pos):
-		return Vector2.INF
-
-	for offset in _torch_offsets:
-		var spot: Vector2 = pos + offset
-		if !_get_placement(LANE_TORCH, spot, "wall", false).is_empty():
-			return spot
-
-	return Vector2.INF
-
-
-# Cells with a build area, and the cells next to them, so
-# props don't crowd the towers
 func _find_build_cells(map: Node2D):
 	var areas: Array = map.find_children("*", "BuildableArea", true, false)
 	for cell in _top_cells:
 		var center: Vector2 = _tile_map.map_to_local(cell)
-		var is_build: bool = false
 		for area in areas:
 			var area_layer: TileMapLayer = area as TileMapLayer
 			for offset in [Vector2.ZERO, Vector2(64, 0), Vector2(-64, 0), Vector2(0, 32), Vector2(0, -32)]:
 				var global_pos: Vector2 = _tile_map.to_global(center + offset)
 				if area_layer.get_cell_source_id(area_layer.local_to_map(area_layer.to_local(global_pos))) != -1:
-					is_build = true
-		if is_build:
+					_build_cells[cell] = true
+
+
+func _find_zones():
+#	Cells to the nearest road, spreading out from the roads
+	var current: Array[Vector2i] = []
+	for cell in _road_cells:
+		if !_top_cells.has(cell):
+			current.append(cell)
+#	The classic maps have no road tiles behind walls: open cells
+#	next to the road count as road
+	var seen: Dictionary = {}
+	for i in range(2):
+		for cell in current.duplicate():
 			for dx in range(-1, 2):
 				for dy in range(-1, 2):
-					_build_cells[cell + Vector2i(dx, dy)] = true
+					var other: Vector2i = cell + Vector2i(dx, dy)
+					if !_top_cells.has(other) && !_road_cells.has(other) && !seen.has(other):
+						seen[other] = true
+						current.append(other)
+	var distance: int = 0
+	while !current.is_empty():
+		distance += 1
+		var next: Array[Vector2i] = []
+		for cell in current:
+			for dx in range(-1, 2):
+				for dy in range(-1, 2):
+					var other: Vector2i = cell + Vector2i(dx, dy)
+					if _top_cells.has(other) && !_road_distance.has(other):
+						_road_distance[other] = distance
+						next.append(other)
+		current = next
+
+	for cell in _top_cells:
+		var road_distance: int = _road_distance.get(cell, 1000)
+		var zone: Zone = Zone.STONE if road_distance <= STONE_CELLS else Zone.WILD
+		_zones[cell] = zone
+		if zone == Zone.WILD && _view.has_point(_tile_map.map_to_local(cell)):
+			_land.append(cell)
+	_land.sort()
 
 
-# Places a whole scene, or nothing if no spot fits all of it.
-# Scenes are sometimes mirrored, for variety.
-func _place_scene(scene: Array, around_list: Array):
-	if around_list.is_empty():
+func _make_dirt_image():
+	var used: Rect2i = _tile_map.get_used_rect().grow(MapPainter.MARGIN)
+	_dirt_origin = used.position
+	_dirt = Image.create(used.size.x * DIRT_SCALE, used.size.y * DIRT_SCALE, false, Image.FORMAT_L8)
+
+
+# Pixel of the bare ground image at a position
+func _to_dirt_pixel(pos: Vector2) -> Vector2:
+	return (_to_cell(pos) - Vector2(_dirt_origin) + Vector2(0.5, 0.5)) * DIRT_SCALE
+
+
+# Position to cells with fractions, cell centers are whole
+func _to_cell(pos: Vector2) -> Vector2:
+	var local: Vector2 = pos - _tile_map.map_to_local(Vector2i.ZERO)
+
+	return Vector2(local.x / 256.0 + local.y / 128.0, local.y / 128.0 - local.x / 256.0)
+
+
+func _from_cell(cell: Vector2) -> Vector2:
+	return _tile_map.map_to_local(Vector2i.ZERO) + Vector2((cell.x - cell.y) * 128.0, (cell.x + cell.y) * 64.0)
+
+
+# A soft round spot of bare ground, radius in cells
+func _stamp_dirt(pos: Vector2, radius: float, strength: float):
+	var center: Vector2 = _to_dirt_pixel(pos)
+	var reach: float = radius * DIRT_SCALE
+	for x in range(maxi(0, int(center.x - reach)), mini(_dirt.get_width(), int(center.x + reach) + 2)):
+		for y in range(maxi(0, int(center.y - reach)), mini(_dirt.get_height(), int(center.y + reach) + 2)):
+			var amount: float = strength * smoothstep(1.0, 0.45, Vector2(x + 0.5, y + 0.5).distance_to(center) / reach)
+			if amount > _dirt.get_pixel(x, y).r:
+				_dirt.set_pixel(x, y, Color(amount, amount, amount))
+
+
+func _get_dirt(pos: Vector2) -> float:
+	var pixel: Vector2i = Vector2i(_to_dirt_pixel(pos))
+	if !Rect2i(Vector2i.ZERO, _dirt.get_size()).has_point(pixel):
+		return 0.0
+
+	return _dirt.get_pixelv(pixel).r
+
+
+# Soft from cell to cell, like it's painted
+func _get_paved_amount(pos: Vector2) -> float:
+	var cell: Vector2 = _to_cell(pos)
+	var base: Vector2 = cell.floor()
+	var part: Vector2 = cell - base
+	var amounts: Array[float] = []
+	for offset in [Vector2.ZERO, Vector2(1, 0), Vector2(0, 1), Vector2(1, 1)]:
+		var distance: int = _road_distance.get(Vector2i(base + offset), 1000)
+		amounts.append(PAVED_AMOUNTS[distance] if distance < PAVED_AMOUNTS.size() else 0.0)
+
+	return lerpf(lerpf(amounts[0], amounts[1], part.x), lerpf(amounts[2], amounts[3], part.x), part.y)
+
+
+# Tells the painter where the ground is paved, wild or bare
+func _paint_ground(map: Node2D):
+	var painter: Node2D = map.get_node_or_null("MapPainter")
+	if painter == null:
 		return
 
-	for attempt in range(ATTEMPTS_PER_SCENE):
-		var center: Vector2 = _random_point_in_cell(around_list[_rng.randi() % around_list.size()])
+	var used: Rect2i = _tile_map.get_used_rect().grow(MapPainter.MARGIN)
+	var stone: Image = Image.create(used.size.x, used.size.y, false, Image.FORMAT_L8)
+	for cell in _zones:
+		var distance: int = _road_distance.get(cell, 1000)
+		var amount: float = PAVED_AMOUNTS[distance] if distance < PAVED_AMOUNTS.size() else 0.0
+		stone.set_pixelv(cell - used.position, Color(amount, amount, amount))
+#	The roads count as paved, so the ground doesn't turn wild
+#	towards them
+	for cell in _road_cells:
+		if !_top_cells.has(cell):
+			stone.set_pixelv(cell - used.position, Color.WHITE)
+
+	var material: ShaderMaterial = painter.material
+	material.set_shader_parameter("has_zones", true)
+	material.set_shader_parameter("stone_map", ImageTexture.create_from_image(stone))
+	material.set_shader_parameter("dirt_map", ImageTexture.create_from_image(_dirt))
+	var tint: Color = _theme["tint"]
+	material.set_shader_parameter("wild_tint", Vector3(tint.r, tint.g, tint.b))
+	material.set_shader_parameter("wild_saturation", _theme["saturation"])
+
+
+#########################
+###       Places      ###
+#########################
+
+func _place_places(area_rect: Rect2):
+	if _land.is_empty():
+		return
+
+	var visible: Rect2 = area_rect.grow(-120)
+	var count: int = clampi(_land.size() / CELLS_PER_PLACE, 2, MAX_PLACES)
+	var names: Array = _theme["places"]
+	var distance: float = PLACE_DISTANCE
+	var index: int = 0
+	var failed: int = 0
+	while _places.size() < count && failed < names.size() * 2:
+		var place_name: String = names[index % names.size()]
+		var kind: String = MapScenery.get_kind(place_name)
+		var layout_count: int = _places.filter(func(place: Array) -> bool: return place[0] == place_name).size()
+		var kind_count: int = _places.filter(func(place: Array) -> bool: return MapScenery.get_kind(place[0]) == kind).size()
+		if kind_count < MAX_OF_KIND && layout_count < names.count(place_name) && _place_place(place_name, visible, distance):
+			failed = 0
+		else:
+			failed += 1
+#			Closer together before giving up
+			if failed == names.size():
+				distance = PLACE_MIN_DISTANCE
+		index += 1
+
+
+# Finds the best of many random spots for a place: near the
+# road, where players look
+func _place_place(place_name: String, visible: Rect2, distance: float) -> bool:
+	var place: Dictionary = MapScenery.PLACES[place_name]
+	var clearing: float = place["clearing"]
+	var best: Dictionary = {}
+	var best_score: float = -INF
+	for i in range(PLACE_CANDIDATES):
+		var cell: Vector2i = _land[_rng.randi() % _land.size()]
+		var center: Vector2 = _tile_map.map_to_local(cell)
 		var mirror: float = -1.0 if _rng.randf() < 0.5 else 1.0
-
-		var far_from_scenes: bool = true
-		for other in _scene_centers:
-			if center.distance_to(other) < SCENE_DISTANCE:
-				far_from_scenes = false
-		if !far_from_scenes:
+		if !visible.has_point(center) || _road_distance.get(cell, 0) < STONE_CELLS + 3:
 			continue
+		var closest: float = INF
+		var same_closest: float = INF
+		for other in _places:
+			var other_distance: float = _ground_distance(center, other[1])
+			closest = minf(closest, other_distance)
+			if MapScenery.get_kind(other[0]) == MapScenery.get_kind(place_name):
+				same_closest = minf(same_closest, other_distance)
+		if closest < distance || same_closest < distance * 2.0:
+			continue
+		var score: float = -absf(_road_distance.get(cell, 0) - 7.0) * 0.6 + _rng.randf() * 1.5
+		if score <= best_score:
+			continue
+		var placements: Array = _fit_place(place, center, mirror)
+		if placements.is_empty():
+			continue
+		best = {"center": center, "placements": placements}
+		best_score = score
+	if best.is_empty():
+		return false
 
-		var placements: Array = []
-		for member in scene:
-			var offset: Vector2 = member[1] * Vector2(mirror, 1)
-			var placement: Dictionary = _get_placement(member[0], center + offset, "around", false)
-			if placement.is_empty():
-				break
+	var center: Vector2 = best["center"]
+	_places.append([place_name, center])
+	for placement in best["placements"]:
+		_add_prop(placement)
+#		No tree right behind another one, they'd look like one
+		var feet_y: float = -INF if TREES.has(placement["name"]) else placement["pos"].y
+		_keep_visible.append([placement["rect"], feet_y])
+		if clearing > 0 && !TREES.has(placement["name"]):
+			_stamp_dirt(placement["pos"], 0.75, 0.75)
+	_stamp_dirt(center + Vector2(0, 10), clearing, 1.0)
+	if place.has("fireflies"):
+		_add_fireflies(center, Color(place["fireflies"]))
+
+	return true
+
+
+# The place's props around center, or empty if it doesn't fit
+func _fit_place(place: Dictionary, center: Vector2, mirror: float) -> Array:
+	var placements: Array = []
+	var members: Array = place["props"]
+	for i in range(members.size()):
+		var member: Array = members[i]
+		var prop_name: String = _get_theme_plant(member[0])
+		if !_props.has(prop_name):
+			continue
+		var is_loose: bool = LOOSE.has(prop_name)
+		if i >= MapScenery.ESSENTIAL_COUNT && is_loose && _rng.randf() < MISSING_CHANCE:
+			continue
+		var pos: Vector2 = center + Vector2(member[1] * mirror + _rng.randf_range(-12, 12), member[2] + _rng.randf_range(-6, 6))
+		var placement: Dictionary = _get_land_placement(prop_name, pos, member[3] if member.size() > 3 else 1.0)
+		if !placement.is_empty() && _is_free(pos, _get_foot(placement) * 0.6):
+			placement["flip"] = mirror < 0 if !FACING.has(prop_name) else pos.x < center.x
 			placements.append(placement)
-		if placements.size() < scene.size():
-			continue
+		elif !is_loose:
+			return []
 
-		for placement in placements:
-			_add_prop(placement)
-		_scene_centers.append(center)
+	return placements
 
+
+# Trees and bushes of a place are of a kind that grows in this
+# map
+func _get_theme_plant(prop_name: String) -> String:
+	if ["leafy_tree", "autumn_tree", "pine_small"].has(prop_name) && !_theme["trees"].has(prop_name):
+		return _theme["trees"][0]
+	if prop_name == "bush" && !_theme["bushes"].has(prop_name):
+		return "thorn_bush"
+
+	return prop_name
+
+
+# Footpaths from place to place: each place is joined to the
+# nearest one that is joined already. They stay on natural
+# ground.
+func _draw_footpaths():
+	if _places.is_empty():
 		return
 
+	var joined: Array[Vector2] = [_places[0][1]]
+	var left: Array[Vector2] = []
+	for i in range(1, _places.size()):
+		left.append(_places[i][1])
+	while !left.is_empty():
+		var best: Array = []
+		var best_length: float = INF
+		for from in joined:
+			for to in left:
+				var length: float = _ground_distance(from, to)
+				if length < best_length:
+					best = [from, to]
+					best_length = length
+		joined.append(best[1])
+		left.erase(best[1])
+		if best_length < PATH_MAX_LENGTH:
+			_draw_footpath(best[0], best[1])
 
-func _place_random(names: Array[String], place: String, cell_list: Array, count: int):
-	if names.is_empty() || cell_list.is_empty():
+#	And from each place towards the paved ground, where the
+#	garrison comes from
+	for place in _places:
+		var best_cell: Vector2i
+		var best_length: float = PATH_MAX_LENGTH
+		for cell in _road_distance:
+			if _zones[cell] == Zone.STONE && _road_distance[cell] >= STONE_CELLS:
+				var length: float = _ground_distance(place[1], _tile_map.map_to_local(cell))
+				if length < best_length:
+					best_length = length
+					best_cell = cell
+		if best_length < PATH_MAX_LENGTH:
+			_draw_footpath(place[1], _tile_map.map_to_local(best_cell))
+			if MapScenery.LAMP_PLACES.has(MapScenery.get_kind(place[0])):
+				_place_lamp(place[1], _tile_map.map_to_local(best_cell))
+
+
+# A lamp by the way to a place, outside of it and covering
+# nothing
+func _place_lamp(place_pos: Vector2, road_pos: Vector2):
+	if !_props.has(LAMP):
 		return
+	var from: Vector2 = _to_cell(road_pos)
+	var to: Vector2 = _to_cell(place_pos)
+	var along: Vector2 = (to - from).normalized()
+	for step in [1.6, 2.2, 1.1, 2.8]:
+		for side in [1.0, -1.0]:
+			var spot: Vector2 = _from_cell(from + along * step + along.orthogonal() * side * 0.75)
+			var lamp: Dictionary = _get_land_placement(LAMP, spot, 1.0)
+			if lamp.is_empty() || !_is_free(spot, 60.0) || _lamps.any(func(other: Vector2) -> bool: return _ground_distance(other, spot) < LAMP_DISTANCE):
+				continue
+			var rect: Rect2 = lamp["rect"].grow(12)
+			if _keep_visible.any(func(other: Array) -> bool: return rect.intersects(other[0])):
+				continue
+#			The lantern hangs over the way
+			lamp["flip"] = place_pos.x > spot.x
+			_add_prop(lamp)
+			_keep_visible.append([lamp["rect"].grow(6), spot.y - 400.0])
+			return
 
-	var placed: int = 0
-	var attempts: int = count * ATTEMPTS_PER_PROP
-	while placed < count && attempts > 0:
-		attempts -= 1
-		var prop_name: String = names[_rng.randi() % names.size()]
-		var pos: Vector2 = _random_point_in_cell(cell_list[_rng.randi() % cell_list.size()])
-		var placement: Dictionary = _get_placement(prop_name, pos, place, true)
-		if !placement.is_empty():
+
+func _draw_footpath(from: Vector2, to: Vector2):
+	var a: Vector2 = _to_cell(from)
+	var b: Vector2 = _to_cell(to)
+	var length: float = a.distance_to(b)
+	var side: Vector2 = (b - a).orthogonal().normalized()
+	var bend: float = _rng.randf_range(-0.16, 0.16) * length
+	var phase: float = _rng.randf() * TAU
+	var steps: int = ceili(length * 2.5)
+	for i in range(steps + 1):
+		var t: float = i / float(steps)
+		var offset: float = bend * sin(t * PI) + 0.35 * sin(t * length * 0.9 + phase) * sin(t * PI)
+		var pos: Vector2 = _from_cell(a.lerp(b, t) + side * offset)
+		var cell: Vector2i = _tile_map.local_to_map(pos)
+		if _zones.get(cell, Zone.STONE) != Zone.STONE:
+#			Uneven, and fading out towards the paving
+			var paved: float = _get_paved_amount(pos)
+			var width: float = 0.62 * (1.0 + 0.3 * sin(t * length * 1.7 + phase * 3.0)) * lerpf(1.0, 0.6, smoothstep(0.3, 0.9, paved))
+			_stamp_dirt(pos, width, 0.72 * smoothstep(0.95, 0.35, paved))
+
+
+#########################
+###  Woods and ground  ##
+#########################
+
+# Trees in clumps, thicker further from the road, bushes under
+# and around them, small things in the open
+func _grow_land():
+	var noise: FastNoiseLite = FastNoiseLite.new()
+	noise.seed = _rng.randi()
+	noise.frequency = 0.09
+	noise.fractal_octaves = 2
+	var patches: FastNoiseLite = FastNoiseLite.new()
+	patches.seed = _rng.randi()
+	patches.frequency = 0.11
+	var groves: FastNoiseLite = FastNoiseLite.new()
+	groves.seed = _rng.randi()
+	groves.frequency = 0.045
+	var woods: float = _theme["woods"]
+	for cell in _land:
+		var distance: int = _road_distance.get(cell, 20)
+		var density: float = noise.get_noise_2d(cell.x, cell.y) * 1.3 + 0.5
+		density += woods - 0.5
+		density += clampf((distance - 8) * 0.03, -0.1, 0.25)
+		var woods_amount: float = smoothstep(WOODS_START, WOODS_FULL, distance)
+
+		var pos: Vector2 = _random_point_in_cell(cell)
+		if density > 0.5 && _rng.randf() < 0.85 * woods_amount:
+#			Mostly one kind of tree per grove
+			var trees: Array = _theme["trees"]
+			var grove: int = int(absf(groves.get_noise_2d(cell.x, cell.y)) * 2.5 * trees.size()) % trees.size()
+			_grow([trees[grove]] if _rng.randf() < 0.8 else trees, pos, 0.8, 1.2)
+		if density > 0.36 && _rng.randf() < 0.5 * lerpf(0.4, 1.0, woods_amount):
+			_grow(_theme["bushes"], _random_point_in_cell(cell), 0.7, 1.05)
+#		Small things in patches of one kind, empty ground between
+		if _rng.randf() < smoothstep(0.16, 0.42, patches.get_noise_2d(cell.x, cell.y)) * 0.9:
+			var kinds: Array = _theme["details"]
+			var kind: int = int(absf(patches.get_noise_2d(cell.x * 0.35 + 500.0, cell.y * 0.35)) * 3.0 * kinds.size()) % kinds.size()
+			_grow([kinds[kind], kinds[kind], kinds[_rng.randi() % kinds.size()]], _random_point_in_cell(cell), 0.8, 1.15)
+
+
+func _grow(names: Array, pos: Vector2, scale_min: float, scale_max: float):
+	var prop_name: String = names[_rng.randi() % names.size()]
+	if !_props.has(prop_name) || _get_dirt(pos) > 0.25:
+		return
+	var placement: Dictionary = _get_land_placement(prop_name, pos, _rng.randf_range(scale_min, scale_max))
+	if placement.is_empty() || !_is_free(pos, _get_foot(placement)):
+		return
+#	Not in front of places or lamps, and only trees right behind
+	var is_tree: bool = TREES.has(prop_name)
+	for other in _keep_visible:
+		var is_behind: bool = pos.y < other[1] - 50.0 && is_tree
+		if !is_behind && other[0].grow(-8).intersects(placement["rect"]):
+			return
+	placement["flip"] = _rng.randf() < 0.5
+	var shade: float = _rng.randf_range(0.82, 1.0)
+	placement["tint"] = Color(shade, shade, shade)
+	_add_prop(placement)
+
+
+# Weeds and loose stones here and there on the paved ground,
+# in small groups, flat enough to stand towers on
+func _place_on_stone(area_rect: Rect2):
+	var cells: Array = []
+	for cell in _road_distance:
+		if _zones[cell] != Zone.WILD && area_rect.has_point(_tile_map.map_to_local(cell)):
+			cells.append(cell)
+	cells.sort()
+	for i in range(cells.size() / 26):
+		var middle: Vector2 = _tile_map.map_to_local(cells[_rng.randi() % cells.size()])
+		for j in range(_rng.randi_range(1, 3)):
+			var prop_name: String = ["weeds", "grass_tuft", "cobblestones", "grass_tuft"][_rng.randi() % 4]
+			var pos: Vector2 = middle + Vector2(_rng.randf_range(-90, 90), _rng.randf_range(-45, 45))
+			var cell: Vector2i = _tile_map.local_to_map(pos)
+			var above: Vector2i = _tile_map.local_to_map(pos - Vector2(0, 70))
+			if _zones.get(cell, Zone.WILD) == Zone.WILD || !_top_cells.has(above) || !_top_cells.has(_tile_map.local_to_map(pos + Vector2(0, 30))):
+				continue
+			var placement: Dictionary = _make_placement(prop_name, pos, 0.75)
+			placement["layer"] = "stone"
+			placement["flip"] = _rng.randf() < 0.5
 			_add_prop(placement)
-			placed += 1
-
-
-# Wall and road props that must be on the map a few times
-# (like the torches), before the random ones take the space
-func _place_minimums(road_list: Array):
-	for prop_name in _props:
-		var prop: Dictionary = _props[prop_name]
-		var count: int = prop.get("min", 0)
-		if prop["place"] == "around":
-			continue
-		var attempts: int = count * ATTEMPTS_PER_PROP * 4
-		while count > 0 && attempts > 0 && !road_list.is_empty():
-			attempts -= 1
-			var pos: Vector2 = _random_point_in_cell(road_list[_rng.randi() % road_list.size()])
-			var placement: Dictionary = _get_placement(prop_name, pos, prop["place"], true)
-			if !placement.is_empty():
-				_add_prop(placement)
-				count -= 1
 
 
 func _random_point_in_cell(cell: Vector2i) -> Vector2:
-	var center: Vector2 = _tile_map.map_to_local(cell)
-	var step_x: Vector2 = _tile_map.map_to_local(cell + Vector2i(1, 0)) - center
-	var step_y: Vector2 = _tile_map.map_to_local(cell + Vector2i(0, 1)) - center
-
-	return center + step_x * _rng.randf_range(-0.5, 0.5) + step_y * _rng.randf_range(-0.5, 0.5)
+	return _from_cell(Vector2(cell) + Vector2(_rng.randf_range(-0.5, 0.5), _rng.randf_range(-0.5, 0.5)))
 
 
-# Where and how the prop goes if its base is at pos, or an
-# empty dictionary if it doesn't fit there. Loose props
-# (check_limits) also keep to their max count and stay away
-# from copies of themselves.
-func _get_placement(prop_name: String, pos: Vector2, place: String, check_limits: bool) -> Dictionary:
-	if !_props.has(prop_name):
-		return {}
+# Distance on the ground, in pixels sideways on screen
+func _ground_distance(a: Vector2, b: Vector2) -> float:
+	return Vector2(a.x - b.x, (a.y - b.y) * 2.0).length()
 
+
+func _make_placement(prop_name: String, pos: Vector2, size_factor: float) -> Dictionary:
 	var prop: Dictionary = _props[prop_name]
 	var texture: Texture2D = prop["texture"]
-	var scale: float = prop["size"] * SIZE_SCALE / float(maxi(texture.get_width(), texture.get_height()))
+	var scale: float = prop["size"] * SIZE_SCALE * size_factor / float(maxi(texture.get_width(), texture.get_height()))
 	var size: Vector2 = texture.get_size() * scale
 	var raise: float = prop.get("raise", 0.0)
+	if prop.has("hang_top"):
+		raise = maxf(prop["hang_top"] - size.y, 4.0)
 	var rect: Rect2 = Rect2(pos - Vector2(size.x / 2, size.y + raise), size)
 
-	if check_limits:
-		var positions: Array = _placed_positions.get(prop_name, [])
-		if positions.size() >= prop.get("max", 1000):
-			return {}
-		for other_pos in positions:
-			if pos.distance_to(other_pos) < SAME_PROP_DISTANCE:
-				return {}
-		for center in _scene_centers:
-			if pos.distance_to(center) < SCENE_DISTANCE / 3:
+	return {"name": prop_name, "pos": pos, "layer": "land", "rect": rect, "raise": raise, "scale": scale, "flip": false}
+
+
+# A prop standing on natural ground, or empty if some of it
+# would cover the lanes next to a road, or a road
+func _get_land_placement(prop_name: String, pos: Vector2, size_factor: float) -> Dictionary:
+	var placement: Dictionary = _make_placement(prop_name, pos, size_factor)
+	var rect: Rect2 = placement["rect"].grow_individual(6, 6, 6, 16)
+	var rows: int = ceili(rect.size.y / 30.0) + 1
+	var columns: int = ceili(rect.size.x / 60.0) + 1
+	for i in range(columns):
+		for j in range(rows):
+			var point: Vector2 = rect.position + rect.size * Vector2(i / float(columns - 1), j / float(rows - 1))
+			if _zones.get(_tile_map.local_to_map(point), Zone.STONE) != Zone.WILD:
 				return {}
 
-	var fits: bool
-	match place:
-		"road": fits = _fits_road(rect)
-		"wall": fits = _fits_wall(pos, size)
-		_: fits = _fits_around(rect)
-	if !fits:
-		return {}
-	for other in _placed_rects:
-		if other.grow(SPACING).intersects(rect):
-			return {}
+	return placement
 
+
+# How much ground the prop takes, a radius
+func _get_foot(placement: Dictionary) -> float:
+	var foot: float = placement["rect"].size.x * 0.42
+#	The trunk of a tree is much smaller than its crown
+	if TREES.has(placement["name"]):
+		foot *= 0.62
+
+	return foot
+
+
+func _is_free(pos: Vector2, radius: float) -> bool:
+	var square: Vector2i = Vector2i((pos / 256.0).floor())
+	for dx in range(-1, 2):
+		for dy in range(-1, 2):
+			for foot in _feet.get(square + Vector2i(dx, dy), []):
+				if _ground_distance(pos, foot[0]) < radius + foot[1]:
+					return false
+
+	return true
+
+
+#########################
+###   Walls and road  ###
+#########################
+
+# Every straight stretch of wall we can see the face of, as
+# [start, step, cells, is_left, has corner at start]: its foot
+# runs from start, one step per cell. "Left" walls run "/" on
+# screen (road on their right), the others "\". Also the outer
+# edges of the map, nothing fits on those.
+func _find_walls() -> Array:
+	var walls: Array = []
+	for is_left in [true, false]:
+		var out: Vector2i = Vector2i(1, 0) if is_left else Vector2i(0, 1)
+		var along: Vector2i = Vector2i(0, 1) if is_left else Vector2i(1, 0)
+		var has_face: Callable = func(cell: Vector2i) -> bool:
+			return _top_cells.has(cell) && !_top_cells.has(cell + out)
+		var cells: Array = _top_cells.keys().filter(has_face)
+		cells.sort()
+		for cell in cells:
+			if has_face.call(cell - along):
+				continue
+			var length: int = 1
+			while has_face.call(cell + along * length):
+				length += 1
+			var center: Vector2 = _tile_map.map_to_local(cell)
+			var start: Vector2 = center + Vector2(128.0 if is_left else -128.0, PLATEAU_HEIGHT)
+			var step: Vector2 = Vector2(-128, 64) if is_left else Vector2(128, 64)
+			var has_corner: bool = _top_cells.has(cell - along + out)
+			walls.append([start, step, length, is_left, has_corner])
+
+	return walls
+
+
+func _dress_walls(area_rect: Rect2):
+	var hanging: Array = []
+	var standing: Array = []
+	for prop_name in _theme["wall"]:
+		if WEBS.has(prop_name) || !_props.has(prop_name):
+			continue
+		if _is_hanging(prop_name):
+			hanging.append(prop_name)
+		else:
+			standing.append(prop_name)
+	var web_chance: float = 0.75 if _theme["wall"].has(WEBS[0]) else 0.3
+
+	var hang_index: int = 0
+	var corner_webs: Dictionary = {}
+	for wall in _find_walls():
+		var length: float = wall[2]
+#		Torches evenly along the wall
+		var torch_count: int = maxi(1, roundi(length / CELLS_PER_TORCH)) if length >= 2.0 else 0
+		for i in range(torch_count):
+			_add_to_wall(TORCH, wall, length * (i + 0.5) / torch_count, area_rect)
+#		One kind of thing per wall, in groups: banners on both
+#		sides of a torch, ivy and chains between torches. Some
+#		stretches stay bare.
+		if !hanging.is_empty() && torch_count >= 1 && length >= 4.0:
+			var prop_name: String = hanging[hang_index % hanging.size()]
+			hang_index += 1
+			var gap: float = length / torch_count
+			if prop_name == BANNER:
+				for i in range(_rng.randi() % mini(torch_count, BANNER_TORCHES), torch_count, BANNER_TORCHES):
+					for side in [-1.0, 1.0]:
+						_add_to_wall(prop_name, wall, gap * (i + 0.5) + side * BANNER_DISTANCE, area_rect)
+			else:
+				for i in range(1, torch_count):
+					if _rng.randf() < BARE_CHANCE:
+						continue
+					var group: int = _rng.randi_range(2, 3)
+					for j in range(group):
+						_add_to_wall(prop_name, wall, gap * i + (j - (group - 1) / 2.0) * (0.55 if prop_name == "ivy" else 0.85), area_rect, _rng.randf_range(0.55, 1.0))
+#		Webs only where two walls meet
+#		(both walls get the same)
+		if wall[4]:
+			if !corner_webs.has(wall[0]):
+				corner_webs[wall[0]] = "" if _rng.randf() > web_chance else (WEBS[0] if _rng.randf() < 0.4 else WEBS[1])
+			if corner_webs[wall[0]] == WEBS[0]:
+				_add_corner_web(wall, area_rect)
+			elif corner_webs[wall[0]] != "":
+				_add_to_wall(WEBS[1], wall, 0.42, area_rect)
+#		Small heaps at the foot of the wall: next to a corner or
+#		a torch, not just anywhere
+		if standing.is_empty() || length < 3.0:
+			continue
+		var spots: Array[float] = []
+		if wall[4]:
+			spots.append(1.1)
+		for i in range(torch_count):
+			spots.append(length * (i + 0.5) / torch_count + 0.75)
+		for spot in spots:
+			if _rng.randf() > 0.5:
+				continue
+			var along: float = spot
+			for i in range(_rng.randi_range(1, 3)):
+				_add_to_wall(standing[_rng.randi() % standing.size()], wall, along, area_rect, _rng.randf_range(0.8, 1.0))
+				along += _rng.randf_range(0.42, 0.6)
+
+
+# Hangs a prop on a wall or stands it at its foot, along cells
+# from the wall's start. Skipped where it doesn't fit.
+func _add_to_wall(prop_name: String, wall: Array, along: float, area_rect: Rect2, size_factor: float = 1.0):
+	if !_props.has(prop_name):
+		return
+	var is_web: bool = WEBS.has(prop_name)
+	if !is_web && (along < WALL_END_MARGIN || along > wall[2] - WALL_END_MARGIN):
+		return
+	var is_hanging: bool = _is_hanging(prop_name)
+	var pos: Vector2 = wall[0] + wall[1] * along + Vector2(0, 8 if is_hanging else 16 + _props[prop_name].get("stand_out", 0))
+	if !area_rect.has_point(pos) || !_is_open_road(pos + Vector2(0, 4)):
+		return
+
+	var placement: Dictionary = _make_placement(prop_name, pos, size_factor)
+	var rect: Rect2 = placement["rect"]
+	for other in _wall_rects:
+#		Ivy may hang over ivy
+		var overlap: float = minf(34.0, minf(other.size.x, other.size.y) * 0.45) if prop_name == "ivy" else 8.0
+		if other.grow(-overlap).intersects(rect):
+			return
+	_wall_rects.append(rect)
+	placement["layer"] = "wall"
+	if prop_name == "chains":
+#		Dark iron on a dark wall
+		placement["tint"] = Color(1.7, 1.7, 1.8)
+	elif prop_name == "ivy":
+		placement["tint"] = Color(0.78, 0.82, 0.8)
+	placement["is_left"] = wall[3]
 #	Props hung on a wall face their wall: drawn for a "/" wall
 #	(the torch's plate on the left, sticking out to the
 #	right), mirrored for "\" walls
-	var flip: bool = _rng.randf() < 0.5
-	if place == "wall" && raise > 0.0:
-		flip = !_wall_is_on_left(pos)
+	placement["flip"] = !wall[3] if is_hanging else _rng.randf() < 0.5
+	if _props[prop_name].has("art_slant"):
+		placement["flip"] = wall[3]
+	_add_prop(placement)
 
-	return {"name": prop_name, "pos": pos, "place": place, "rect": rect, "scale": scale, "flip": flip}
 
-
-func _add_prop(placement: Dictionary):
-	var prop_name: String = placement["name"]
-	var prop: Dictionary = _props[prop_name]
-	var texture: Texture2D = prop["texture"]
-	var scale: float = placement["scale"]
-	var raise: float = prop.get("raise", 0.0)
-	var place: String = placement["place"]
-
-	_placed_rects.append(placement["rect"])
-	var positions: Array = _placed_positions.get(prop_name, [])
-	positions.append(placement["pos"])
-	_placed_positions[prop_name] = positions
-
+# A big web across a corner, half of it on each wall
+func _add_corner_web(wall: Array, area_rect: Rect2):
+	if !_props.has(WEBS[0]) || !area_rect.has_point(wall[0]):
+		return
+	var texture: Texture2D = _props[WEBS[0]]["texture"]
+	var size: Vector2 = texture.get_size()
+	var is_left: bool = wall[3]
+	var slant: float = -atan(0.5) if is_left else atan(0.5)
+	var scale: float = 112.0 / size.y
 	var sprite: Sprite2D = Sprite2D.new()
 	sprite.texture = texture
-	sprite.scale = Vector2(scale, scale)
-	sprite.flip_h = placement["flip"]
-	sprite.position = placement["pos"]
-	sprite.offset = Vector2(0, -(texture.get_height() / 2.0 + raise / scale))
-#	Props lying flat on a wall face, like webs, are slanted
-#	with the wall: its edges run at half a pixel up per pixel
-#	sideways. Vertical lines stay vertical.
-	if place == "wall" && prop.get("flat", false):
-		var slant: float = atan(0.5)
-		if _wall_is_on_left(placement["pos"]):
-			slant = -slant
-		sprite.rotation = slant
-		sprite.skew = -slant
-		sprite.scale = Vector2(scale / cos(slant), scale)
-	match place:
-#		NOTE: flat road props are always under the creeps
-		"road": sprite.z_index = 9
-#		NOTE: sorted with the creeps and walls on the road
-		"wall": sprite.z_index = 10
-#		NOTE: on plateau tops, like towers
-		_: sprite.z_index = 20
+	sprite.region_enabled = true
+	sprite.region_rect = Rect2(0 if is_left else size.x / 2, 0, size.x / 2, size.y)
+	sprite.position = wall[0] + Vector2(0, 8)
+	sprite.offset = Vector2(size.x * (-0.25 if is_left else 0.25), -size.y / 2 - 14 / scale)
+	sprite.rotation = slant
+	sprite.skew = -slant
+	sprite.scale = Vector2(scale / cos(slant), scale)
+	sprite.z_index = 10
 	add_child(sprite)
+	_wall_rects.append(Rect2(wall[0] + Vector2(-60 if is_left else 0, -120), Vector2(60, 150)))
 
-	if place != "road" && raise == 0.0:
-		_add_shadow(sprite, texture.get_width())
-	if prop.has("light"):
-		_add_light(sprite, Color(prop["light"]), texture.get_size(), raise / scale)
+
+func _is_hanging(prop_name: String) -> bool:
+	return _props[prop_name].has("raise") || _props[prop_name].has("hang_top")
+
+
+# Two or three things that belong together, lying on the road
+func _place_road_heaps(area_rect: Rect2):
+	var cells: Array = []
+	for cell in _road_cells:
+		if !_top_cells.has(cell) && area_rect.has_point(_tile_map.map_to_local(cell)):
+			cells.append(cell)
+	cells.sort()
+	var names: Array = _theme["road"]
+	var keep_free: Array[Vector2] = _get_path_ends()
+	var middles: Array[Vector2] = []
+	for i in range(cells.size() / ROAD_CELLS_PER_HEAP * 3):
+		if middles.size() >= cells.size() / ROAD_CELLS_PER_HEAP:
+			break
+		var middle: Vector2 = _random_point_in_cell(cells[_rng.randi() % cells.size()])
+		if keep_free.any(func(other: Vector2) -> bool: return _ground_distance(middle, other) < 620):
+			continue
+		if middles.any(func(other: Vector2) -> bool: return _ground_distance(middle, other) < 650):
+			continue
+		var placed: bool = false
+		for j in range(_rng.randi_range(1, 3)):
+			var prop_name: String = names[_rng.randi() % names.size()]
+			var pos: Vector2 = middle + Vector2(_rng.randf_range(-85, 85), _rng.randf_range(-40, 40)) * (1.0 if j > 0 else 0.0)
+			var placement: Dictionary = _make_placement(prop_name, pos, _rng.randf_range(0.75, 0.95))
+			if !_fits_road(placement["rect"]) || !_is_free(pos, _get_foot(placement)):
+				continue
+			placement["layer"] = "road"
+			placement["flip"] = _rng.randf() < 0.5
+			_add_prop(placement)
+			placed = true
+		if placed:
+			middles.append(middle)
+
+
+# Where the creeps come from, and the portals
+func _get_path_ends() -> Array[Vector2]:
+	var ends: Array[Vector2] = []
+	for path in _tile_map.get_parent().get_parent().find_children("Ground*", "Path2D", true, false):
+		var curve: Curve2D = path.curve
+		if curve != null && curve.point_count > 1:
+			ends.append(path.position + curve.get_point_position(0))
+			ends.append(path.position + curve.get_point_position(curve.point_count - 1))
+
+	return ends
 
 
 # Flat clutter: all of it on open road, no wall in front
 func _fits_road(rect: Rect2) -> bool:
-	for point in _sample_points(rect, 4, 3):
-		if !_is_open_road(point):
-			return false
+	for i in range(4):
+		for j in range(3):
+			if !_is_open_road(rect.position + rect.size * Vector2(i / 3.0, j / 2.0)):
+				return false
 
 	return true
-
-
-# Standing on open road, with a wall right behind it
-# NOTE: the sides are checked a bit lower, walls run at a
-# slant, so one side is always closer to the wall
-func _fits_wall(pos: Vector2, size: Vector2) -> bool:
-	for dx in [-0.4, 0.0, 0.4]:
-		var side: float = size.x * dx
-		if !_is_open_road(pos + Vector2(side, absf(side) * 0.5 + 2)):
-			return false
-
-	for w in range(int(PLATEAU_HEIGHT) + 4, int(PLATEAU_HEIGHT + WALL_FOOT_RANGE), 4):
-		if _is_top(pos - Vector2(0, w)):
-			return true
-
-	return false
-
-
-# True if the wall behind pos runs from bottom left to top
-# right ("/"), so it's on the left of things hung on it: its
-# foot is further away a bit to the right
-func _wall_is_on_left(pos: Vector2) -> bool:
-	return _get_wall_distance(pos + Vector2(16, 0)) > _get_wall_distance(pos - Vector2(16, 0))
-
-
-# How far up the nearest plateau top is
-func _get_wall_distance(pos: Vector2) -> float:
-	for w in range(0, int(PLATEAU_HEIGHT * 2), 2):
-		if _is_top(pos - Vector2(0, w)):
-			return w
-
-	return PLATEAU_HEIGHT * 2
-
-
-# All of it on plateau tops which aren't build areas, a bit
-# away from the edge
-func _fits_around(rect: Rect2) -> bool:
-	var grown: Rect2 = rect.grow_individual(10, 0, 10, 24)
-	for point in _sample_points(grown, 5, 5):
-		var cell: Vector2i = _tile_map.local_to_map(point)
-		if !_top_cells.has(cell) || _build_cells.has(cell):
-			return false
-
-	return true
-
-
-func _sample_points(rect: Rect2, columns: int, rows: int) -> Array[Vector2]:
-	var points: Array[Vector2] = []
-	for i in range(columns):
-		for j in range(rows):
-			points.append(rect.position + rect.size * Vector2(i / float(columns - 1), j / float(rows - 1)))
-
-	return points
-
-
-func _is_top(point: Vector2) -> bool:
-	return _top_cells.has(_tile_map.local_to_map(point))
 
 
 # Road ground that isn't hidden by a plateau or a wall
 func _is_open_road(point: Vector2) -> bool:
 	if !_road_cells.has(_tile_map.local_to_map(point)):
 		return false
-	for w in range(0, int(PLATEAU_HEIGHT) + 12, 12):
-		if _is_top(point - Vector2(0, w)):
+	for w in range(0, int(PLATEAU_HEIGHT), 12):
+		if _top_cells.has(_tile_map.local_to_map(point - Vector2(0, w))):
 			return false
 
 	return true
 
 
-func _add_shadow(sprite: Sprite2D, width: float):
-	if _shadow_texture == null:
-		_shadow_texture = _make_radial_texture(Color(0, 0, 0, 0.55))
+#########################
+###      Sprites      ###
+#########################
+
+func _add_prop(placement: Dictionary):
+	var prop_name: String = placement["name"]
+	var prop: Dictionary = _props[prop_name]
+	var texture: Texture2D = prop["texture"]
+	var scale: float = placement["scale"]
+	var raise: float = placement["raise"]
+	var pos: Vector2 = placement["pos"]
+	var layer: String = placement["layer"]
+
+	var square: Vector2i = Vector2i((pos / 256.0).floor())
+	if !_feet.has(square):
+		_feet[square] = []
+	_feet[square].append([pos, _get_foot(placement)])
+	if prop_name == LAMP:
+		_lamps.append(pos)
+
+	var sprite: Sprite2D = Sprite2D.new()
+	sprite.texture = texture
+	sprite.scale = Vector2(scale, scale)
+	sprite.flip_h = placement["flip"]
+	sprite.position = pos
+	sprite.offset = Vector2(0, -(texture.get_height() / 2.0 + raise / scale))
+	sprite.self_modulate = placement.get("tint", Color(prop.get("tint", "#ffffff")))
+	if PLANTS.has(prop_name):
+		sprite.self_modulate *= _theme.get("plants", Color.WHITE)
+#	Props lying flat on a wall face, like webs, are slanted
+#	with the wall: its edges run at half a pixel up per pixel
+#	sideways. Vertical lines stay vertical.
+	if layer == "wall" && (prop.get("flat", false) || prop.has("art_slant")):
+		var slant: float = atan(0.5) - deg_to_rad(prop.get("art_slant", 0.0))
+		if placement["is_left"]:
+			slant = -slant
+		sprite.rotation = slant
+		sprite.skew = -slant
+		sprite.scale = Vector2(scale / cos(slant), scale)
+	match layer:
+#		NOTE: flat road props are always under the creeps
+		"road":
+			sprite.z_index = 9
+			add_child(sprite)
+#		NOTE: sorted with the creeps and walls on the road
+		"wall":
+			sprite.z_index = 10
+			add_child(sprite)
+			if raise == 0.0:
+				_add_shadow_child(sprite, texture.get_width())
+#		NOTE: below the build area's marking and the towers
+		"stone":
+			sprite.z_index = 11
+			add_child(sprite)
+#		NOTE: on plateau tops, like towers
+		_:
+			sprite.z_index = 20
+			sprite.set_meta("foot", _get_foot(placement))
+			var is_in_build_area: bool = _build_cells.has(_tile_map.local_to_map(pos)) || _build_cells.has(_tile_map.local_to_map(pos - Vector2(0, 128)))
+			(_build_layer if is_in_build_area else _wild_layer).add_child(sprite)
+			var width: float = placement["rect"].size.x * (0.6 if TREES.has(prop_name) else 1.0)
+			var shadow_size: Vector2 = Vector2(width * 1.05, width * 0.45)
+			if !NO_SHADOW.has(prop_name):
+				_shadows.rects[sprite] = Rect2(pos - Vector2(shadow_size.x * 0.5, shadow_size.y * 0.62), shadow_size)
+	if SWAYING.has(prop_name):
+		sprite.material = _sway_material
+
+	if prop.has("light"):
+		_add_light(sprite, Color(prop["light"]), texture.get_size(), raise / scale)
+	if ["campfire", "cooking_pot", "brazier"].has(prop_name):
+		_add_smoke(sprite, texture.get_height(), Color(0.55, 0.75, 0.5) if prop_name == "cooking_pot" else Color(0.6, 0.6, 0.62))
+
+
+func _add_shadow_child(sprite: Sprite2D, width: float):
 	var shadow: Sprite2D = Sprite2D.new()
 	shadow.texture = _shadow_texture
 	shadow.show_behind_parent = true
-	shadow.scale = Vector2(width * 0.75, width * 0.3) / _shadow_texture.get_width()
+	shadow.scale = Vector2(width * 0.9, width * 0.36) / _shadow_texture.get_width()
 	sprite.add_child(shadow)
 
 
@@ -590,15 +1049,89 @@ func _add_light(sprite: Sprite2D, color: Color, texture_size: Vector2, raise: fl
 		_glow_texture = _make_radial_texture(Color(1, 1, 1, 1))
 	var glow: Sprite2D = Sprite2D.new()
 	glow.texture = _glow_texture
-	var material: CanvasItemMaterial = CanvasItemMaterial.new()
-	material.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
-	glow.material = material
+	glow.material = _get_additive()
 	glow.modulate = Color(color.r, color.g, color.b, LIGHT_ALPHA)
-	var glow_size: float = maxf(texture_size.x, texture_size.y) * 2.2
+	var glow_size: float = minf(maxf(texture_size.x, texture_size.y) * 2.6, 480.0)
 	glow.scale = Vector2(glow_size, glow_size * 0.75) / _glow_texture.get_width()
 	glow.position = Vector2(0, -texture_size.y * 0.6 - raise)
+#	NOTE: above the plateau's tiles, which would cut the light of
+#	a torch on a wall off at their edges
+	if sprite.z_index == 10:
+		glow.z_index = 1
 	sprite.add_child(glow)
 	_lights.append([glow, _rng.randf() * TAU])
+
+
+# Thin smoke rising from a fire
+func _add_smoke(sprite: Sprite2D, height: float, color: Color):
+	var smoke: CPUParticles2D = _make_particles(9, 3.6)
+	smoke.position = Vector2(0, -height * 0.8)
+	smoke.emission_shape = CPUParticles2D.EMISSION_SHAPE_SPHERE
+	smoke.emission_sphere_radius = 12.0
+	smoke.direction = Vector2(0.25, -1)
+	smoke.spread = 9.0
+	smoke.initial_velocity_min = 45.0
+	smoke.initial_velocity_max = 75.0
+	smoke.scale_amount_min = 0.7
+	smoke.scale_amount_max = 1.5
+	var growth: Curve = Curve.new()
+	growth.add_point(Vector2(0, 0.35))
+	growth.add_point(Vector2(1, 1))
+	smoke.scale_amount_curve = growth
+	smoke.color_ramp = _make_fade(Color(color.r, color.g, color.b, 0.24))
+	sprite.add_child(smoke)
+
+
+# Small lights drifting around a grove
+func _add_fireflies(center: Vector2, color: Color):
+	var flies: CPUParticles2D = _make_particles(14, 6.0)
+	flies.position = center + Vector2(0, -70)
+	flies.z_index = 20
+	flies.material = _get_additive()
+	flies.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	flies.emission_rect_extents = Vector2(330, 130)
+	flies.direction = Vector2(1, 0)
+	flies.spread = 180.0
+	flies.initial_velocity_min = 8.0
+	flies.initial_velocity_max = 26.0
+	flies.scale_amount_min = 0.14
+	flies.scale_amount_max = 0.3
+	flies.color_ramp = _make_fade(Color(color.r, color.g, color.b, 0.95))
+	add_child(flies)
+
+
+func _make_particles(amount: int, lifetime: float) -> CPUParticles2D:
+	if _glow_texture == null:
+		_glow_texture = _make_radial_texture(Color(1, 1, 1, 1))
+	var particles: CPUParticles2D = CPUParticles2D.new()
+	particles.texture = _glow_texture
+	particles.amount = amount
+	particles.lifetime = lifetime
+	particles.preprocess = lifetime
+	particles.gravity = Vector2.ZERO
+	particles.randomness = 0.5
+
+	return particles
+
+
+# See-through at both ends
+static func _make_fade(color: Color) -> Gradient:
+	var clear: Color = Color(color.r, color.g, color.b, 0)
+	var fade: Gradient = Gradient.new()
+	fade.offsets = PackedFloat32Array([0.0, 0.3, 0.6, 1.0])
+	fade.colors = PackedColorArray([clear, color, color, clear])
+
+	return fade
+
+
+static var _additive: CanvasItemMaterial = null
+
+static func _get_additive() -> CanvasItemMaterial:
+	if _additive == null:
+		_additive = CanvasItemMaterial.new()
+		_additive.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+
+	return _additive
 
 
 static func _make_radial_texture(color: Color) -> Texture2D:

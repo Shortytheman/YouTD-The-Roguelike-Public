@@ -40,6 +40,9 @@ func _initialize():
 	var review_list: Array = []
 
 	for sheet in data["sheets"]:
+#		Made in Blender, see make_props.py
+		if sheet["file"] == "":
+			continue
 		var path: String = _find_sheet(sheet["file"])
 		if path.is_empty():
 			print("MISSING %s" % sheet["file"])

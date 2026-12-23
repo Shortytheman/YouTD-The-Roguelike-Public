@@ -108,6 +108,13 @@ func get_buildable_cells(player: Player) -> Array[Vector2i]:
 	return buildable_cells
 
 
+# Trees and the like make way for a new tower
+func clear_props_for_tower(tower: Tower):
+	var map_props: MapProps = get_node_or_null("MapProps")
+	if map_props != null:
+		map_props.clear_for_tower(tower.get_visual_position())
+
+
 func pos_is_on_ground(pos: Vector2) -> bool:
 	var map_pos = _ground_indicator_map.local_to_map(pos)
 	var tile_data_at_pos: TileData = _ground_indicator_map.get_cell_tile_data(0, map_pos)
@@ -133,6 +140,10 @@ func _set_buildable_area_visible(value: bool):
 	for the_player in player_list:
 		var buildable_area: BuildableArea = _get_buildable_area(the_player)
 		buildable_area.visible = value
+
+	var map_props: MapProps = get_node_or_null("MapProps")
+	if map_props != null:
+		map_props.set_building(value)
 
 
 #########################

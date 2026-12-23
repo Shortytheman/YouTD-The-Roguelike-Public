@@ -68,14 +68,18 @@ func _draw():
 static func _make_material(tile_map: TileMap) -> ShaderMaterial:
 	var used: Rect2i = tile_map.get_used_rect().grow(MARGIN)
 	var layout: Image = Image.create(used.size.x, used.size.y, false, Image.FORMAT_RGBA8)
-	layout.fill(Color(0, 0, 0, 1))
-	for cell in tile_map.get_used_cells(LAYER_PLATEAU):
-		var c: Color = layout.get_pixelv(cell - used.position)
-		c.r = 1.0
-		layout.set_pixelv(cell - used.position, c)
+#	The land around a ladder map goes on beyond its tiles. The
+#	classic maps have open ground there.
+	var outside: float = 1.0 if Globals.uses_ladder_map() else 0.0
+	layout.fill(Color(outside, 0, 0, 1))
 	for cell in tile_map.get_used_cells(LAYER_ROAD):
 		var c: Color = layout.get_pixelv(cell - used.position)
 		c.g = 1.0
+		c.r = 0.0
+		layout.set_pixelv(cell - used.position, c)
+	for cell in tile_map.get_used_cells(LAYER_PLATEAU):
+		var c: Color = layout.get_pixelv(cell - used.position)
+		c.r = 1.0
 		layout.set_pixelv(cell - used.position, c)
 #	B = a plateau top is near enough that the cell can show a
 #	wall: stepping up plateau height moves one cell back in x
@@ -100,6 +104,7 @@ static func _make_material(tile_map: TileMap) -> ShaderMaterial:
 
 	var material: ShaderMaterial = ShaderMaterial.new()
 	material.shader = SHADER
+	material.set_shader_parameter("outside", outside)
 	material.set_shader_parameter("layout_map", layout_texture)
 	material.set_shader_parameter("layout_smooth", layout_texture)
 	material.set_shader_parameter("layout_origin", Vector2(used.position))

@@ -21,6 +21,12 @@ const TITLE_COLOR: Color = Color.GOLD
 const VERSION_COLOR: Color = Color.WHITE
 
 const NOTES: Array = [
+	["1.9.0", "Living maps", [
+		"Every map has its own land around the road: forests, camps, farms, graveyards, mines, ruins and more",
+		"The paving by the road fades softly into nature",
+		"Trees and the like turn see-through while you place a tower, and make way where you build",
+		"The map picker shows real pictures of the maps, with the way in and the portal",
+	]],
 	["1.8.0", "New monsters", [
 		"Seven new monsters, one for each kind of wave, each with its own way of moving and dying",
 		"Flying monsters crash to the ground when they die",

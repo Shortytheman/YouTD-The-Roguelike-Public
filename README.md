@@ -61,7 +61,8 @@ Test runs use separate save files and never touch real profiles. See
 - The roguelike mode, boons, merchant and hybrid towers are made for
   this game.
 - The art is made for this game. YouTD 2's art and sounds are not used.
-  The monsters, blood and explosions are made in
+  The monsters, blood, explosions and much of the land around the
+  roads are made in
   [Blender](https://www.blender.org).
 - Sounds are mixed from recordings by [Kenney](https://kenney.nl) and
   [rubberduck](https://opengameart.org/content/80-cc0-rpg-sfx). The

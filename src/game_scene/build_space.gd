@@ -78,6 +78,9 @@ func set_occupied_by_tower(tower: Tower, value: bool):
 	for pos in occupied_list:
 		_occupied_map[pos] = value
 
+	if value:
+		Globals.get_map().clear_props_for_tower(tower)
+
 
 # Returns an array of 4 bools, one per quarter tile. True if
 # the quarter is buildable tile and is not occupied by a
