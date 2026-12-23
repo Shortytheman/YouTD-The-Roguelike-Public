@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bd1cpwcedufav"]
+
+[ext_resource type="Texture2D" path="res://art/effects/flames_frame1.png" id="1_8yjva"]
+[ext_resource type="Texture2D" path="res://art/effects/flames_frame2.png" id="2_8nr16"]
+[ext_resource type="Texture2D" path="res://art/effects/flames_frame3.png" id="3_2rtk1"]
+[ext_resource type="Texture2D" path="res://art/effects/flames_frame4.png" id="4_t7dps"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_f1nwf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_8yjva")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_8nr16")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_2rtk1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_t7dps")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.666666666666667
+}]
+
+[node name="FlameStrikeEmbers" type="AnimatedSprite2D" unique_id=191105346]
+modulate = Color(1.0, 0.64999997615814, 0.25, 1.0)
+scale = Vector2(0.27586207, 0.27586207)
+sprite_frames = SubResource("SpriteFrames_f1nwf")
+offset = Vector2(0, -72.5)

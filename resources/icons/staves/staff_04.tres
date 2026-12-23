@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" load_steps=2 format=3 uid="uid://bxgkc7pylswh4"]
+
+[ext_resource type="Texture2D" path="res://art/icons/staves.png" id="1_qf18o"]
+
+[resource]
+atlas = ExtResource("1_qf18o")
+region = Rect2(0, 256, 128, 128)

@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bcre0h05xu5kc"]
+
+[ext_resource type="Texture2D" path="res://art/effects/shockwave_frame1.png" id="1_vxx4j"]
+[ext_resource type="Texture2D" path="res://art/effects/shockwave_frame2.png" id="2_eikcn"]
+[ext_resource type="Texture2D" path="res://art/effects/shockwave_frame3.png" id="3_6xhbh"]
+[ext_resource type="Texture2D" path="res://art/effects/shockwave_frame4.png" id="4_8dpb3"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cv4el"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_vxx4j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_eikcn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_6xhbh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_8dpb3")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.153846153846153
+}]
+
+[node name="WarstompCaster" type="AnimatedSprite2D" unique_id=332782762]
+modulate = Color(1.0, 0.87999999523163, 0.64999997615814, 1.0)
+scale = Vector2(0.55172414, 0.27586207)
+sprite_frames = SubResource("SpriteFrames_cv4el")

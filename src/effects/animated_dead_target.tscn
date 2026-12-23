@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://g0d3fiham0sk"]
+
+[ext_resource type="Texture2D" path="res://art/effects/spirit_frame1.png" id="1_hnntq"]
+[ext_resource type="Texture2D" path="res://art/effects/spirit_frame2.png" id="2_2uaae"]
+[ext_resource type="Texture2D" path="res://art/effects/spirit_frame3.png" id="3_mcwne"]
+[ext_resource type="Texture2D" path="res://art/effects/spirit_frame4.png" id="4_4ayi4"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wisel"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_hnntq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_2uaae")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_mcwne")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_4ayi4")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.666666666666667
+}]
+
+[node name="AnimatedDeadTarget" type="AnimatedSprite2D" unique_id=1676827666]
+modulate = Color(0.60000002384186, 1.0, 0.75, 1.0)
+scale = Vector2(0.40336138, 0.40336138)
+sprite_frames = SubResource("SpriteFrames_wisel")
+offset = Vector2(0, -148.75)

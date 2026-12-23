@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bgdjeu5jssgol"]
+
+[ext_resource type="Texture2D" path="res://art/effects/vortex_frame1.png" id="1_tup7a"]
+[ext_resource type="Texture2D" path="res://art/effects/vortex_frame2.png" id="2_nlqnt"]
+[ext_resource type="Texture2D" path="res://art/effects/vortex_frame3.png" id="3_b66wr"]
+[ext_resource type="Texture2D" path="res://art/effects/vortex_frame4.png" id="4_m5uej"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tdrq4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_tup7a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_nlqnt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_b66wr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_m5uej")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.666666666666667
+}]
+
+[node name="CycloneTarget" type="AnimatedSprite2D" unique_id=1799829905]
+modulate = Color(0.69999998807907, 1.0, 0.94999998807907, 1.0)
+scale = Vector2(0.4137931, 0.4137931)
+sprite_frames = SubResource("SpriteFrames_tdrq4")

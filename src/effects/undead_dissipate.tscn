@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://46wd7wksxr61"]
+
+[ext_resource type="Texture2D" path="res://art/effects/smoke_frame1.png" id="1_i1768"]
+[ext_resource type="Texture2D" path="res://art/effects/smoke_frame2.png" id="2_bjhed"]
+[ext_resource type="Texture2D" path="res://art/effects/smoke_frame3.png" id="3_7nct0"]
+[ext_resource type="Texture2D" path="res://art/effects/smoke_frame4.png" id="4_f8rbe"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_k12ju"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_i1768")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_bjhed")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_7nct0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_f8rbe")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.666666666666667
+}]
+
+[node name="UndeadDissipate" type="AnimatedSprite2D" unique_id=802433694]
+scale = Vector2(0.27118644, 0.27118644)
+sprite_frames = SubResource("SpriteFrames_k12ju")

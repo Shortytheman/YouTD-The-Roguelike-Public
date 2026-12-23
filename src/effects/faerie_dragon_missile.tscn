@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://ckc75bhlxyjjd"]
+
+[ext_resource type="Texture2D" path="res://art/effects/orb_frame1.png" id="1_q2ydb"]
+[ext_resource type="Texture2D" path="res://art/effects/orb_frame2.png" id="2_5vlik"]
+[ext_resource type="Texture2D" path="res://art/effects/orb_frame3.png" id="3_jvv4s"]
+[ext_resource type="Texture2D" path="res://art/effects/orb_frame4.png" id="4_etefs"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1iuss"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_q2ydb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_5vlik")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_jvv4s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_etefs")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.666666666666667
+}]
+
+[node name="FaerieDragonMissile" type="AnimatedSprite2D" unique_id=330206735]
+modulate = Color(1.0, 0.60000002384186, 0.89999997615814, 1.0)
+scale = Vector2(0.4137931, 0.4137931)
+sprite_frames = SubResource("SpriteFrames_1iuss")

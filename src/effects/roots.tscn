@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cedj7k4jvh5ya"]
+
+[ext_resource type="Texture2D" path="res://art/effects/roots_frame1.png" id="1_5gfse"]
+[ext_resource type="Texture2D" path="res://art/effects/roots_frame2.png" id="2_gqbfx"]
+[ext_resource type="Texture2D" path="res://art/effects/roots_frame3.png" id="3_l6ftm"]
+[ext_resource type="Texture2D" path="res://art/effects/roots_frame4.png" id="4_nol3g"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_j405a"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_5gfse")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_gqbfx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_l6ftm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_nol3g")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 8.571428571428571
+}]
+
+[node name="Roots" type="AnimatedSprite2D" unique_id=1389168558]
+modulate = Color(0.621833, 0.91, 0, 0.788235)
+scale = Vector2(0.27586207, 0.27586207)
+sprite_frames = SubResource("SpriteFrames_j405a")

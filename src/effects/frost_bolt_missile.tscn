@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://w4v40ecvuobv"]
+
+[ext_resource type="Texture2D" path="res://art/effects/orb_frame1.png" id="1_ct7gp"]
+[ext_resource type="Texture2D" path="res://art/effects/orb_frame2.png" id="2_poto3"]
+[ext_resource type="Texture2D" path="res://art/effects/orb_frame3.png" id="3_jfukg"]
+[ext_resource type="Texture2D" path="res://art/effects/orb_frame4.png" id="4_awomw"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s2sia"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ct7gp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_poto3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_jfukg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_awomw")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.666666666666667
+}]
+
+[node name="FrostBoltMissile" type="AnimatedSprite2D" unique_id=1962289078]
+modulate = Color(0.55000001192093, 0.85000002384186, 1.0, 1.0)
+scale = Vector2(0.4137931, 0.4137931)
+sprite_frames = SubResource("SpriteFrames_s2sia")

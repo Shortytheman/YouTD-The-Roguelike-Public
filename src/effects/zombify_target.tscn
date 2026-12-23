@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bupns1xva102c"]
+
+[ext_resource type="Texture2D" path="res://art/effects/spirit_frame1.png" id="1_mditk"]
+[ext_resource type="Texture2D" path="res://art/effects/spirit_frame2.png" id="2_rkalh"]
+[ext_resource type="Texture2D" path="res://art/effects/spirit_frame3.png" id="3_skgwr"]
+[ext_resource type="Texture2D" path="res://art/effects/spirit_frame4.png" id="4_465qr"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2dy7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_mditk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_rkalh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_skgwr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_465qr")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.666666666666667
+}]
+
+[node name="ZombifyTarget" type="AnimatedSprite2D" unique_id=222455523]
+modulate = Color(0.60000002384186, 1.0, 0.75, 1.0)
+scale = Vector2(0.26890758, 0.26890758)
+sprite_frames = SubResource("SpriteFrames_2dy7s")

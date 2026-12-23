@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dpin6kq1goxjp"]
+
+[ext_resource type="Texture2D" path="res://art/effects/lightning_strike_frame1.png" id="1_thudj"]
+[ext_resource type="Texture2D" path="res://art/effects/lightning_strike_frame2.png" id="2_br1pn"]
+[ext_resource type="Texture2D" path="res://art/effects/lightning_strike_frame3.png" id="3_si7j7"]
+[ext_resource type="Texture2D" path="res://art/effects/lightning_strike_frame4.png" id="4_d2jbg"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5pdnm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_thudj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_br1pn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_si7j7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_d2jbg")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.666666666666667
+}]
+
+[node name="SpellAilb" type="AnimatedSprite2D" unique_id=1948521197]
+modulate = Color(0.60000002384186, 0.80000001192093, 1.0, 1.0)
+scale = Vector2(0.27586207, 0.27586207)
+sprite_frames = SubResource("SpriteFrames_5pdnm")

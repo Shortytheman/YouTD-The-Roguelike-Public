@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://xfwkgsuv57gr"]
+
+[ext_resource type="Texture2D" path="res://art/effects/shockwave_frame1.png" id="1_8tlmu"]
+[ext_resource type="Texture2D" path="res://art/effects/shockwave_frame2.png" id="2_ywwxq"]
+[ext_resource type="Texture2D" path="res://art/effects/shockwave_frame3.png" id="3_ta5b5"]
+[ext_resource type="Texture2D" path="res://art/effects/shockwave_frame4.png" id="4_oe615"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2u37e"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_8tlmu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_ywwxq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ta5b5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_oe615")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.666666666666667
+}]
+
+[node name="ShockwaveMissile" type="AnimatedSprite2D" unique_id=1487845577]
+modulate = Color(1.0, 0.87999999523163, 0.64999997615814, 1.0)
+scale = Vector2(0.4137931, 0.4137931)
+sprite_frames = SubResource("SpriteFrames_2u37e")
+offset = Vector2(0, -145)

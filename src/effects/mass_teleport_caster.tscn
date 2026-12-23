@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://c2q5uy4lvqaru"]
+
+[ext_resource type="Texture2D" path="res://art/effects/light_beam_frame1.png" id="1_i8rnn"]
+[ext_resource type="Texture2D" path="res://art/effects/light_beam_frame2.png" id="2_m7aoq"]
+[ext_resource type="Texture2D" path="res://art/effects/light_beam_frame3.png" id="3_t1xhe"]
+[ext_resource type="Texture2D" path="res://art/effects/light_beam_frame4.png" id="4_5so0o"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_v3xtr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_i8rnn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_m7aoq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_t1xhe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_5so0o")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.666666666666667
+}]
+
+[node name="MassTeleportCaster" type="AnimatedSprite2D" unique_id=1096427869]
+modulate = Color(1.0, 0.9200000166893, 0.60000002384186, 1.0)
+scale = Vector2(0.27586207, 0.27586207)
+sprite_frames = SubResource("SpriteFrames_v3xtr")

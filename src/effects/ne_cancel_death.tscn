@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://ciisf2opa4msn"]
+
+[ext_resource type="Texture2D" path="res://art/effects/spirit_frame1.png" id="1_sfcuq"]
+[ext_resource type="Texture2D" path="res://art/effects/spirit_frame2.png" id="2_on6kv"]
+[ext_resource type="Texture2D" path="res://art/effects/spirit_frame3.png" id="3_lenke"]
+[ext_resource type="Texture2D" path="res://art/effects/spirit_frame4.png" id="4_yex8k"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_j50ne"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_sfcuq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_on6kv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_lenke")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_yex8k")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.666666666666667
+}]
+
+[node name="NeCancelDeath" type="AnimatedSprite2D" unique_id=2088017388]
+modulate = Color(0.75, 0.55000001192093, 1.0, 1.0)
+scale = Vector2(0.26890758, 0.26890758)
+sprite_frames = SubResource("SpriteFrames_j50ne")

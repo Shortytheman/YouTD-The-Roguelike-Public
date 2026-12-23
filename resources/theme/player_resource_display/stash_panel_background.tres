@@ -1,0 +1,11 @@
+[gd_resource type="StyleBoxTexture" load_steps=3 format=3 uid="uid://c4rv27uxbm00c"]
+
+[ext_resource type="Texture2D" path="res://art/ui/hud_atlas.png" id="1_hq5m6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_58l2a"]
+atlas = ExtResource("1_hq5m6")
+region = Rect2(956, 126, 1087, 161)
+
+[resource]
+texture = SubResource("AtlasTexture_58l2a")
+axis_stretch_horizontal = 1

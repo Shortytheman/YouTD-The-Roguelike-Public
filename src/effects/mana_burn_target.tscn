@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dlpk5wbhmrcvu"]
+
+[ext_resource type="Texture2D" path="res://art/effects/purge_frame1.png" id="1_dp5lq"]
+[ext_resource type="Texture2D" path="res://art/effects/purge_frame2.png" id="2_cmhd6"]
+[ext_resource type="Texture2D" path="res://art/effects/purge_frame3.png" id="3_7nac3"]
+[ext_resource type="Texture2D" path="res://art/effects/purge_frame4.png" id="4_u3hgy"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dxe43"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_dp5lq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_cmhd6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_7nac3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_u3hgy")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.666666666666667
+}]
+
+[node name="ManaBurnTarget" type="AnimatedSprite2D" unique_id=1333494183]
+modulate = Color(0.64999997615814, 0.40000000596046, 0.89999997615814, 1.0)
+scale = Vector2(0.27586207, 0.27586207)
+sprite_frames = SubResource("SpriteFrames_dxe43")

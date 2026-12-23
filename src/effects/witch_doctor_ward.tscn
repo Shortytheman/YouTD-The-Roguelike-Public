@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://ufi3015bf8u5"]
+
+[ext_resource type="Texture2D" path="res://art/effects/witch_doctor_ward.png" id="1_7umwe"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_35nx7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_7umwe")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="WitchDoctorWard" type="AnimatedSprite2D" unique_id=722211943]
+scale = Vector2(0.6666667, 0.6666667)
+sprite_frames = SubResource("SpriteFrames_35nx7")
+offset = Vector2(0, -192)

@@ -1,0 +1,1452 @@
+{
+	"abominable_snowman": {
+		"windup": "the shaggy white yeti rears back and raises both huge fists high",
+		"strike": "it slams both fists forward, snow and ice chunks bursting from the impact",
+		"recover": "it stands hunched and panting, breath steaming, snow drifting down"
+	},
+	"frost_root": {
+		"windup": "the frozen roots coil back and the frost crystals on its branches brighten",
+		"strike": "a thick icy root lashes forward like a whip, ice shards flying off it",
+		"recover": "the root curls back into place, the crystal glow fading"
+	},
+	"icy_skulls": {
+		"windup": "the eye sockets of the piled skulls light up with pale blue fire",
+		"strike": "the top skull's jaw gapes open and breathes a cone of freezing mist",
+		"recover": "the jaw closes, frost mist lingering, the glow dimming"
+	},
+	"lesser_ice_defender": {
+		"windup": "the armored ice soldier raises his crystal sword above his shoulder",
+		"strike": "he slashes forward, leaving a bright arc of frost in the air",
+		"recover": "the sword is lowered, a trail of frost particles fading"
+	},
+	"small_frozen_mushroom": {
+		"windup": "the frosted mushroom caps swell and glow faintly blue",
+		"strike": "the caps puff out a glittering cloud of freezing spores",
+		"recover": "the spores drift away and the caps relax"
+	},
+	"snowy_pebble": {
+		"windup": "the snow-covered stone shudders, its cracks glowing blue",
+		"strike": "a ring-shaped shockwave of snow bursts outward from the stone",
+		"recover": "the snow settles back around the stone"
+	},
+	"baby_tuskin": {
+		"windup": "the young walrus-man winds his arm back, a snowball held behind his head",
+		"strike": "he hurls the snowball forward, arm fully stretched",
+		"recover": "he follows through, leaning forward, snow flakes in the air"
+	},
+	"cold_obelisk": {
+		"windup": "the runes on the ice column light up one by one from the bottom to the top",
+		"strike": "the tip of the obelisk flashes bright white-blue and fires a beam of frost",
+		"recover": "the runes dim from the top down"
+	},
+	"cold_troll": {
+		"windup": "the young blue-skinned troll pulls his ice-tipped spear back over his shoulder",
+		"strike": "he thrusts the spear forward with a burst of frost at the tip",
+		"recover": "he pulls the spear back, frost shards falling"
+	},
+	"frosty_rock": {
+		"windup": "pale blue light gathers inside the cracks of the frozen rock",
+		"strike": "sharp ice spikes erupt from the rock in all directions",
+		"recover": "the spikes shrink back into the rock, the light fading"
+	},
+	"magna_warrior": {
+		"windup": "the hulking frost warrior heaves a huge icy hammer over his head",
+		"strike": "he smashes the hammer down, ice shards exploding from the impact",
+		"recover": "he lifts the hammer back up, frost dust in the air"
+	},
+	"polar_bear_cub": {
+		"windup": "the young polar bear rears up on its hind legs",
+		"strike": "it swipes a paw through the air, claws leaving a trail of frost",
+		"recover": "it drops back onto all fours with a puff of snow"
+	},
+	"small_ice_mine": {
+		"windup": "the crystal core in the center of the ice mine flashes brightly",
+		"strike": "a ring-shaped frost nova bursts out from the mine",
+		"recover": "the ice shards settle, the core dimming"
+	},
+	"tundra_stalker": {
+		"windup": "the fur-clad hunter draws his bow, an arrow of ice nocked",
+		"strike": "he releases the arrow, the bowstring snapping forward, frost trailing the arrow",
+		"recover": "he lowers the bow and reaches for the next arrow"
+	},
+	"chilled_spire": {
+		"windup": "the crown of ice crystals at the top of the spire glows brighter and brighter",
+		"strike": "the crystals flash and fire a freezing beam of white-blue light",
+		"recover": "the glow fades, frost mist around the crystals"
+	},
+	"ice_battery": {
+		"windup": "the ice cells of the battery charge up one by one, glowing brighter",
+		"strike": "the battery discharges a crackling burst of ice energy from its top",
+		"recover": "the cells are dim and frosted over"
+	},
+	"icy_core": {
+		"windup": "the floating ice core spins faster, snow swirling around it",
+		"strike": "the core releases a pulse wave of frost",
+		"recover": "the core slows down, snowflakes drifting"
+	},
+	"icy_spirit": {
+		"windup": "the translucent ice spirit pulls its arms in, gathering swirling snow",
+		"strike": "it throws its arms wide, releasing a ring-shaped ice nova",
+		"recover": "it hovers calmly, its glow pulsing softly"
+	},
+	"igloo": {
+		"windup": "the doorway and the cracks of the igloo start glowing blue from inside",
+		"strike": "a blast of blizzard wind and bright blue light bursts out of the doorway",
+		"recover": "the glow fades, snow blowing around the igloo"
+	},
+	"sea_turtle": {
+		"windup": "the turtle pulls its head into its shell as icy water swirls around it",
+		"strike": "it lunges its head out and spits a jet of freezing water",
+		"recover": "it pulls its head back, droplets freezing in the air"
+	},
+	"young_northern_troll": {
+		"windup": "the troll pulls an ice axe back behind his head",
+		"strike": "he throws the axe, which spins forward trailing frost",
+		"recover": "he leans forward with his arm outstretched, reaching for another axe"
+	},
+	"ebonfrost_crystal": {
+		"windup": "black frost tendrils crawl up the pillar and the crystal on top darkens",
+		"strike": "the crystal flares with dark blue light and bursts of black ice",
+		"recover": "the tendrils recede and the crystal's glow calms"
+	},
+	"fisherman": {
+		"windup": "the old fisherman swings his fishing rod back over his shoulder",
+		"strike": "he whips the rod forward, the line and an icy hook flying out",
+		"recover": "he reels the line back in"
+	},
+	"frozen_well": {
+		"windup": "freezing mist rises from the well and its rim frosts over",
+		"strike": "a geyser of freezing water erupts upward out of the well",
+		"recover": "the water falls back as ice crystals"
+	},
+	"genis_sage": {
+		"windup": "the robed water mage raises his staff, an orb of water forming above it",
+		"strike": "he thrusts the staff forward and the water orb fires as a freezing bolt",
+		"recover": "he lowers the staff, water droplets in the air"
+	},
+	"lich_king": {
+		"windup": "the armored Lich King raises his runeblade overhead, eyes blazing blue",
+		"strike": "he swings the runeblade down, releasing a wave of frost",
+		"recover": "the blade rests point-down, cold mist rolling from it"
+	},
+	"safirons_cold_grave": {
+		"windup": "the frozen tombstone cracks and glows, a skeletal hand rising from the grave",
+		"strike": "a spectral ice skeleton bursts up out of the grave",
+		"recover": "the specter sinks back into the grave, mist lingering"
+	},
+	"taita_the_hermit": {
+		"windup": "the old hermit on a small snowy peak raises his gnarled staff",
+		"strike": "he slams the staff down and a burst of snow and ice blasts outward",
+		"recover": "he leans on his staff, snow settling around him"
+	},
+	"the_frozen_wyrm": {
+		"windup": "the frost dragon rears its head back, its chest glowing blue",
+		"strike": "it breathes a cone of freezing frost",
+		"recover": "it lowers its head, frost mist curling from its mouth"
+	},
+	"tidewater_stream": {
+		"windup": "the water of the stream rises into a curling wave",
+		"strike": "the wave crashes forward, freezing in mid-air",
+		"recover": "the water flows back into its bed"
+	},
+	"ymir": {
+		"windup": "the frost giant raises both enormous fists above his head",
+		"strike": "he slams the ground, an icy shockwave cracking outward",
+		"recover": "he straightens up, ice shards falling around him"
+	},
+	"astral_lantern": {
+		"windup": "the ornate brass lantern on its post flares, starry light swirling inside the glass",
+		"strike": "a bright beam of star-flecked arcane light shoots out of the lantern",
+		"recover": "the light inside settles back to a soft starry glow"
+	},
+	"glowing_solar_orb": {
+		"windup": "the golden orb on its stone holder brightens like a small sun",
+		"strike": "it releases a blazing ray of sunlight, golden sparks flying",
+		"recover": "the orb dims back to a warm pulsing glow"
+	},
+	"lesser_astral_defender": {
+		"windup": "the armored knight of pale starlight raises a glowing golden sword",
+		"strike": "he slashes forward, leaving a bright arc of golden light",
+		"recover": "the sword is lowered, motes of starlight fading"
+	},
+	"minor_magic_ruin": {
+		"windup": "the broken arch of old stones lights up, glowing runes sparkling inside it",
+		"strike": "a burst of sparkling elemental magic shoots out of the ruin",
+		"recover": "the runes flicker and fade back to a faint shimmer"
+	},
+	"ruined_sun_pedestal": {
+		"windup": "a cracked stone pedestal with a sun disc on top, the disc starts to glow",
+		"strike": "the sun disc fires a bright beam of golden light",
+		"recover": "the disc cools back to dull gold, a few sparks drifting off"
+	},
+	"holy_energy": {
+		"windup": "a floating crystal of pure holy light above its stone base gathers bright white rays",
+		"strike": "it flashes with blinding white light and fires a radiant beam",
+		"recover": "the crystal hums and slowly dims, rays fading"
+	},
+	"magic_battery": {
+		"windup": "an arcane device of crystal cells and brass coils, the cells fill with glowing blue magic",
+		"strike": "an arc of arcane energy jumps out of the top coil",
+		"recover": "the cells drain to half glow, small sparks crackling"
+	},
+	"mana-touched_drake": {
+		"windup": "a small playful faerie dragon with butterfly wings rears up, mana glowing in its mouth",
+		"strike": "it breathes a shimmering stream of colorful mana",
+		"recover": "it flutters its wings and settles, a few glittering motes left"
+	},
+	"princess_of_light": {
+		"windup": "an elegant princess in a white and gold gown raises a staff with a radiant crystal",
+		"strike": "she points the staff forward and a bolt of pure light shoots out",
+		"recover": "she lowers the staff gracefully, the crystal glowing softly"
+	},
+	"solar_emitter": {
+		"windup": "a golden sun dish on a carved pillar turns and gathers bright sunlight",
+		"strike": "a wide wave of golden sunlight blasts out from the dish",
+		"recover": "the dish dims, shimmering heat in the air"
+	},
+	"sun_crusader": {
+		"windup": "a holy knight in golden plate armor with a sun emblem lifts his warhammer",
+		"strike": "he smashes the hammer down with a flash of holy light",
+		"recover": "he stands ready again, golden light fading from the hammer"
+	},
+	"warrior_of_light": {
+		"windup": "a radiant warrior in shining white armor raises a sword of light above his head",
+		"strike": "he swings down and a crescent wave of light flies forward",
+		"recover": "he steps back into his stance, the sword still faintly glowing"
+	},
+	"basic_knowledge": {
+		"windup": "a lectern with a large open book, its pages flutter and glow with blue runes",
+		"strike": "a glowing rune flies off the page as a bolt of energy",
+		"recover": "the pages settle down, runes dimming"
+	},
+	"healing_obelisk": {
+		"windup": "a white stone obelisk with golden carvings, the carvings fill with holy light",
+		"strike": "a pulse of golden holy energy bursts from its tip",
+		"recover": "the light sinks back into the carvings"
+	},
+	"initiate_elementalist": {
+		"windup": "a young mage in simple blue robes gathers swirling fire, water and air between his hands",
+		"strike": "he throws a small orb of mixed elements forward",
+		"recover": "he shakes out his hands, a few elemental sparks fading"
+	},
+	"lesser_priest": {
+		"windup": "a humble priest in white robes raises a holy symbol that starts to shine",
+		"strike": "a small smite of golden light shoots from the symbol",
+		"recover": "he lowers the symbol and bows his head"
+	},
+	"lunar_sentinel": {
+		"windup": "a ghostly stone watcher statue with a crescent moon emblem, its eyes glow silver",
+		"strike": "a silvery moonbeam shoots from its eyes",
+		"recover": "the glow in its eyes fades to a faint silver"
+	},
+	"small_light": {
+		"windup": "a small floating orb of bright white light above a stone bowl swells up",
+		"strike": "it shoots a bright beam of holy light",
+		"recover": "the orb shrinks back and gently bobs"
+	},
+	"small_serpent_ward": {
+		"windup": "a carved wooden totem with a coiled serpent head, the serpent's eyes glow blue",
+		"strike": "the serpent head spits a bolt of blue magic",
+		"recover": "the eyes dim, wisps of blue mist around the totem"
+	},
+	"star_gazer": {
+		"windup": "an old astronomer in a starry robe looks through a brass telescope, stars gathering above it",
+		"strike": "a shooting star streaks out of the telescope",
+		"recover": "he adjusts the telescope, stardust drifting down"
+	},
+	"teacher": {
+		"windup": "an old scholar in robes with a pointer stick and a small chalkboard raises the stick",
+		"strike": "he snaps the stick forward and a glowing chalk symbol flies out",
+		"recover": "he taps the chalkboard, chalk dust drifting"
+	},
+	"astral_rift": {
+		"windup": "a swirling vortex of stars and purple space floating in a ring of broken stones begins to spin faster",
+		"strike": "the rift flares open and a blast of cosmic energy shoots out",
+		"recover": "the vortex slows back to a calm spiral"
+	},
+	"drake_whisperer": {
+		"windup": "a robed elven mage stands with a small blue drake on his shoulder, he raises his arm and the drake spreads its wings",
+		"strike": "the drake leaps off and breathes a stream of blue fire",
+		"recover": "the drake lands back on his shoulder, folding its wings"
+	},
+	"library_of_alexandria": {
+		"windup": "a grand ancient library building with marble columns and stacked books, golden light shines from inside",
+		"strike": "a whirl of glowing pages flies out of its doors",
+		"recover": "the pages flutter back inside, the light softening"
+	},
+	"nortrom_the_silencer": {
+		"windup": "a silent hooded warrior in purple and gold armor with a glaive, his finger raised to his lips",
+		"strike": "he throws the glowing glaive forward with a purple trail",
+		"recover": "the glaive returns to his hand"
+	},
+	"owl_of_wisdom": {
+		"windup": "a large wise owl with glowing blue eyes perched on an ancient stone, it spreads its wings",
+		"strike": "it flaps hard and fires a burst of arcane feathers",
+		"recover": "it folds its wings and blinks slowly"
+	},
+	"planar_gate": {
+		"windup": "a tall stone archway with a shimmering portal to the astral plane, glowing figures gather inside",
+		"strike": "a glowing spirit figure flies out of the portal",
+		"recover": "the portal ripples and calms down"
+	},
+	"sorceress": {
+		"windup": "a beautiful sorceress in flowing violet and gold robes raises both hands, dreamy magic swirling",
+		"strike": "she releases a bright spiral of arcane energy",
+		"recover": "she lowers her hands, sparkles drifting around her"
+	},
+	"time_manipulator": {
+		"windup": "an elven mage in dark blue robes holds up a large glowing hourglass",
+		"strike": "the hourglass flips and a ring of golden clock runes bursts outward",
+		"recover": "the sand settles and the runes fade"
+	},
+	"timevault": {
+		"windup": "a heavy round stone vault door covered in clock gears and dials, the gears start turning",
+		"strike": "the vault opens a crack and a beam of time energy shoots out",
+		"recover": "the door seals again, the gears slowing"
+	},
+	"witch_doctor": {
+		"windup": "a troll witch doctor with a skull mask and a voodoo staff shakes the staff, green smoke rising",
+		"strike": "he throws a glowing voodoo bottle that bursts in green flame",
+		"recover": "he dances back into his stance, rattling his staff"
+	},
+	"broken_cage": {
+		"windup": "a rusted, broken iron cage with dark purple shadows writhing inside, the shadows press against the bars",
+		"strike": "a shadowy hand lashes out between the bars",
+		"recover": "the shadow pulls back into the cage"
+	},
+	"dark_fire_pit": {
+		"windup": "a stone fire pit with black and purple flames, the flames rise high",
+		"strike": "a ball of dark purple fire is spat out",
+		"recover": "the flames sink back down, smoking"
+	},
+	"haunted_rubble": {
+		"windup": "a pile of broken stones with a ghostly face forming in the rubble",
+		"strike": "a wailing ghost flies out of the rubble",
+		"recover": "the ghost fades back into the stones"
+	},
+	"lesser_dark_defender": {
+		"windup": "an armored dark knight in black spiked plate raises a jagged black sword",
+		"strike": "he slashes forward, leaving a trail of dark purple smoke",
+		"recover": "he lowers the sword, shadows curling off the blade"
+	},
+	"small_frost_fire": {
+		"windup": "a small brazier burning with pale blue ghostly coldfire, the flames flare up",
+		"strike": "a burst of blue coldfire sprays out",
+		"recover": "the coldfire flickers back down"
+	},
+	"tentacle_spawn": {
+		"windup": "dark slimy tentacles rising from a crack in the ground coil back",
+		"strike": "one tentacle whips forward hard",
+		"recover": "the tentacles sway slowly back into place"
+	},
+	"tombstone": {
+		"windup": "an old cracked tombstone with a faint green glow, a skeletal hand rises from the grave",
+		"strike": "a bolt of deathly green energy shoots from the tombstone",
+		"recover": "the hand sinks back into the earth"
+	},
+	"cursed_grounds": {
+		"windup": "a split, cursed rock formation with dark cracks, the cracks start to glow sickly purple",
+		"strike": "a spray of dark curse magic erupts from the cracks",
+		"recover": "the glow fades, dark mist seeping out"
+	},
+	"dark_battery": {
+		"windup": "a dark iron device with black crystal cells, the cells fill with purple shadow energy",
+		"strike": "an arc of shadow energy jumps out of the top",
+		"recover": "the cells drain, wisps of shadow curling off"
+	},
+	"hall_of_souls": {
+		"windup": "a gloomy small stone mausoleum hall with ghostly souls drifting around its pillars, the souls gather at the door",
+		"strike": "a vengeful soul screams out of the doorway",
+		"recover": "the remaining souls drift calmly around the pillars"
+	},
+	"lunar_emitter": {
+		"windup": "a dark stone pillar with a silver crescent moon dish, the dish gathers pale moonlight",
+		"strike": "a wave of cold silver moonlight pulses out",
+		"recover": "the dish dims back to a faint silver glow"
+	},
+	"mister_fireflies": {
+		"windup": "a strange gentleman in a dark top hat surrounded by glowing moths, the moths swarm into a cloud",
+		"strike": "the glowing moths fly out in a swarm",
+		"recover": "the moths flutter back around his hat"
+	},
+	"sacrificial_lamb": {
+		"windup": "a white lamb tied to a dark stone altar, the altar's runes glow red",
+		"strike": "a pulse of dark red energy bursts out of the altar",
+		"recover": "the runes dim, the lamb bleats quietly"
+	},
+	"shard_of_souls": {
+		"windup": "a jagged floating dark crystal with trapped souls glowing inside, the souls swirl faster",
+		"strike": "a spectral chain of soul energy lashes out",
+		"recover": "the souls slow down inside the crystal"
+	},
+	"undisturbed_crypt": {
+		"windup": "an old stone crypt with a pillar of darkness rising from its roof, the darkness thickens",
+		"strike": "a bolt of black energy shoots from the pillar",
+		"recover": "the darkness settles back into a slow column"
+	},
+	"void_drake": {
+		"windup": "a sleek black and purple dragon with void-dark wings rears back, purple energy in its throat",
+		"strike": "it breathes a stream of swirling void energy",
+		"recover": "it closes its jaws and folds its wings"
+	},
+	"bone_shrine": {
+		"windup": "a small shrine built from bones and skulls, the skulls' eyes glow red",
+		"strike": "a bone shard flies out with a red trail",
+		"recover": "the glow in the skulls fades"
+	},
+	"buried_soul": {
+		"windup": "a ghostly figure half buried in a grave, it claws its way up",
+		"strike": "it throws a ball of pale soul energy",
+		"recover": "it sinks back halfway into the grave"
+	},
+	"essence_of_fury": {
+		"windup": "a piece of a black heart on a stone, pulsing with dark red veins, it beats faster",
+		"strike": "it bursts out a cloud of dark poison",
+		"recover": "it slows to a steady dark pulse"
+	},
+	"lesser_skeletal_mage": {
+		"windup": "a skeleton mage in torn dark robes raises a bone staff with a green gem",
+		"strike": "a bolt of green necrotic magic shoots from the staff",
+		"recover": "he lowers the staff, green smoke curling"
+	},
+	"necromantic_altar": {
+		"windup": "a dark stone statue haunted by ghostly faces, the faces scream out of the stone",
+		"strike": "a blast of ghostly energy shoots out",
+		"recover": "the faces sink back into the statue"
+	},
+	"small_bug_nest": {
+		"windup": "a small lumpy insect nest with holes, bugs start crawling out",
+		"strike": "a swarm of dark bugs shoots out of the holes",
+		"recover": "the bugs crawl back inside"
+	},
+	"thief_apprentice": {
+		"windup": "a young hooded thief in dark leather crouches and pulls out a dagger",
+		"strike": "he throws the dagger forward fast",
+		"recover": "he flips another dagger in his hand, a gold coin glinting"
+	},
+	"village_witch": {
+		"windup": "a small young witch with a pointy hat and broom stirs a bubbling cauldron",
+		"strike": "she throws a green potion that bursts in a puff",
+		"recover": "she goes back to stirring, giggling"
+	},
+	"black_dragon_roost": {
+		"windup": "a big black dragon perched on a rocky roost with bones, it rears up and spreads its wings",
+		"strike": "it breathes a stream of black and purple dragonfire",
+		"recover": "it settles down on the roost, smoke rising from its nostrils"
+	},
+	"chaos_warlock": {
+		"windup": "a demonic warlock with horns and dark red robes gathers a ball of chaos fire",
+		"strike": "he hurls the green and red chaos fireball",
+		"recover": "he lowers his hands, chaos sparks dancing"
+	},
+	"death_knight": {
+		"windup": "a death knight in black runic plate armor with a glowing blue runeblade raises the blade",
+		"strike": "he slashes down, a wave of cold blue soul energy flying out",
+		"recover": "he stands tall again, souls swirling around the blade"
+	},
+	"dreadlord": {
+		"windup": "a tall vampire dreadlord with bat wings and claws spreads his wings",
+		"strike": "he slashes forward with dark claws, a swarm of bats flying out",
+		"recover": "he folds his wings and smirks"
+	},
+	"hell_bat": {
+		"windup": "the hell bat spreads its huge leathery wings wide and rears back on its perch, its jaws opening, purple shadow flame gathering in its mouth",
+		"strike": "it lunges forward to the right with a screech, a small shrieking bat bursting out of its jaws in a puff of purple shadow",
+		"recover": "it folds its wings half closed and settles back on its perch, wisps of purple smoke curling from its jaws"
+	},
+	"dutchmans_grave": {
+		"windup": "a sailor's grave with a broken ship mast and rotted anchor, a ghostly pirate rises from it",
+		"strike": "the ghost fires a spectral cannonball",
+		"recover": "the ghost sinks back into the grave"
+	},
+	"harby": {
+		"windup": "an obsidian black statue of a warrior in a dark shroud, it raises its stone sword",
+		"strike": "the sword slashes down with a crack of dark energy",
+		"recover": "the statue returns to its still pose"
+	},
+	"it": {
+		"windup": "an unsightly many-eyed tentacled creature from another realm, its eyes glow",
+		"strike": "it casts a curse, dark runes flying from its eyes",
+		"recover": "its eyes blink and the tentacles calm"
+	},
+	"kraken": {
+		"windup": "a giant kraken rising from a small pool, tentacles curl back",
+		"strike": "a massive tentacle slams forward, splashing water",
+		"recover": "the tentacle sinks back into the pool"
+	},
+	"monolith_of_chaos": {
+		"windup": "a tall black monolith with glowing green fel runes, the runes blaze",
+		"strike": "a wave of green chaos fire blasts outward",
+		"recover": "the runes dim to a low green glow"
+	},
+	"plagued_crypt": {
+		"windup": "a corrupted crypt with a siege catapult on top, the arm pulls back loaded with green plague",
+		"strike": "it launches a ball of glowing green plague",
+		"recover": "the arm swings back, green fumes drifting"
+	},
+	"shadow": {
+		"windup": "a living shadow figure in a dark hood with glowing white eyes leans back, darkness gathering",
+		"strike": "it lashes out with a whip of pure darkness",
+		"recover": "the darkness pulls back into its form"
+	},
+	"soul_vault": {
+		"windup": "a heavy dark stone vault with chains and glowing purple soul light leaking from its seams",
+		"strike": "the doors burst open and screaming souls fly out",
+		"recover": "the doors slam shut, chains rattling"
+	},
+	"soulflame_device": {
+		"windup": "a dark iron machine with a glass chamber of green soulflame, the flame roars",
+		"strike": "it sprays a jet of green soulfire",
+		"recover": "the flame sinks back into the chamber"
+	},
+	"spider_queen": {
+		"windup": "a giant black and purple spider queen rears up on her back legs, fangs dripping",
+		"strike": "she spits a glob of green venom",
+		"recover": "she lowers back onto her legs"
+	},
+	"the_council_of_demons": {
+		"windup": "a ring of hooded demons with horns around a burning red runic circle, they raise their hands",
+		"strike": "a pillar of demonic red fire erupts from the circle",
+		"recover": "the fire sinks into the circle, the demons lower their hands"
+	},
+	"broken_fire_pit": {
+		"windup": "a cracked stone fire pit with glowing embers, the flames rise",
+		"strike": "a gout of fire bursts out",
+		"recover": "the flames fall back to embers"
+	},
+	"felweed": {
+		"windup": "a twisted thorny weed with burning green fel flowers, the flowers open",
+		"strike": "it spits a burning fel seed",
+		"recover": "the flowers close, smoldering"
+	},
+	"fiery_pebble": {
+		"windup": "a small glowing lava pebble, it heats up bright orange",
+		"strike": "it shoots out a small burst of lava",
+		"recover": "it cools to a dull red glow"
+	},
+	"lesser_flamy_defender": {
+		"windup": "an armored knight in red-hot plate armor raises a flaming sword",
+		"strike": "he slashes forward with a burst of flame",
+		"recover": "he lowers the sword, flames flickering on the blade"
+	},
+	"small_fire_sprayer": {
+		"windup": "a small brass fire-spraying device with a nozzle, it builds up pressure",
+		"strike": "it sprays a jet of fire from the nozzle",
+		"recover": "the nozzle smokes"
+	},
+	"small_torch": {
+		"windup": "a tall iron torch with a magical orange flame, the flame grows",
+		"strike": "flaming bolts fly out of the torch in several directions",
+		"recover": "the flame settles back down"
+	},
+	"caged_fire": {
+		"windup": "a demonic fire trapped in a magical iron cage with glowing runes, the fire rages against the bars",
+		"strike": "a blast of fire bursts through the bars",
+		"recover": "the runes flare and the fire calms"
+	},
+	"cruel_fire": {
+		"windup": "a cruel fire burning with a grinning face in the flames, it grows tall",
+		"strike": "it spits a burst of fire",
+		"recover": "the face sinks back into the flames"
+	},
+	"fire_battery": {
+		"windup": "a brass device with glass cells full of fire, the cells glow bright",
+		"strike": "a burst of fire leaps from the top",
+		"recover": "the cells dim, smoke rising"
+	},
+	"geothermal_extractor": {
+		"windup": "a stone and iron drilling machine over a lava vent, its pipes glow",
+		"strike": "it blasts a jet of steam and lava",
+		"recover": "the pipes hiss and cool"
+	},
+	"inflamed_stone": {
+		"windup": "a large stone glowing with molten cracks, the cracks blaze bright",
+		"strike": "a flaming chunk of rock shoots out",
+		"recover": "the cracks dim to a red glow"
+	},
+	"little_phoenix": {
+		"windup": "a small fiery phoenix perched on a burning branch spreads its flaming wings",
+		"strike": "it flaps and shoots several fire feathers",
+		"recover": "it folds its wings, embers drifting"
+	},
+	"portal_to_swine_purgatory": {
+		"windup": "a fiery stone portal, a burning pig appears inside it",
+		"strike": "a flaming pig flies out of the portal",
+		"recover": "the portal flickers back to swirling fire"
+	},
+	"shaman": {
+		"windup": "an orc shaman with a wolf pelt and a totem staff raises the staff, fire spirits gathering",
+		"strike": "he releases a burst of spirit fire",
+		"recover": "he plants the staff on the ground"
+	},
+	"area_roaster": {
+		"windup": "a big iron roasting grill with flames below, the flames roar up",
+		"strike": "fire bursts out in several directions",
+		"recover": "the flames die back down, smoke rising"
+	},
+	"ash_geyser": {
+		"windup": "a sleeping stone geyser crater, ash starts bubbling",
+		"strike": "it erupts with a fountain of fire and ash",
+		"recover": "the ash settles back into the crater"
+	},
+	"burning_watchtower": {
+		"windup": "a small wooden watchtower on fire, an archer on top draws a flaming arrow",
+		"strike": "he fires the flaming arrow",
+		"recover": "he reaches for another arrow"
+	},
+	"embershell_turtle_hatchling": {
+		"windup": "a small turtle with a glowing ember shell pulls into its shell, the shell glows",
+		"strike": "it shoots a burst of embers from its shell",
+		"recover": "it pokes its head back out"
+	},
+	"fenced_flames": {
+		"windup": "a fire burning inside a small wooden and iron fence, the flames press against the fence",
+		"strike": "a flame lashes over the fence",
+		"recover": "the flames settle back inside"
+	},
+	"fiery_dog": {
+		"windup": "a hellhound with a burning mane crouches and snarls",
+		"strike": "it lunges forward, breathing a short burst of fire",
+		"recover": "it sits back down, embers falling from its fur"
+	},
+	"firestorm_cell": {
+		"windup": "a brass device with a glass sphere of swirling fire, the fire swirls faster",
+		"strike": "it releases a fiery explosion from the sphere",
+		"recover": "the fire calms inside the sphere"
+	},
+	"lesser_elemental_ghost": {
+		"windup": "a ghost made of flickering fire, water and wind glows brighter",
+		"strike": "it throws a ball of mixed elemental energy",
+		"recover": "it floats and calms down"
+	},
+	"small_brazier": {
+		"windup": "a small iron brazier with burning coals, the coals flare up",
+		"strike": "several fireballs shoot out quickly",
+		"recover": "the coals settle"
+	},
+	"black_rock_totem": {
+		"windup": "a tall carved black rock totem with orc war symbols, the symbols glow red",
+		"strike": "a pulse of red war energy bursts from the totem",
+		"recover": "the symbols dim"
+	},
+	"crimson_wyrm": {
+		"windup": "a greedy crimson red dragon coiled around a pile of gold, it rears back",
+		"strike": "it breathes a stream of fire",
+		"recover": "it curls back around its gold"
+	},
+	"dragon_sorcerer": {
+		"windup": "a dragon-like sorcerer in red robes raises his clawed hands, fire swirling",
+		"strike": "he casts a burst of dragon fire",
+		"recover": "he lowers his hands, flames fading"
+	},
+	"fire_star": {
+		"windup": "a spiked metal war machine shaped like a star with a burning core, the spikes glow",
+		"strike": "it fires a blazing fireball from its core",
+		"recover": "the core dims, smoke curling"
+	},
+	"living_volcano": {
+		"windup": "a small living volcano with a stern rock face, lava bubbles in its crater",
+		"strike": "it erupts, spewing lava",
+		"recover": "the lava sinks back, steam rising"
+	},
+	"meteor_totem": {
+		"windup": "a stone totem with a meteor carving on top, the carving burns",
+		"strike": "a small meteor launches from the top",
+		"recover": "the carving cools"
+	},
+	"servant_of_the_twin_flames": {
+		"windup": "a warrior with two flaming swords, one red and one blue fire, crosses the swords",
+		"strike": "he slashes both swords forward in an X of fire",
+		"recover": "he steps back into his stance"
+	},
+	"the_fire_lord": {
+		"windup": "a giant made of molten lava with a burning crown raises his arms, fire swirling",
+		"strike": "he hurls a huge ball of fire",
+		"recover": "he lowers his arms, lava dripping"
+	},
+	"the_furnace": {
+		"windup": "a huge iron furnace with a glowing grate, the grate opens",
+		"strike": "a blast of heat and fire roars out",
+		"recover": "the grate closes, heat shimmering"
+	},
+	"the_omnislasher": {
+		"windup": "a lean orc blademaster with a curved sword crouches low",
+		"strike": "he dashes in a blur of afterimages and slashes",
+		"recover": "he lands back in place, sheathing the sword halfway"
+	},
+	"vulshok_the_berserker": {
+		"windup": "a huge fel orc berserker with green skin and two axes raises both axes, roaring",
+		"strike": "he slams both axes down with green fel fire",
+		"recover": "he snorts, axes resting on his shoulders"
+	},
+	"abandoned_pit": {
+		"windup": "an old abandoned mine pit with a rusty winch, the winch turns",
+		"strike": "a chunk of rusty scrap flies out",
+		"recover": "the winch creaks to a stop"
+	},
+	"lesser_iron_defender": {
+		"windup": "a knight in heavy steel plate armor raises a large mace",
+		"strike": "he smashes the mace down",
+		"recover": "he lifts the mace back to his shoulder"
+	},
+	"mossy_acid_sprayer": {
+		"windup": "a mossy old iron sprayer machine with a tank of green acid, the tank bubbles",
+		"strike": "it sprays a jet of acid",
+		"recover": "the nozzle drips"
+	},
+	"obelisk_of_fortuity": {
+		"windup": "an ancient iron obelisk with flickering lucky runes, the runes flicker on",
+		"strike": "a beam of golden energy shoots out",
+		"recover": "the runes sputter and dim"
+	},
+	"small_pocket_rocket": {
+		"windup": "a small rocket launcher on a stand, a rocket slides into place",
+		"strike": "the rocket fires with a puff of smoke",
+		"recover": "smoke drifts from the empty tube"
+	},
+	"trash_heap": {
+		"windup": "a pile of junk, gears, broken shields and scrap metal, it rattles",
+		"strike": "a piece of junk is flung out",
+		"recover": "the heap settles"
+	},
+	"bomb_turret": {
+		"windup": "an iron turret with a mortar barrel and a stack of bombs, a bomb is loaded",
+		"strike": "it fires a round bomb with a boom",
+		"recover": "the barrel smokes"
+	},
+	"coin_machine": {
+		"windup": "a brass machine with gears and a coin slot, the gears spin",
+		"strike": "it shoots out a gold coin",
+		"recover": "the gears slow down"
+	},
+	"marine": {
+		"windup": "a space marine soldier in bulky armor raises a rifle",
+		"strike": "he fires a burst of bullets with a muzzle flash",
+		"recover": "he lowers the rifle"
+	},
+	"miner": {
+		"windup": "a bearded dwarf miner with a pickaxe and a lantern on his helmet raises the pickaxe",
+		"strike": "he swings it down with sparks flying",
+		"recover": "he wipes his brow"
+	},
+	"particle_accelerator": {
+		"windup": "a ring-shaped iron and copper machine, glowing particles race around the ring",
+		"strike": "it fires a beam of energy from the ring",
+		"recover": "the particles slow"
+	},
+	"rundown_iron_sentry": {
+		"windup": "a rusty iron sentry robot with a cannon arm aims",
+		"strike": "it fires a heavy shot",
+		"recover": "the cannon arm drops slightly, steaming"
+	},
+	"silver_knight": {
+		"windup": "a knight in shining silver armor with a lance raises it",
+		"strike": "he thrusts the lance forward with a silver gleam",
+		"recover": "he lifts the lance back up"
+	},
+	"solar_collector": {
+		"windup": "an iron frame with angled solar mirror panels, the panels gather sunlight",
+		"strike": "a concentrated beam of light shoots out",
+		"recover": "the panels tilt back"
+	},
+	"burrow": {
+		"windup": "an orc burrow hut with spiked walls, a peon pops out of the hatch",
+		"strike": "the peon throws an axe",
+		"recover": "he ducks back inside"
+	},
+	"contraption": {
+		"windup": "a strange copper machine with a floating anti-gravity sphere, particles gather in the sphere",
+		"strike": "it releases a burst of particles",
+		"recover": "the sphere spins slowly"
+	},
+	"energy_junction": {
+		"windup": "a metal pylon with energy cables and a glowing junction box, sparks build up",
+		"strike": "a bolt of energy shoots upward",
+		"recover": "the sparks calm"
+	},
+	"militia_watchtower": {
+		"windup": "a wooden militia watchtower, a guard on top raises an axe",
+		"strike": "he throws the axe",
+		"recover": "he picks up another axe"
+	},
+	"rowing_boat": {
+		"windup": "a small rowing boat with two sailors, one raises a harpoon",
+		"strike": "he throws the harpoon",
+		"recover": "he pulls the rope back"
+	},
+	"sewer_connection": {
+		"windup": "an iron sewer grate in the ground with toxic green vapor, the vapor builds up",
+		"strike": "a puff of toxic gas bursts out",
+		"recover": "the vapor thins"
+	},
+	"small_ray_blaster": {
+		"windup": "a small metal ray gun on a tripod, its coil glows",
+		"strike": "it fires a thin glowing ray",
+		"recover": "the coil cools"
+	},
+	"sniper": {
+		"windup": "a dwarf sniper lying behind a long rifle aims carefully",
+		"strike": "he fires with a sharp muzzle flash",
+		"recover": "he works the bolt, a shell casing falling"
+	},
+	"wooden_trap": {
+		"windup": "a large wooden beast trap with iron teeth, the jaws open wide",
+		"strike": "the jaws snap shut",
+		"recover": "the jaws slowly creak open again"
+	},
+	"ball_lightning_accelerator": {
+		"windup": "a dwarven iron cannon with copper coils, a ball of lightning charges inside",
+		"strike": "it fires a crackling ball of lightning",
+		"recover": "the coils fizzle"
+	},
+	"bronze_dragon_roost": {
+		"windup": "a mechanical bronze dragon with gears and pistons on a metal roost, it rears up, steam hissing",
+		"strike": "it breathes a jet of fire and steam",
+		"recover": "it settles down, gears clicking"
+	},
+	"dwarven_forgery": {
+		"windup": "a dwarven forge with an anvil, a dwarf smith raises his hammer",
+		"strike": "he strikes the anvil, sparks flying",
+		"recover": "he lifts the glowing item to inspect it"
+	},
+	"gatling_gun": {
+		"windup": "a dwarven gatling gun with spinning barrels on a mount, the barrels start to spin",
+		"strike": "it fires a burst of bullets with muzzle flashes",
+		"recover": "the barrels slow down, smoking"
+	},
+	"glaive_master": {
+		"windup": "a night elf warrior holding a large three-bladed glaive pulls it back",
+		"strike": "she throws the spinning glaive",
+		"recover": "she catches it as it returns"
+	},
+	"goblin_stronghold": {
+		"windup": "a chaotic goblin fort of scrap metal and smokestacks, a cannon pokes out",
+		"strike": "it fires a sparking goblin bomb",
+		"recover": "smoke puffs from the stacks"
+	},
+	"grab-o-bot": {
+		"windup": "a rickety goblin robot with a big claw arm reaches back",
+		"strike": "the claw shoots forward and snaps",
+		"recover": "the claw retracts, springs bouncing"
+	},
+	"helicopter_zone": {
+		"windup": "a goblin helipad with a small rickety helicopter, the rotor starts spinning",
+		"strike": "the helicopter lifts off and fires a small rocket",
+		"recover": "it lands back on the pad"
+	},
+	"nuclear_missile_launcher": {
+		"windup": "a heavy steel missile silo with hazard stripes, the hatch opens and a missile rises",
+		"strike": "the missile launches with a burst of fire and smoke",
+		"recover": "the hatch closes, smoke drifting"
+	},
+	"the_steam_engine": {
+		"windup": "a big dwarven steam engine with pistons and a chimney, pressure builds",
+		"strike": "it blasts a jet of steam and pistons pump",
+		"recover": "the steam settles, the pistons slow"
+	},
+	"valor": {
+		"windup": "a heroic statue of a knight holding a banner high, the banner glows golden",
+		"strike": "a wave of golden courage bursts from the banner",
+		"recover": "the glow fades"
+	},
+	"xeno_research_facility": {
+		"windup": "a high-tech research lab dome with antennas and a radar dish, the dish turns",
+		"strike": "it fires a laser beam from the dish",
+		"recover": "the dish stops, lights blinking"
+	},
+	"baby_plant": {
+		"windup": "a tiny green sprout with big leaves, it leans back",
+		"strike": "it spits a small seed",
+		"recover": "it wiggles its leaves"
+	},
+	"lesser_natural_defender": {
+		"windup": "a knight in wooden and leaf armor raises a sword of living wood",
+		"strike": "he slashes forward, leaves flying",
+		"recover": "he lowers the sword"
+	},
+	"small_cactus": {
+		"windup": "a tiny round desert cactus puffs up",
+		"strike": "it shoots needles in all directions",
+		"recover": "it shrinks back to normal"
+	},
+	"tiny_shrub": {
+		"windup": "a small leafy shrub rustles and leans back",
+		"strike": "it whips a branch forward",
+		"recover": "the leaves settle"
+	},
+	"tree_stump": {
+		"windup": "an old tree stump with roots and a face, its roots rise",
+		"strike": "roots lash out at several targets",
+		"recover": "the roots sink back"
+	},
+	"coconut_sapling": {
+		"windup": "a young palm tree with coconuts bends back",
+		"strike": "it flings a coconut forward",
+		"recover": "it sways back upright"
+	},
+	"forest_archer": {
+		"windup": "an elven archer with green leaf armor draws a glowing green bow",
+		"strike": "she fires a glowing green arrow",
+		"recover": "she reaches for another arrow"
+	},
+	"inexperienced_huntress": {
+		"windup": "a young night elf huntress with a dark glowing glaive pulls it back",
+		"strike": "she throws the glaive with a trail of dark magic",
+		"recover": "she catches it"
+	},
+	"jungle_stalker": {
+		"windup": "a sleek jungle panther with glowing green markings crouches",
+		"strike": "it pounces forward with its claws out",
+		"recover": "it lands back and growls"
+	},
+	"lesser_wolves_den": {
+		"windup": "a rocky den with a wolf at the entrance, it lowers and growls",
+		"strike": "it lunges and bites",
+		"recover": "it steps back to the entrance"
+	},
+	"poison_battery": {
+		"windup": "a device of wood and glass cells full of green poison, the cells glow",
+		"strike": "a jet of poison sprays from the top",
+		"recover": "the cells drain, dripping"
+	},
+	"razorboar_thornweaver": {
+		"windup": "a wild boar with thorny spikes on its back hunches up",
+		"strike": "it shoots a spray of thorns from its back",
+		"recover": "it shakes itself and snorts"
+	},
+	"regenerating_well": {
+		"windup": "a mossy stone well with glowing green water, the water rises",
+		"strike": "a splash of glowing water shoots out",
+		"recover": "the water settles back down"
+	},
+	"afflicted_obelisk": {
+		"windup": "a mossy stone obelisk with a large egg-like growth, the growth pulses",
+		"strike": "it spits out a glob of green goo",
+		"recover": "the growth slows its pulse"
+	},
+	"annoyed_tree": {
+		"windup": "an angry-looking living tree with a grumpy face pulls back a branch holding a rock",
+		"strike": "it throws the rock",
+		"recover": "it crosses its branches, grumbling"
+	},
+	"cute_small_spider": {
+		"windup": "a cute small green spider with big eyes rears up",
+		"strike": "it spits a glob of venom",
+		"recover": "it blinks its big eyes"
+	},
+	"forest_troll": {
+		"windup": "a forest troll with tusks and a spear raises the spear",
+		"strike": "he throws the spear",
+		"recover": "he grabs another spear"
+	},
+	"nature_sprites": {
+		"windup": "tiny glowing fairy sprites dancing around a flowering bush gather together",
+		"strike": "they fly out in a sparkling stream",
+		"recover": "they flutter back to the bush"
+	},
+	"rooted_chasm": {
+		"windup": "a crack in the ground with thick roots, the roots twist",
+		"strike": "roots shoot out of the chasm",
+		"recover": "they sink back in"
+	},
+	"skink": {
+		"windup": "a big friendly lizard with spines crouches",
+		"strike": "it lunges and bites with its tongue out",
+		"recover": "it sits back"
+	},
+	"bonk_the_living_mountain": {
+		"windup": "an enormous rock giant covered in moss and trees raises both huge stone fists",
+		"strike": "he slams the fists down, rocks flying",
+		"recover": "he straightens up slowly"
+	},
+	"cenarion": {
+		"windup": "a centaur-like forest demigod with antlers and a glowing staff raises the staff",
+		"strike": "he casts a burst of green nature energy",
+		"recover": "he lowers the staff"
+	},
+	"forest_protectress": {
+		"windup": "a tall dryad with deer legs and a spear made of wood raises the spear",
+		"strike": "she throws the spear with green energy",
+		"recover": "she catches another spear growing from a vine"
+	},
+	"garden_of_eden": {
+		"windup": "a small lush magical garden with a glowing tree, the tree glows",
+		"strike": "a burst of thorny vines shoots out",
+		"recover": "the vines retreat, flowers blooming"
+	},
+	"green_dragon_roost": {
+		"windup": "a green dragon perched on a mossy rock roost spreads its wings",
+		"strike": "it breathes a cloud of green poison",
+		"recover": "it settles back on the roost"
+	},
+	"greyfang": {
+		"windup": "a big grey wolf with glowing eyes lowers its head and snarls",
+		"strike": "it lunges and bites",
+		"recover": "it steps back, panting"
+	},
+	"magic_mushroom": {
+		"windup": "a huge glowing purple and blue mushroom, its cap swells and glows",
+		"strike": "it puffs out a cloud of magical spores",
+		"recover": "the cap relaxes"
+	},
+	"morphling": {
+		"windup": "a creature made of living water shaped like a warrior gathers its form",
+		"strike": "it blasts a wave of water",
+		"recover": "its body ripples back into shape"
+	},
+	"mud_golem": {
+		"windup": "a hulking golem made of mud and stones raises its fists",
+		"strike": "it slams the ground, mud splashing all around",
+		"recover": "it straightens up, mud dripping"
+	},
+	"sacred_altar": {
+		"windup": "a stone altar overgrown with vines and flowers, its runes glow green",
+		"strike": "vines shoot out from the altar",
+		"recover": "the vines curl back"
+	},
+	"wild_warbeast": {
+		"windup": "a huge wild warbeast with tusks and armor plates rears up",
+		"strike": "it charges and gores forward",
+		"recover": "it stamps and snorts"
+	},
+	"broken_lightning_rod": {
+		"windup": "a bent iron lightning rod on a stone base, sparks gather at the tip",
+		"strike": "a lightning bolt shoots from the tip",
+		"recover": "the sparks fizzle out"
+	},
+	"lesser_storm_defender": {
+		"windup": "a knight in blue steel armor with a crackling sword raises it",
+		"strike": "he slashes forward with a burst of lightning",
+		"recover": "he lowers the sword, sparks dancing"
+	},
+	"rotted_flashing_grave": {
+		"windup": "an old grave with a broken sword, lightning crackles around it",
+		"strike": "a bolt of lightning shoots out",
+		"recover": "the crackling fades"
+	},
+	"ruined_monolith": {
+		"windup": "a broken stone monolith covered in ancient runes, the runes glow blue",
+		"strike": "a chunk of stone flies out with a gust of wind",
+		"recover": "the runes dim"
+	},
+	"ruined_storm_cap": {
+		"windup": "a broken stone dome with a crackling storm cloud inside, the cloud flashes",
+		"strike": "a bolt of lightning shoots out",
+		"recover": "the cloud settles"
+	},
+	"gnoll_thunder_mage": {
+		"windup": "a hyena-like gnoll mage in tattered robes raises a crackling staff",
+		"strike": "he casts a bolt of lightning",
+		"recover": "he cackles, sparks on the staff"
+	},
+	"green_lightning": {
+		"windup": "a crystal pillar crackling with green lightning, the lightning builds",
+		"strike": "a bolt of green lightning shoots out",
+		"recover": "the crackling calms"
+	},
+	"harpy_witch": {
+		"windup": "a harpy with feathered wings and talons spreads her wings, storm clouds gathering",
+		"strike": "she shrieks and casts lightning",
+		"recover": "she folds her wings"
+	},
+	"lightning_totem": {
+		"windup": "a tall carved wooden totem with a lightning symbol, it crackles with electricity",
+		"strike": "a lightning bolt shoots from the top",
+		"recover": "the sparks fade"
+	},
+	"prince_of_lightning": {
+		"windup": "a young prince in blue armor with a lightning crown raises his hand, electricity gathering",
+		"strike": "he throws a bouncing ball of lightning",
+		"recover": "he lowers his hand"
+	},
+	"red_ball_lightning": {
+		"windup": "an old iron construction with a pulsating red crystal at its center, the crystal glows",
+		"strike": "a ball of red lightning fires",
+		"recover": "the crystal pulses slowly"
+	},
+	"spell_collector": {
+		"windup": "a circle of standing stones with a glowing blue energy field, the field brightens",
+		"strike": "a pulse of energy fires from the field",
+		"recover": "the field shimmers calmly"
+	},
+	"storm_battery": {
+		"windup": "an iron device with glass cells of crackling electricity, the cells fill",
+		"strike": "a bolt of lightning leaps from the top",
+		"recover": "the cells drain, small sparks"
+	},
+	"zealot": {
+		"windup": "a fierce armored warrior with glowing energy blades on his arms raises them",
+		"strike": "he slashes forward with both blades",
+		"recover": "he steps back into stance"
+	},
+	"broken_circle_of_wind": {
+		"windup": "a ring of broken standing stones with swirling wind, the wind picks up",
+		"strike": "a gust of wind blasts out",
+		"recover": "the wind calms"
+	},
+	"cloud_warrior": {
+		"windup": "a warrior standing on a small cloud with a spear raises it",
+		"strike": "he throws the crackling spear",
+		"recover": "he summons another spear"
+	},
+	"lightning_generator": {
+		"windup": "a brass generator with coils and a crank, the coils crackle",
+		"strike": "it releases a chain of lightning",
+		"recover": "the coils hum"
+	},
+	"phantom": {
+		"windup": "a ghostly blue bird-like creature in the clouds spreads its wings",
+		"strike": "it dives forward with a trail of lightning",
+		"recover": "it hovers back"
+	},
+	"ruined_wind_tower": {
+		"windup": "a ruined stone wind tower with a broken windmill, the blades spin",
+		"strike": "a gust of wind blasts out",
+		"recover": "the blades slow"
+	},
+	"stormy_dog": {
+		"windup": "a dog made of storm clouds with glowing blue eyes howls",
+		"strike": "it releases a bolt of lightning from its mouth",
+		"recover": "it shakes off sparks"
+	},
+	"tiny_storm_lantern": {
+		"windup": "a small iron lantern with a tiny storm inside, it flashes",
+		"strike": "a burst of small lightning bolts",
+		"recover": "it flickers"
+	},
+	"ancient_energy_converter": {
+		"windup": "a huge ancient machine with glowing energy crystals and gears, the crystals blaze",
+		"strike": "it fires a massive energy beam",
+		"recover": "the crystals dim"
+	},
+	"arcane_storm": {
+		"windup": "a swirling vortex of purple and blue arcane storm clouds above a stone base, it spins faster",
+		"strike": "it releases arcane lightning bolts",
+		"recover": "it slows"
+	},
+	"chaining_storm": {
+		"windup": "a stone pillar surrounded by a raging storm, lightning builds",
+		"strike": "chain lightning lashes out",
+		"recover": "the storm calms"
+	},
+	"charged_obelisk": {
+		"windup": "a tall dark obelisk crackling with electricity, energy gathers",
+		"strike": "a lightning bolt shoots out",
+		"recover": "it hums quietly"
+	},
+	"cloudy_temple_of_absorption": {
+		"windup": "an ancient temple surrounded by clouds, storm energy gathers in its dome",
+		"strike": "a bolt of storm energy shoots from the dome",
+		"recover": "the clouds swirl calmly"
+	},
+	"dimensional_flux_collector": {
+		"windup": "a strange machine with rings around a glowing rift, the rings spin",
+		"strike": "it releases a blast of dimensional energy",
+		"recover": "the rings slow"
+	},
+	"gryphon_rider": {
+		"windup": "a stocky bearded rider on a winged griffin lifts a crackling rune hammer, the griffin spreads its feathered wings",
+		"strike": "he hurls the rune hammer in a streak of lightning",
+		"recover": "the hammer flies back to his hand, the griffin folds its wings"
+	},
+	"lightning_eye": {
+		"windup": "a giant floating eye in a stone frame crackling with lightning, the eye opens wide",
+		"strike": "it fires a beam of lightning",
+		"recover": "it half closes"
+	},
+	"scales": {
+		"windup": "a serpent-tailed sorceress with scaled skin and fins raises her crackling hands",
+		"strike": "she casts a bolt of lightning",
+		"recover": "she coils back"
+	},
+	"storm_coil": {
+		"windup": "a tall copper coil crackling with electricity, the charge builds",
+		"strike": "a long lightning bolt fires",
+		"recover": "the coil buzzes"
+	},
+	"storm_focus": {
+		"windup": "a crystal lens on a stone pillar focusing storm energy, the lens glows",
+		"strike": "it fires a focused lightning beam upward",
+		"recover": "the lens dims"
+	},
+	"the_conduit": {
+		"windup": "a metal pylon conduit with crackling arcane energy, it charges up",
+		"strike": "it releases a disintegrating arcane beam",
+		"recover": "it discharges sparks"
+	},
+	"zeus": {
+		"windup": "a muscular old god with a white beard and toga raises a lightning bolt",
+		"strike": "he throws the lightning bolt",
+		"recover": "he lowers his arm, a new bolt forming in his hand"
+	},
+	"tide_caller": {
+		"windup": "the sea priest raises its trident high and the swirling wave rises up around it",
+		"strike": "it thrusts the trident forward to the right and a ball of swirling seawater shoots out of the wave",
+		"recover": "it lowers the trident, the wave settling back around it in foam and spray"
+	},
+	"plague_doctor": {
+		"windup": "the beaked figure pulls the smoking censer back, thick green smoke pouring out",
+		"strike": "it swings the censer forward to the right, flinging a glass vial of bubbling green liquid",
+		"recover": "it straightens up, the censer swaying with a trail of green smoke"
+	},
+	"gamblers_shrine": {
+		"windup": "the wheel of fortune spins fast and the dice on the altar start to glow",
+		"strike": "a burst of golden light flashes from the altar to the right as a glowing die flies out",
+		"recover": "the wheel slows down, gold coins glittering on the altar"
+	},
+	"thornwarden": {
+		"windup": "the wooden guardian pulls its thorny arm far back, the briars tightening",
+		"strike": "it lashes the arm forward to the right, flinging a long sharp thorn, splinters and leaves flying",
+		"recover": "it raises its thorny shield again, the vines settling"
+	},
+	"stormforge_anvil": {
+		"windup": "the hammer lifts high above the anvil by itself, blue lightning gathering on its head",
+		"strike": "the hammer slams down on the anvil in a bright flash of sparks and blue lightning bursting to the right",
+		"recover": "the hammer rests on the anvil glowing red-hot, sparks and small arcs fading"
+	},
+	"ember_cradle": {
+		"windup": "the fire egg glows brighter and the embers in the cradle flare up",
+		"strike": "a burst of flame erupts from the egg to the right, throwing a glowing ember",
+		"recover": "the flames die down to a warm glow, smoke curling up"
+	},
+	"frostheart_colossus": {
+		"windup": "the ice golem raises a huge icy fist, its frozen heart glowing bright",
+		"strike": "it swings the fist forward to the right, a chunk of glacier ice breaking off and flying, frost spraying",
+		"recover": "it stands hunched, cold mist rolling off its body, the heart glow dimming"
+	},
+	"grove_heart": {
+		"windup": "the branches sway back and the heart seed in the trunk pulses bright green",
+		"strike": "a burst of green light shoots from the heart seed to the right, leaves whirling out",
+		"recover": "the branches settle, glowing leaves drifting down"
+	},
+	"starfall_observatory": {
+		"windup": "the telescope swings up and the dome glows violet, star runes spinning around it",
+		"strike": "a bright falling star streaks out to the right in a flash of white and violet light",
+		"recover": "the star runes slow down and the glow on the dome fades"
+	},
+	"soul_reaper": {
+		"windup": "the reaper swings its huge scythe back, the souls whirling faster around it",
+		"strike": "it sweeps the scythe forward to the right, a ghostly green soul flying off the blade",
+		"recover": "it floats upright again, the scythe resting, the souls drifting slowly"
+	},
+	"siege_breaker": {
+		"windup": "the battering ram draws far back on its chains, steam hissing from the pipes",
+		"strike": "the ram slams forward to the right with a blast of steam, a heavy iron cannonball flying",
+		"recover": "the ram swings back slowly, steam clouds drifting from the vents"
+	},
+	"tempest_spire": {
+		"windup": "the storm cloud at the tip darkens and swirls faster, the copper coils glowing blue",
+		"strike": "a bright bolt of lightning cracks out of the cloud to the right, the coils flashing",
+		"recover": "the cloud keeps swirling, small arcs of lightning fading along the coils"
+	},
+	"steam_vent": {
+		"windup": "steam builds up inside, the magma cracks glow brighter and frost spreads over the ice",
+		"strike": "a blast of scalding steam and hot water shoots out of the vent to the right",
+		"recover": "the vent hisses softly, the steam drifting away"
+	},
+	"boiling_glacier": {
+		"windup": "the glacier cracks open, magma glowing through it as frost and fire swirl around it",
+		"strike": "a jagged shard of ice wrapped in flames bursts out of it to the right",
+		"recover": "the cracks close again, steam rolling off the ice"
+	},
+	"hailcaller_totem": {
+		"windup": "the cloud at its top darkens and the hailstones spin faster, sparks jumping along the copper",
+		"strike": "a hailstone wrapped in lightning shoots out to the right",
+		"recover": "the hail settles back into a slow swirl"
+	},
+	"eye_of_the_blizzard": {
+		"windup": "the storm spins faster and the eye in its center glows bright",
+		"strike": "a bolt of icy lightning cracks out of the eye to the right in a burst of snow",
+		"recover": "the storm slows down, snow drifting down around the pillar"
+	},
+	"tesla_coil": {
+		"windup": "sparks jump between the coils and the glass sphere glows bright blue-white",
+		"strike": "a crackling arc of lightning leaps from the sphere to the right",
+		"recover": "small sparks fade along the coils"
+	},
+	"dynamo_foundry": {
+		"windup": "the dynamo wheel spins faster and lightning crawls up the rods",
+		"strike": "a thick bolt of lightning blasts from the rods to the right",
+		"recover": "the wheel slows down, steam venting from its pipes"
+	},
+	"thornspitter_engine": {
+		"windup": "the gears wind up and the vines tighten around the barrels",
+		"strike": "the barrels fire a spray of sharp thorns to the right",
+		"recover": "the gears tick back, a few leaves falling"
+	},
+	"clockwork_treant": {
+		"windup": "the treant pulls a heavy branch arm back, gears whirring in its chest",
+		"strike": "it swings the arm forward to the right, flinging a spiked seed pod",
+		"recover": "it settles back, its gears slowing down"
+	},
+	"blight_mire": {
+		"windup": "the ooze bubbles up into a swelling blister",
+		"strike": "a glob of rotting green and purple ooze bursts out to the right",
+		"recover": "the pool settles, bubbles popping on its surface"
+	},
+	"corpse_bloom": {
+		"windup": "the petals fold back and the green center pulses",
+		"strike": "the flower spits a cloud of rotting spores to the right",
+		"recover": "the petals slowly open again"
+	},
+	"star_reliquary": {
+		"windup": "the stars in the dome brighten and start to swirl",
+		"strike": "a small shooting star flies out of the dome to the right",
+		"recover": "the stars settle down and twinkle"
+	},
+	"night_sky": {
+		"windup": "the constellations light up and the sphere slowly turns",
+		"strike": "a bright falling star streaks out of the sphere to the right",
+		"recover": "the constellation lines fade back to a soft glow"
+	},
+	"sun_prism": {
+		"windup": "the lens gathers light and glows white-gold",
+		"strike": "a narrow beam of burning sunlight shoots out of the lens to the right",
+		"recover": "the glow fades, heat shimmering around the lens"
+	},
+	"solar_throne": {
+		"windup": "the small sun swells and flares up",
+		"strike": "a burst of sunfire shoots out of the sun to the right",
+		"recover": "the sun shrinks back, sparks drifting down"
+	},
+	"plasma_brazier": {
+		"windup": "the plasma ball swells and spins, sparks and flames leaping off it",
+		"strike": "a crackling bolt of fiery plasma shoots out of the brazier to the right",
+		"recover": "the plasma shrinks back into a slow, humming glow"
+	},
+	"storm_caldera": {
+		"windup": "the lava bubbles up and the thundercloud above flashes with lightning",
+		"strike": "a burning meteor wrapped in lightning bursts out of the crater to the right",
+		"recover": "the crater smokes, the cloud rumbling softly"
+	},
+	"frost_cannon": {
+		"windup": "the cannon tilts up, frost spreading over the barrel and mist building at the muzzle",
+		"strike": "it fires to the right with a blast of icy mist and frost shards",
+		"recover": "the barrel recoils back, cold mist drifting from the muzzle"
+	},
+	"cryo_vault": {
+		"windup": "the vault door wheel spins and the door cracks open, cold light and mist pouring out",
+		"strike": "a block of solid ice shoots out of the vault to the right",
+		"recover": "the door swings shut again, frost creeping back over it"
+	},
+	"rainmaker_shrine": {
+		"windup": "the rain cloud darkens and the rain grows heavy, lightning flickering inside",
+		"strike": "a gust of rain and a small bolt of lightning shoot out to the right",
+		"recover": "the rain eases into a gentle drizzle over the moss"
+	},
+	"thunderbird_nest": {
+		"windup": "the thunderbird raises its great wings, lightning crackling between the feathers",
+		"strike": "it beats its wings forward and a bolt of lightning leaps out to the right",
+		"recover": "it folds its wings and settles in the nest, sparks fading"
+	},
+	"iron_maiden": {
+		"windup": "the spiked doors swing wide open, dark runes glowing purple",
+		"strike": "the doors slam shut and a spray of iron spikes flies out to the right",
+		"recover": "the doors creak slowly open again, chains rattling"
+	},
+	"soul_engine": {
+		"windup": "the furnace roars, the souls in the tanks whirling faster",
+		"strike": "a howling ghostly soul shoots out of the chimney to the right",
+		"recover": "the furnace settles, the souls drifting slowly in their tanks"
+	},
+	"moonpetal_grove": {
+		"windup": "the flowers open wide and glow brighter, the floating lights gathering",
+		"strike": "two glowing white petals fly out to the right",
+		"recover": "the flowers close a little, their glow softening"
+	},
+	"world_tree": {
+		"windup": "the golden leaves rustle and the roots glow bright with starlight",
+		"strike": "a glowing golden seed full of starlight flies out to the right",
+		"recover": "the glow sinks back into the roots, leaves drifting down"
+	},
+	"hellfire_pit": {
+		"windup": "the green flames roar up and the chains swing",
+		"strike": "a blast of green hellfire shoots out of the pit to the right",
+		"recover": "the flames sink back down, smoke curling up"
+	},
+	"gate_of_torment": {
+		"windup": "the hellfire in the arch flares up and the carved faces glow",
+		"strike": "a screaming flaming skull flies out of the gate to the right",
+		"recover": "the fire in the arch dies down to a smoldering glow"
+	},
+	"moonstone_spire": {
+		"windup": "the spire glows brighter, cold moonlight gathering at its tip",
+		"strike": "a beam of pale moonlight shoots out of the tip to the right",
+		"recover": "the glow fades back to a soft moonlit shine"
+	},
+	"frozen_star": {
+		"windup": "the star inside the ice pulses brighter and the ice cracks a little",
+		"strike": "a burst of freezing starlight shoots out to the right",
+		"recover": "the light fades and the cracks in the ice close"
+	},
+	"blast_furnace": {
+		"windup": "the furnace glows white-hot and the bellows pump, smoke billowing from the chimney",
+		"strike": "the cannon fires a glowing molten shot to the right in a burst of sparks",
+		"recover": "the furnace settles back to a dull red glow, smoke drifting"
+	},
+	"great_forge": {
+		"windup": "the hammer rises high above the anvil, the molten metal glowing brighter",
+		"strike": "the hammer slams down and a white-hot piece of metal flies off the anvil to the right",
+		"recover": "the hammer rests on the anvil, sparks and embers drifting down"
+	},
+	"frostbloom": {
+		"windup": "the ice flowers open wide and glow, frost spreading over the leaves",
+		"strike": "two sharp frozen petals shoot out to the right",
+		"recover": "the flowers close a little, frost glittering on them"
+	},
+	"winter_garden": {
+		"windup": "the ice fountain glows and frosted petals rise into the air",
+		"strike": "a frozen ice lily flies out of the fountain to the right",
+		"recover": "the petals drift back down around the fountain"
+	},
+	"black_thundercloud": {
+		"windup": "the black cloud swells and purple lightning crackles through it",
+		"strike": "a bolt of purple lightning strikes out of the cloud to the right",
+		"recover": "the cloud settles, small purple sparks fading"
+	},
+	"void_tempest": {
+		"windup": "the vortex spins faster, purple lightning arcing all around it",
+		"strike": "a thick bolt of void lightning lashes out of the vortex to the right",
+		"recover": "the vortex slows, debris settling back down"
+	},
+	"gilded_sentinel": {
+		"windup": "the statue raises its glowing hammer high, the star runes spinning",
+		"strike": "it swings the hammer forward and a golden bolt of light flies out to the right",
+		"recover": "it lowers the hammer to rest, the runes slowing"
+	},
+	"golden_colossus": {
+		"windup": "the colossus lifts its huge hammer high above its head, holy light gathering on it",
+		"strike": "it brings the hammer down and a wave of golden light bursts out to the right",
+		"recover": "it straightens up, the hammer resting on its shoulder"
+	},
+	"ember_thicket": {
+		"windup": "the thorns glow brighter and the flames along the branches grow",
+		"strike": "a spray of burning thorns shoots out to the right",
+		"recover": "the flames die down to a soft ember glow"
+	},
+	"cinder_oak": {
+		"windup": "the oak shakes its branches, ember leaves glowing and the heart in its trunk flaring",
+		"strike": "a swirl of burning leaves and embers bursts out to the right",
+		"recover": "the branches settle, ash drifting down"
+	},
+	"rime_crypt": {
+		"windup": "the iron door rattles and the ghost light inside grows bright",
+		"strike": "a cold blue ghostly wisp flies out through the bars to the right",
+		"recover": "the light dims back to a faint glow, frost spreading over the door"
+	},
+	"lich_phylactery": {
+		"windup": "the crystal pulses and the souls around it swirl faster, frost spreading on the altar",
+		"strike": "a burst of freezing dark energy shoots out of the crystal to the right",
+		"recover": "the souls slow down, the crystal glowing faintly"
+	},
+	"aurora_pillar": {
+		"windup": "the bands of light shimmer brighter and sparks crackle along the pillar",
+		"strike": "a ribbon of green and violet light lashes out to the right",
+		"recover": "the bands of light calm down, shimmering softly"
+	},
+	"starbound_conductor": {
+		"windup": "the golden rings spin faster and starlight gathers in the crystal",
+		"strike": "a bright bolt of starlight and lightning shoots out to the right",
+		"recover": "the rings slow, starlight fading back into the crystal"
+	}
+}

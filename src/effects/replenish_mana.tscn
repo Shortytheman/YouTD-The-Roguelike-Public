@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://c6i4cmhc3c8my"]
+
+[ext_resource type="Texture2D" path="res://art/effects/rising_sparkles_frame1.png" id="1_2dtn5"]
+[ext_resource type="Texture2D" path="res://art/effects/rising_sparkles_frame2.png" id="2_t3ski"]
+[ext_resource type="Texture2D" path="res://art/effects/rising_sparkles_frame3.png" id="3_caejt"]
+[ext_resource type="Texture2D" path="res://art/effects/rising_sparkles_frame4.png" id="4_2djrw"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_acy5q"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_2dtn5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_t3ski")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_caejt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_2djrw")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.666666666666667
+}]
+
+[node name="ReplenishMana" type="AnimatedSprite2D" unique_id=1317991017]
+modulate = Color(0.5, 0.64999997615814, 1.0, 1.0)
+scale = Vector2(0.25, 0.25)
+sprite_frames = SubResource("SpriteFrames_acy5q")
+offset = Vector2(0, -80)

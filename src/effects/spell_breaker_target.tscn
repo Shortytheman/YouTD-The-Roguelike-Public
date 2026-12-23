@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://c54yweacmq0q1"]
+
+[ext_resource type="Texture2D" path="res://art/effects/purge_frame1.png" id="1_jcfsx"]
+[ext_resource type="Texture2D" path="res://art/effects/purge_frame2.png" id="2_cdl8i"]
+[ext_resource type="Texture2D" path="res://art/effects/purge_frame3.png" id="3_c2r1y"]
+[ext_resource type="Texture2D" path="res://art/effects/purge_frame4.png" id="4_15q7r"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_b5p84"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_jcfsx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_cdl8i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_c2r1y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_15q7r")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.333333333333333
+}]
+
+[node name="SpellBreakerTarget" type="AnimatedSprite2D" unique_id=1587378652]
+modulate = Color(0.5, 0.64999997615814, 1.0, 1.0)
+scale = Vector2(0.4137931, 0.4137931)
+sprite_frames = SubResource("SpriteFrames_b5p84")

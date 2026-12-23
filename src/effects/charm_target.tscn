@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cek1qdno751sb"]
+
+[ext_resource type="Texture2D" path="res://art/effects/charm_frame1.png" id="1_p85ni"]
+[ext_resource type="Texture2D" path="res://art/effects/charm_frame2.png" id="2_e0yba"]
+[ext_resource type="Texture2D" path="res://art/effects/charm_frame3.png" id="3_mgsl4"]
+[ext_resource type="Texture2D" path="res://art/effects/charm_frame4.png" id="4_76nhu"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fch3t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_p85ni")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_e0yba")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_mgsl4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_76nhu")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.454545454545455
+}]
+
+[node name="CharmTarget" type="AnimatedSprite2D" unique_id=1767922141]
+modulate = Color(0.75, 0.55000001192093, 1.0, 1.0)
+scale = Vector2(0.27586207, 0.27586207)
+sprite_frames = SubResource("SpriteFrames_fch3t")

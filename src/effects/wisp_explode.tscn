@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://b7ro7b6a4lmh3"]
+
+[ext_resource type="Texture2D" path="res://art/effects/impact_frame1.png" id="1_ndax6"]
+[ext_resource type="Texture2D" path="res://art/effects/impact_frame2.png" id="2_55v06"]
+[ext_resource type="Texture2D" path="res://art/effects/impact_frame3.png" id="3_bo5py"]
+[ext_resource type="Texture2D" path="res://art/effects/impact_frame4.png" id="4_fpquj"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_q0dw8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ndax6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_55v06")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_bo5py")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_fpquj")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.153846153846153
+}]
+
+[node name="WispExplode" type="AnimatedSprite2D" unique_id=503837660]
+modulate = Color(0.69999998807907, 1.0, 0.94999998807907, 1.0)
+scale = Vector2(0.27586207, 0.27586207)
+sprite_frames = SubResource("SpriteFrames_q0dw8")

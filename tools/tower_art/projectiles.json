@@ -1,0 +1,1142 @@
+{
+	"abominable_snowman": {
+		"kind": "spin",
+		"object": "a jagged chunk of packed snow and blue ice"
+	},
+	"frost_root": {
+		"kind": "point",
+		"object": "a sharp icy root thorn with frost crystals along it"
+	},
+	"icy_skulls": {
+		"kind": "point",
+		"object": "a small puff of freezing blue mist with a faint skull shape in it"
+	},
+	"lesser_ice_defender": {
+		"kind": "point",
+		"object": "a curved crescent of bright frost, like a thrown sword slash"
+	},
+	"small_frozen_mushroom": {
+		"kind": "point",
+		"object": "a small glittering cloud of frozen spores"
+	},
+	"snowy_pebble": {
+		"kind": "spin",
+		"object": "a small round snowball with ice crystals"
+	},
+	"baby_tuskin": {
+		"kind": "spin",
+		"object": "a packed snowball"
+	},
+	"cold_obelisk": {
+		"kind": "point",
+		"object": "a pale blue shard of ice glowing with runes"
+	},
+	"cold_troll": {
+		"kind": "spin",
+		"object": "a frost-covered throwing axe"
+	},
+	"frosty_rock": {
+		"kind": "spin",
+		"object": "a small rock covered in frost"
+	},
+	"magna_warrior": {
+		"kind": "spin",
+		"object": "a small ice hammer glowing blue"
+	},
+	"polar_bear_cub": {
+		"kind": "spin",
+		"object": "a small clump of snow"
+	},
+	"small_ice_mine": {
+		"kind": "spin",
+		"object": "a small round ice crystal bomb with a blue glow"
+	},
+	"tundra_stalker": {
+		"kind": "point",
+		"object": "an arrow with a frozen ice tip and white feathers"
+	},
+	"chilled_spire": {
+		"kind": "point",
+		"object": "a needle-thin icicle bolt with a cold blue glow"
+	},
+	"ice_battery": {
+		"kind": "point",
+		"object": "a small orb of crackling frost energy"
+	},
+	"icy_core": {
+		"kind": "point",
+		"object": "a glowing blue ice crystal shard"
+	},
+	"icy_spirit": {
+		"kind": "loop",
+		"object": "a tiny ghostly ice spirit wisp",
+		"loop": "it flutters, its misty tail waving"
+	},
+	"igloo": {
+		"kind": "point",
+		"object": "a gust of snowy blue light"
+	},
+	"sea_turtle": {
+		"kind": "spin",
+		"object": "a ball of swirling icy water"
+	},
+	"young_northern_troll": {
+		"kind": "point",
+		"object": "an ice-tipped throwing spear"
+	},
+	"ebonfrost_crystal": {
+		"kind": "point",
+		"object": "a dark blue crystal shard with frost mist"
+	},
+	"fisherman": {
+		"kind": "spin",
+		"object": "a frozen fishing hook with a bit of line"
+	},
+	"frozen_well": {
+		"kind": "point",
+		"object": "a splash of freezing water turning to ice"
+	},
+	"genis_sage": {
+		"kind": "point",
+		"object": "a glowing orb of frost magic"
+	},
+	"lich_king": {
+		"kind": "point",
+		"object": "a jagged bolt of dark blue frost with icy runes"
+	},
+	"safirons_cold_grave": {
+		"kind": "point",
+		"object": "a cold blue ghostly orb"
+	},
+	"taita_the_hermit": {
+		"kind": "point",
+		"object": "a swirling frost orb"
+	},
+	"the_frozen_wyrm": {
+		"kind": "point",
+		"object": "a short burst of frost breath"
+	},
+	"tidewater_stream": {
+		"kind": "point",
+		"object": "a small wave of icy water"
+	},
+	"ymir": {
+		"kind": "spin",
+		"object": "a big jagged ice boulder"
+	},
+	"baby_plant": {
+		"kind": "spin",
+		"object": "a small green seed"
+	},
+	"lesser_natural_defender": {
+		"kind": "point",
+		"object": "a green crescent of leaves, like a thrown sword slash"
+	},
+	"small_cactus": {
+		"kind": "point",
+		"object": "a single sharp cactus needle"
+	},
+	"tiny_shrub": {
+		"kind": "spin",
+		"object": "a small leafy twig"
+	},
+	"tree_stump": {
+		"kind": "point",
+		"object": "a thin whipping root tip"
+	},
+	"coconut_sapling": {
+		"kind": "spin",
+		"object": "a brown coconut"
+	},
+	"forest_archer": {
+		"kind": "point",
+		"object": "an arrow glowing green with a leaf fletching"
+	},
+	"inexperienced_huntress": {
+		"kind": "spin",
+		"object": "a three-bladed moon glaive with dark green glow"
+	},
+	"jungle_stalker": {
+		"kind": "point",
+		"object": "three glowing green claw marks flying"
+	},
+	"lesser_wolves_den": {
+		"kind": "point",
+		"object": "a ghostly green wolf fang"
+	},
+	"poison_battery": {
+		"kind": "point",
+		"object": "a glob of bubbling green poison"
+	},
+	"razorboar_thornweaver": {
+		"kind": "point",
+		"object": "a sharp wooden thorn"
+	},
+	"regenerating_well": {
+		"kind": "point",
+		"object": "a splash of glowing green water"
+	},
+	"afflicted_obelisk": {
+		"kind": "point",
+		"object": "a glob of green goo"
+	},
+	"annoyed_tree": {
+		"kind": "spin",
+		"object": "a mossy rock"
+	},
+	"cute_small_spider": {
+		"kind": "point",
+		"object": "a small green venom glob"
+	},
+	"forest_troll": {
+		"kind": "point",
+		"object": "a wooden spear with a stone tip"
+	},
+	"nature_sprites": {
+		"kind": "loop",
+		"object": "a tiny glowing green fairy sprite",
+		"loop": "its little wings flutter, sparkles trailing"
+	},
+	"rooted_chasm": {
+		"kind": "point",
+		"object": "a twisting root tip"
+	},
+	"skink": {
+		"kind": "point",
+		"object": "a small green lizard tongue lash"
+	},
+	"bonk_the_living_mountain": {
+		"kind": "spin",
+		"object": "a big mossy boulder"
+	},
+	"cenarion": {
+		"kind": "point",
+		"object": "a glowing orb of green nature magic with leaves"
+	},
+	"forest_protectress": {
+		"kind": "point",
+		"object": "a wooden spear wrapped in green energy"
+	},
+	"garden_of_eden": {
+		"kind": "point",
+		"object": "a thorny vine tip with a small flower"
+	},
+	"green_dragon_roost": {
+		"kind": "point",
+		"object": "a small cloud of green poison breath"
+	},
+	"greyfang": {
+		"kind": "point",
+		"object": "a ghostly grey wolf head"
+	},
+	"magic_mushroom": {
+		"kind": "point",
+		"object": "a small cloud of glowing blue and purple spores"
+	},
+	"morphling": {
+		"kind": "point",
+		"object": "a blob of living water"
+	},
+	"mud_golem": {
+		"kind": "spin",
+		"object": "a ball of wet mud"
+	},
+	"sacred_altar": {
+		"kind": "point",
+		"object": "a green vine tip with leaves"
+	},
+	"wild_warbeast": {
+		"kind": "spin",
+		"object": "a chunk of dirt and stone"
+	},
+	"broken_fire_pit": {
+		"kind": "point",
+		"object": "a small fireball with a short flame tail"
+	},
+	"felweed": {
+		"kind": "point",
+		"object": "a burning green fel seed"
+	},
+	"fiery_pebble": {
+		"kind": "spin",
+		"object": "a small glowing lava pebble"
+	},
+	"lesser_flamy_defender": {
+		"kind": "point",
+		"object": "a crescent of fire, like a thrown sword slash"
+	},
+	"small_fire_sprayer": {
+		"kind": "point",
+		"object": "a short jet of flame"
+	},
+	"small_torch": {
+		"kind": "point",
+		"object": "a small flaming bolt"
+	},
+	"area_roaster": {
+		"kind": "point",
+		"object": "a burst of fire"
+	},
+	"ash_geyser": {
+		"kind": "spin",
+		"object": "a glowing chunk of ash and ember"
+	},
+	"burning_watchtower": {
+		"kind": "point",
+		"object": "a flaming arrow"
+	},
+	"embershell_turtle_hatchling": {
+		"kind": "point",
+		"object": "a small cluster of glowing embers"
+	},
+	"fenced_flames": {
+		"kind": "point",
+		"object": "a lick of flame"
+	},
+	"fiery_dog": {
+		"kind": "point",
+		"object": "a short burst of fire breath"
+	},
+	"firestorm_cell": {
+		"kind": "point",
+		"object": "a swirling fireball"
+	},
+	"lesser_elemental_ghost": {
+		"kind": "point",
+		"object": "a ball of mixed fire, water and wind"
+	},
+	"small_brazier": {
+		"kind": "point",
+		"object": "a small fast fireball"
+	},
+	"caged_fire": {
+		"kind": "point",
+		"object": "a fireball with a demonic face"
+	},
+	"cruel_fire": {
+		"kind": "point",
+		"object": "a grinning fireball"
+	},
+	"fire_battery": {
+		"kind": "point",
+		"object": "a crackling ball of fire energy"
+	},
+	"geothermal_extractor": {
+		"kind": "point",
+		"object": "a glob of lava with steam"
+	},
+	"inflamed_stone": {
+		"kind": "spin",
+		"object": "a flaming chunk of rock"
+	},
+	"little_phoenix": {
+		"kind": "point",
+		"object": "a burning phoenix feather"
+	},
+	"portal_to_swine_purgatory": {
+		"kind": "loop",
+		"object": "a small flaming pig",
+		"loop": "its little legs run in the air, flames flickering on its back"
+	},
+	"shaman": {
+		"kind": "point",
+		"object": "a ball of orange spirit fire"
+	},
+	"black_rock_totem": {
+		"kind": "point",
+		"object": "a red glowing war rune"
+	},
+	"crimson_wyrm": {
+		"kind": "point",
+		"object": "a short burst of dragon fire"
+	},
+	"dragon_sorcerer": {
+		"kind": "point",
+		"object": "a fireball shaped like a dragon head"
+	},
+	"fire_star": {
+		"kind": "point",
+		"object": "a blazing star-shaped fireball"
+	},
+	"living_volcano": {
+		"kind": "spin",
+		"object": "a glowing lava bomb"
+	},
+	"meteor_totem": {
+		"kind": "point",
+		"object": "a small meteor with a fire tail"
+	},
+	"servant_of_the_twin_flames": {
+		"kind": "spin",
+		"object": "a crossed pair of fire and blue flame blades"
+	},
+	"the_fire_lord": {
+		"kind": "point",
+		"object": "a huge fireball of molten lava"
+	},
+	"the_furnace": {
+		"kind": "point",
+		"object": "a blast of white-hot fire"
+	},
+	"the_omnislasher": {
+		"kind": "point",
+		"object": "a red afterimage slash"
+	},
+	"vulshok_the_berserker": {
+		"kind": "spin",
+		"object": "an axe burning with green fel fire"
+	},
+	"astral_lantern": {
+		"kind": "point",
+		"object": "a beam of starry arcane light"
+	},
+	"glowing_solar_orb": {
+		"kind": "point",
+		"object": "a small golden ray of sunlight"
+	},
+	"lesser_astral_defender": {
+		"kind": "point",
+		"object": "a golden crescent of light, like a thrown sword slash"
+	},
+	"minor_magic_ruin": {
+		"kind": "point",
+		"object": "a sparkling bolt of elemental magic"
+	},
+	"ruined_sun_pedestal": {
+		"kind": "point",
+		"object": "a golden sun spark"
+	},
+	"holy_energy": {
+		"kind": "point",
+		"object": "a radiant white light orb"
+	},
+	"magic_battery": {
+		"kind": "point",
+		"object": "a crackling arcane spark"
+	},
+	"mana-touched_drake": {
+		"kind": "point",
+		"object": "a shimmering puff of rainbow mana"
+	},
+	"princess_of_light": {
+		"kind": "point",
+		"object": "a bolt of pure white light"
+	},
+	"solar_emitter": {
+		"kind": "point",
+		"object": "a small wave of golden sunlight"
+	},
+	"sun_crusader": {
+		"kind": "spin",
+		"object": "a golden holy hammer"
+	},
+	"warrior_of_light": {
+		"kind": "point",
+		"object": "a crescent wave of white light"
+	},
+	"basic_knowledge": {
+		"kind": "point",
+		"object": "a glowing blue rune"
+	},
+	"healing_obelisk": {
+		"kind": "point",
+		"object": "a golden holy spark"
+	},
+	"initiate_elementalist": {
+		"kind": "point",
+		"object": "a small orb of mixed fire, water and air"
+	},
+	"lesser_priest": {
+		"kind": "point",
+		"object": "a small golden smite of light"
+	},
+	"lunar_sentinel": {
+		"kind": "point",
+		"object": "a silvery moonbeam"
+	},
+	"small_light": {
+		"kind": "point",
+		"object": "a small white light orb"
+	},
+	"small_serpent_ward": {
+		"kind": "point",
+		"object": "a blue magic bolt"
+	},
+	"star_gazer": {
+		"kind": "point",
+		"object": "a small shooting star"
+	},
+	"teacher": {
+		"kind": "spin",
+		"object": "a glowing chalk symbol"
+	},
+	"astral_rift": {
+		"kind": "point",
+		"object": "a small swirl of cosmic purple energy with stars"
+	},
+	"drake_whisperer": {
+		"kind": "loop",
+		"object": "a small blue drake",
+		"loop": "its wings flap"
+	},
+	"nortrom_the_silencer": {
+		"kind": "spin",
+		"object": "a purple glowing glaive"
+	},
+	"owl_of_wisdom": {
+		"kind": "point",
+		"object": "a glowing arcane feather"
+	},
+	"planar_gate": {
+		"kind": "loop",
+		"object": "a small glowing spirit figure",
+		"loop": "it drifts, its glowing robe trailing"
+	},
+	"sorceress": {
+		"kind": "point",
+		"object": "a spiral of violet arcane energy"
+	},
+	"time_manipulator": {
+		"kind": "spin",
+		"object": "a golden clock rune"
+	},
+	"timevault": {
+		"kind": "point",
+		"object": "a beam of golden time energy"
+	},
+	"witch_doctor": {
+		"kind": "spin",
+		"object": "a glowing green voodoo bottle"
+	},
+	"broken_cage": {
+		"kind": "loop",
+		"object": "a small shadowy hand",
+		"loop": "its fingers claw and curl"
+	},
+	"dark_fire_pit": {
+		"kind": "point",
+		"object": "a ball of dark purple fire"
+	},
+	"haunted_rubble": {
+		"kind": "loop",
+		"object": "a small wailing ghost",
+		"loop": "its mouth opens and its ghostly tail waves"
+	},
+	"lesser_dark_defender": {
+		"kind": "point",
+		"object": "a crescent of dark purple smoke, like a thrown sword slash"
+	},
+	"small_frost_fire": {
+		"kind": "point",
+		"object": "a ball of pale blue ghostly coldfire"
+	},
+	"tentacle_spawn": {
+		"kind": "point",
+		"object": "a slimy dark tentacle tip"
+	},
+	"tombstone": {
+		"kind": "point",
+		"object": "a bolt of deathly green energy"
+	},
+	"cursed_grounds": {
+		"kind": "point",
+		"object": "a sickly purple curse bolt"
+	},
+	"dark_battery": {
+		"kind": "point",
+		"object": "a crackling ball of shadow energy"
+	},
+	"hall_of_souls": {
+		"kind": "loop",
+		"object": "a small vengeful soul",
+		"loop": "it screams, its wispy tail waving"
+	},
+	"lunar_emitter": {
+		"kind": "point",
+		"object": "a cold silver moonlight wave"
+	},
+	"mister_fireflies": {
+		"kind": "loop",
+		"object": "a small swarm of three glowing moths",
+		"loop": "their wings flutter and their glow pulses"
+	},
+	"sacrificial_lamb": {
+		"kind": "point",
+		"object": "a small pulse of dark red energy"
+	},
+	"undisturbed_crypt": {
+		"kind": "point",
+		"object": "a bolt of black smoke and purple light"
+	},
+	"void_drake": {
+		"kind": "point",
+		"object": "a small swirling ball of void energy"
+	},
+	"bone_shrine": {
+		"kind": "spin",
+		"object": "a sharp bone shard with a red glow"
+	},
+	"buried_soul": {
+		"kind": "point",
+		"object": "a ball of pale soul energy"
+	},
+	"essence_of_fury": {
+		"kind": "point",
+		"object": "a cloud of dark poison"
+	},
+	"lesser_skeletal_mage": {
+		"kind": "point",
+		"object": "a bolt of green necrotic magic"
+	},
+	"necromantic_altar": {
+		"kind": "loop",
+		"object": "a small screaming ghostly face",
+		"loop": "its mouth opens and closes, mist trailing"
+	},
+	"small_bug_nest": {
+		"kind": "loop",
+		"object": "a small swarm of dark beetles",
+		"loop": "their wings buzz"
+	},
+	"thief_apprentice": {
+		"kind": "spin",
+		"object": "a throwing dagger"
+	},
+	"village_witch": {
+		"kind": "spin",
+		"object": "a small green potion bottle"
+	},
+	"black_dragon_roost": {
+		"kind": "point",
+		"object": "a short burst of black and purple dragonfire"
+	},
+	"chaos_warlock": {
+		"kind": "point",
+		"object": "a green and red chaos fireball"
+	},
+	"death_knight": {
+		"kind": "point",
+		"object": "a wave of cold blue soul energy"
+	},
+	"dreadlord": {
+		"kind": "loop",
+		"object": "a small black bat",
+		"loop": "its wings flap"
+	},
+	"hell_bat": {
+		"kind": "loop",
+		"object": "a small demonic bat with leathery black and purple wings and glowing red eyes",
+		"loop": "its wings beat, a faint purple shadow trailing"
+	},
+	"dutchmans_grave": {
+		"kind": "spin",
+		"object": "a ghostly glowing cannonball"
+	},
+	"harby": {
+		"kind": "point",
+		"object": "a crack of dark obsidian energy"
+	},
+	"it": {
+		"kind": "spin",
+		"object": "a dark glowing curse rune"
+	},
+	"kraken": {
+		"kind": "spin",
+		"object": "a ball of dark sea water"
+	},
+	"monolith_of_chaos": {
+		"kind": "point",
+		"object": "a burst of green chaos fire"
+	},
+	"plagued_crypt": {
+		"kind": "spin",
+		"object": "a ball of glowing green plague"
+	},
+	"shadow": {
+		"kind": "loop",
+		"object": "a writhing ribbon of pure darkness with glowing white eyes",
+		"loop": "the ribbon of darkness twists and writhes"
+	},
+	"soul_vault": {
+		"kind": "loop",
+		"object": "a small screaming soul",
+		"loop": "it twists and screams"
+	},
+	"soulflame_device": {
+		"kind": "point",
+		"object": "a jet of green soulfire"
+	},
+	"spider_queen": {
+		"kind": "point",
+		"object": "a glob of green venom"
+	},
+	"the_council_of_demons": {
+		"kind": "point",
+		"object": "a pillar-like bolt of red demonic fire"
+	},
+	"abandoned_pit": {
+		"kind": "spin",
+		"object": "a chunk of rusty scrap metal"
+	},
+	"lesser_iron_defender": {
+		"kind": "point",
+		"object": "a steel crescent, like a thrown mace swing"
+	},
+	"mossy_acid_sprayer": {
+		"kind": "point",
+		"object": "a jet of green acid"
+	},
+	"obelisk_of_fortuity": {
+		"kind": "point",
+		"object": "a beam of golden lucky light"
+	},
+	"small_pocket_rocket": {
+		"kind": "point",
+		"object": "a small rocket with a smoke puff"
+	},
+	"trash_heap": {
+		"kind": "spin",
+		"object": "a piece of junk, a gear and a bent nail"
+	},
+	"bomb_turret": {
+		"kind": "spin",
+		"object": "a round black bomb with a lit fuse"
+	},
+	"coin_machine": {
+		"kind": "spin",
+		"object": "a gold coin"
+	},
+	"marine": {
+		"kind": "point",
+		"object": "a glowing bullet tracer"
+	},
+	"miner": {
+		"kind": "spin",
+		"object": "a chunk of gold ore"
+	},
+	"particle_accelerator": {
+		"kind": "point",
+		"object": "a beam of fast glowing particles"
+	},
+	"rundown_iron_sentry": {
+		"kind": "point",
+		"object": "a heavy iron cannon shell"
+	},
+	"silver_knight": {
+		"kind": "point",
+		"object": "a gleaming silver lance tip"
+	},
+	"solar_collector": {
+		"kind": "point",
+		"object": "a concentrated beam of sunlight"
+	},
+	"burrow": {
+		"kind": "spin",
+		"object": "a small throwing axe"
+	},
+	"contraption": {
+		"kind": "point",
+		"object": "a burst of glowing particles"
+	},
+	"energy_junction": {
+		"kind": "point",
+		"object": "a small bolt of energy"
+	},
+	"militia_watchtower": {
+		"kind": "spin",
+		"object": "a small hand axe"
+	},
+	"rowing_boat": {
+		"kind": "point",
+		"object": "a harpoon with a rope"
+	},
+	"sewer_connection": {
+		"kind": "point",
+		"object": "a puff of toxic green gas"
+	},
+	"small_ray_blaster": {
+		"kind": "point",
+		"object": "a thin glowing ray"
+	},
+	"sniper": {
+		"kind": "point",
+		"object": "a long glowing bullet tracer"
+	},
+	"wooden_trap": {
+		"kind": "spin",
+		"object": "a small iron trap jaw"
+	},
+	"ball_lightning_accelerator": {
+		"kind": "point",
+		"object": "a crackling ball of lightning"
+	},
+	"bronze_dragon_roost": {
+		"kind": "point",
+		"object": "a jet of fire and steam"
+	},
+	"dwarven_forgery": {
+		"kind": "spin",
+		"object": "a glowing hot iron hammer"
+	},
+	"gatling_gun": {
+		"kind": "point",
+		"object": "a small glowing bullet"
+	},
+	"glaive_master": {
+		"kind": "spin",
+		"object": "a large three-bladed glaive"
+	},
+	"goblin_stronghold": {
+		"kind": "spin",
+		"object": "a sparking goblin bomb"
+	},
+	"grab-o-bot": {
+		"kind": "point",
+		"object": "a mechanical grabbing claw on a spring"
+	},
+	"helicopter_zone": {
+		"kind": "point",
+		"object": "a small rocket"
+	},
+	"nuclear_missile_launcher": {
+		"kind": "point",
+		"object": "a missile with a fire and smoke trail"
+	},
+	"xeno_research_facility": {
+		"kind": "point",
+		"object": "a red laser bolt"
+	},
+	"broken_lightning_rod": {
+		"kind": "point",
+		"object": "a short jagged lightning bolt"
+	},
+	"lesser_storm_defender": {
+		"kind": "point",
+		"object": "a crescent of crackling lightning, like a thrown sword slash"
+	},
+	"ruined_monolith": {
+		"kind": "spin",
+		"object": "a chunk of stone with blue runes"
+	},
+	"ruined_storm_cap": {
+		"kind": "point",
+		"object": "a small bolt of lightning"
+	},
+	"gnoll_thunder_mage": {
+		"kind": "point",
+		"object": "a crackling lightning orb"
+	},
+	"harpy_witch": {
+		"kind": "point",
+		"object": "a feather crackling with lightning"
+	},
+	"lightning_totem": {
+		"kind": "point",
+		"object": "a crackling lightning orb"
+	},
+	"prince_of_lightning": {
+		"kind": "spin",
+		"object": "a ball of lightning"
+	},
+	"red_ball_lightning": {
+		"kind": "spin",
+		"object": "a crackling red lightning ball"
+	},
+	"spell_collector": {
+		"kind": "point",
+		"object": "a pulse of blue energy"
+	},
+	"storm_battery": {
+		"kind": "point",
+		"object": "a crackling bolt of electricity"
+	},
+	"zealot": {
+		"kind": "point",
+		"object": "a glowing blue energy blade slash"
+	},
+	"broken_circle_of_wind": {
+		"kind": "point",
+		"object": "a small gust of swirling wind"
+	},
+	"cloud_warrior": {
+		"kind": "point",
+		"object": "a crackling spear"
+	},
+	"phantom": {
+		"kind": "loop",
+		"object": "a small ghostly blue bird",
+		"loop": "its wings beat, lightning trailing"
+	},
+	"ruined_wind_tower": {
+		"kind": "point",
+		"object": "a small gust of wind"
+	},
+	"stormy_dog": {
+		"kind": "point",
+		"object": "a short lightning bolt"
+	},
+	"tiny_storm_lantern": {
+		"kind": "point",
+		"object": "a tiny lightning spark"
+	},
+	"ancient_energy_converter": {
+		"kind": "point",
+		"object": "a glowing energy beam"
+	},
+	"chaining_storm": {
+		"kind": "point",
+		"object": "a forked lightning bolt"
+	},
+	"charged_obelisk": {
+		"kind": "point",
+		"object": "a crackling lightning bolt"
+	},
+	"cloudy_temple_of_absorption": {
+		"kind": "point",
+		"object": "a bolt of storm energy with a small cloud"
+	},
+	"gryphon_rider": {
+		"kind": "spin",
+		"object": "a crackling rune hammer"
+	},
+	"lightning_eye": {
+		"kind": "point",
+		"object": "a beam of lightning"
+	},
+	"scales": {
+		"kind": "point",
+		"object": "a lightning bolt with water droplets"
+	},
+	"storm_coil": {
+		"kind": "point",
+		"object": "a long crackling lightning bolt"
+	},
+	"storm_focus": {
+		"kind": "point",
+		"object": "a focused lightning beam"
+	},
+	"the_conduit": {
+		"kind": "point",
+		"object": "a disintegrating arcane beam"
+	},
+	"zeus": {
+		"kind": "point",
+		"object": "a golden thunderbolt"
+	},
+	"tide_caller": {
+		"kind": "spin",
+		"object": "a small spinning ball of swirling blue seawater with white foam"
+	},
+	"plague_doctor": {
+		"kind": "spin",
+		"object": "a small glass vial of bubbling sickly green liquid with a cork"
+	},
+	"gamblers_shrine": {
+		"kind": "spin",
+		"object": "a golden die with glowing white pips"
+	},
+	"thornwarden": {
+		"kind": "point",
+		"object": "a long sharp curved wooden thorn"
+	},
+	"stormforge_anvil": {
+		"kind": "spin",
+		"object": "a red-hot iron hammer head crackling with small blue sparks"
+	},
+	"ember_cradle": {
+		"kind": "point",
+		"object": "a small glowing ember with a short trail of flame"
+	},
+	"frostheart_colossus": {
+		"kind": "spin",
+		"object": "a jagged chunk of glowing pale blue glacier ice"
+	},
+	"grove_heart": {
+		"kind": "point",
+		"object": "a glowing green seed with a single small leaf"
+	},
+	"starfall_observatory": {
+		"kind": "point",
+		"object": "a small falling star with a short sparkling white and violet trail"
+	},
+	"soul_reaper": {
+		"kind": "point",
+		"object": "a small ghostly green soul wisp with a faint screaming face"
+	},
+	"siege_breaker": {
+		"kind": "spin",
+		"object": "a heavy round iron cannonball with rivets"
+	},
+	"tempest_spire": {
+		"kind": "point",
+		"object": "a small dark storm cloud orb crackling with white-blue lightning"
+	},
+	"steam_vent": {
+		"kind": "point",
+		"object": "a small burst of scalding white steam with water droplets"
+	},
+	"boiling_glacier": {
+		"kind": "spin",
+		"object": "a jagged ice shard with flames licking around it"
+	},
+	"hailcaller_totem": {
+		"kind": "spin",
+		"object": "a hailstone crackling with a small blue lightning spark"
+	},
+	"eye_of_the_blizzard": {
+		"kind": "point",
+		"object": "a small bolt of icy blue lightning with snowflakes"
+	},
+	"tesla_coil": {
+		"kind": "point",
+		"object": "a short crackling ball of blue-white lightning"
+	},
+	"dynamo_foundry": {
+		"kind": "point",
+		"object": "a glowing copper bolt crackling with lightning"
+	},
+	"thornspitter_engine": {
+		"kind": "point",
+		"object": "a long sharp green thorn with a brass tip"
+	},
+	"clockwork_treant": {
+		"kind": "spin",
+		"object": "a spiked seed pod with little brass gears"
+	},
+	"blight_mire": {
+		"kind": "point",
+		"object": "a glob of rotting green and purple ooze"
+	},
+	"corpse_bloom": {
+		"kind": "point",
+		"object": "a small cloud of glowing green spores"
+	},
+	"star_reliquary": {
+		"kind": "point",
+		"object": "a small shooting star with a violet tail"
+	},
+	"night_sky": {
+		"kind": "point",
+		"object": "a bright falling star with a deep blue tail"
+	},
+	"sun_prism": {
+		"kind": "point",
+		"object": "a narrow bolt of golden sunlight"
+	},
+	"solar_throne": {
+		"kind": "spin",
+		"object": "a small ball of burning sunfire"
+	},
+	"plasma_brazier": {
+		"kind": "point",
+		"object": "a small crackling ball of orange and violet plasma"
+	},
+	"storm_caldera": {
+		"kind": "spin",
+		"object": "a small burning rock wrapped in crackling lightning"
+	},
+	"frost_cannon": {
+		"kind": "spin",
+		"object": "a frost-covered iron cannonball trailing cold mist"
+	},
+	"cryo_vault": {
+		"kind": "spin",
+		"object": "a small cube of solid blue ice"
+	},
+	"rainmaker_shrine": {
+		"kind": "point",
+		"object": "a streak of heavy rain with a little blue spark"
+	},
+	"thunderbird_nest": {
+		"kind": "point",
+		"object": "a crackling blue feather of lightning"
+	},
+	"iron_maiden": {
+		"kind": "point",
+		"object": "a sharp black iron spike with a purple glow"
+	},
+	"soul_engine": {
+		"kind": "point",
+		"object": "a small howling ghostly soul trailing green-white mist"
+	},
+	"moonpetal_grove": {
+		"kind": "point",
+		"object": "a glowing white flower petal with a faint silver trail"
+	},
+	"world_tree": {
+		"kind": "spin",
+		"object": "a glowing golden seed sparkling with starlight"
+	},
+	"hellfire_pit": {
+		"kind": "point",
+		"object": "a small ball of green hellfire with a dark core"
+	},
+	"gate_of_torment": {
+		"kind": "point",
+		"object": "a small screaming skull wrapped in green flames"
+	},
+	"moonstone_spire": {
+		"kind": "point",
+		"object": "a narrow shard of pale blue moonlight"
+	},
+	"frozen_star": {
+		"kind": "spin",
+		"object": "a small glittering star of frozen light"
+	},
+	"blast_furnace": {
+		"kind": "spin",
+		"object": "a glowing ball of molten iron trailing sparks"
+	},
+	"great_forge": {
+		"kind": "spin",
+		"object": "a small glowing white-hot ingot trailing sparks"
+	},
+	"frostbloom": {
+		"kind": "point",
+		"object": "a sharp frozen blue petal with frost crystals"
+	},
+	"winter_garden": {
+		"kind": "spin",
+		"object": "a small frozen ice lily with blue petals"
+	},
+	"black_thundercloud": {
+		"kind": "point",
+		"object": "a crackling bolt of dark purple lightning"
+	},
+	"void_tempest": {
+		"kind": "point",
+		"object": "a crackling ball of black void with purple lightning"
+	},
+	"gilded_sentinel": {
+		"kind": "spin",
+		"object": "a small spinning golden hammer of light"
+	},
+	"golden_colossus": {
+		"kind": "point",
+		"object": "a burst of golden holy light shaped like a hammer head"
+	},
+	"ember_thicket": {
+		"kind": "point",
+		"object": "a small burning thorn with a flame at its tip"
+	},
+	"cinder_oak": {
+		"kind": "point",
+		"object": "a small swirl of burning ember leaves"
+	},
+	"rime_crypt": {
+		"kind": "point",
+		"object": "a cold blue ghostly wisp trailing frost"
+	},
+	"lich_phylactery": {
+		"kind": "spin",
+		"object": "a small dark purple crystal shard wrapped in frost"
+	},
+	"aurora_pillar": {
+		"kind": "point",
+		"object": "a short ribbon of shimmering green and violet light"
+	},
+	"starbound_conductor": {
+		"kind": "point",
+		"object": "a bright star with a short crackling lightning tail"
+	}
+}

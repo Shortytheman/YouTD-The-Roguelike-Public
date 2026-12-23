@@ -1,0 +1,8 @@
+[gd_resource type="AtlasTexture" load_steps=2 format=3 uid="uid://crmvirk1csbiv"]
+
+[ext_resource type="Texture2D" path="res://art/icons/creep_icons_atlas.png" id="1_irifg"]
+
+
+[resource]
+atlas = ExtResource("1_irifg")
+region = Rect2(384, 512, 128, 128)

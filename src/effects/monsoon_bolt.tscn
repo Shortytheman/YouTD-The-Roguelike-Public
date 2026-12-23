@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://co1383i1og7sk"]
+
+[ext_resource type="Texture2D" path="res://art/effects/lightning_strike_frame1.png" id="1_mng5n"]
+[ext_resource type="Texture2D" path="res://art/effects/lightning_strike_frame2.png" id="2_ihn5b"]
+[ext_resource type="Texture2D" path="res://art/effects/lightning_strike_frame3.png" id="3_hppdl"]
+[ext_resource type="Texture2D" path="res://art/effects/lightning_strike_frame4.png" id="4_ssox7"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_csi1d"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_mng5n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_ihn5b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_hppdl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ssox7")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.666666666666667
+}]
+
+[node name="MonsoonBolt" type="AnimatedSprite2D" unique_id=34413708]
+modulate = Color(0.60000002384186, 0.80000001192093, 1.0, 1.0)
+scale = Vector2(0.55172414, 0.55172414)
+sprite_frames = SubResource("SpriteFrames_csi1d")
+offset = Vector2(36.25, -130.5)
+

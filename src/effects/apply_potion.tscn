@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bbf1c5ci54rq7"]
+
+[ext_resource type="Texture2D" path="res://art/effects/rising_sparkles_frame1.png" id="1_6pqp5"]
+[ext_resource type="Texture2D" path="res://art/effects/rising_sparkles_frame2.png" id="2_nls4p"]
+[ext_resource type="Texture2D" path="res://art/effects/rising_sparkles_frame3.png" id="3_m1c4x"]
+[ext_resource type="Texture2D" path="res://art/effects/rising_sparkles_frame4.png" id="4_xsdfn"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cg5dt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_6pqp5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_nls4p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_m1c4x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_xsdfn")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.666666666666667
+}]
+
+[node name="ApplyPotion" type="AnimatedSprite2D" unique_id=1486404089]
+modulate = Color(1.0, 0.60000002384186, 0.89999997615814, 1.0)
+scale = Vector2(0.375, 0.375)
+sprite_frames = SubResource("SpriteFrames_cg5dt")
+offset = Vector2(0, -80)

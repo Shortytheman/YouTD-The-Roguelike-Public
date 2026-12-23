@@ -1,0 +1,4 @@
+#!/bin/sh
+# After switching branches (not single-file checkouts)
+[ "$3" = "1" ] || exit 0
+exec "$(dirname "$0")/refresh-godot" "$1" "$2"

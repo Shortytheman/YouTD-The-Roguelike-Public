@@ -1,0 +1,70 @@
+YOUTD - THE ROGUELIKE: UNIQUE ABILITY ICONS
+============================================
+
+One icon for every tower ability, aura and active ability (all tiers of a
+tower share it), plus items whose icon doesn't fit. 71 icons on 8 sheets still to make.
+
+Make each picture in Gemini with the whole prompt: everything from ">"
+down to and with "NO TEXT ANYWHERE!",
+and save it in art/icons/sheets/ with the file name in the heading
+(PNG or JPG). When sheets are imported, they're removed from this list.
+
+If Gemini writes text or numbers into a picture, or gets the grid wrong,
+ask it again for the same picture.
+
+--- ability_icons_46.png ---
+
+> Pictures only, no text anywhere. A square image (1:1, as tall as it is wide) with a sheet of exactly 9 icons, 3 rows of 3, square fantasy game ability icons in a grid, every cell a perfect square, separated by thin solid magenta (#FF00FF) lines with a magenta border. Each icon fills its square: a bold, simple picture of the ability on its own dark blue-grey painted background with a soft colored glow, clear dark outlines, painted shading, in the style of early 2000s fantasy strategy game icons. Show the ability, not a tower. No health bars, no interface elements. Top row, left to right: Arcing Flames (every bounce explodes); Ash Growth (creeps burned to death make it stronger); Biting Cold (every hit slows a little more). Middle row, left to right: Blizzard (every seconds a blizzard strikes the densest group of creeps); Brittle (hits deal more damage the more the creep is slowed); Building Storm (attacks faster with every attack during a wave). Bottom row, left to right: Burning Thorns (hits burn the creep); Carrion Flowers (dying creeps leave flowers that rot creeps walking past); Charge (every attacks it discharges into every creep in range). Only exactly 9 icons, 3 rows of 3 in a square image, nothing more.
+
+NO TEXT ANYWHERE!
+
+
+--- ability_icons_47.png ---
+
+> Pictures only, no text anywhere. A square image (1:1, as tall as it is wide) with a sheet of exactly 9 icons, 3 rows of 3, square fantasy game ability icons in a grid, every cell a perfect square, separated by thin solid magenta (#FF00FF) lines with a magenta border. Each icon fills its square: a bold, simple picture of the ability on its own dark blue-grey painted background with a soft colored glow, clear dark outlines, painted shading, in the style of early 2000s fantasy strategy game icons. Show the ability, not a tower. No health bars, no interface elements. Top row, left to right: Chill (hits slow the creep); Clarity (creeps in its moonlight give more experience); Clear Mind (towers nearby regenerate mana faster and deal more spell damage). Middle row, left to right: Cold Storage (kills store ice blocks, fired every seconds); Conductive Gear (items make the discharge stronger and improve its loot); Constellations (kills in range complete constellations, each a lasting bonus for towers nearby). Bottom row, left to right: Cryo Shell (shells slow every creep they hit); Cursed Bolts (every creep hit loses armor, stacking); Damnation (the burn is stronger on cursed creeps). Only exactly 9 icons, 3 rows of 3 in a square image, nothing more.
+
+NO TEXT ANYWHERE!
+
+
+--- ability_icons_48.png ---
+
+> Pictures only, no text anywhere. A square image (1:1, as tall as it is wide) with a sheet of exactly 9 icons, 3 rows of 3, square fantasy game ability icons in a grid, every cell a perfect square, separated by thin solid magenta (#FF00FF) lines with a magenta border. Each icon fills its square: a bold, simple picture of the ability on its own dark blue-grey painted background with a soft colored glow, clear dark outlines, painted shading, in the style of early 2000s fantasy strategy game icons. Show the ability, not a tower. No health bars, no interface elements. Top row, left to right: Damned Souls (every explosion makes the next ones stronger); Death's Chill (creeps it slows take more damage from Darkness towers); Feast (adds Rot and deals more damage for every Rot stack). Middle row, left to right: Fey Blessing (towers nearby gain more experience and attack faster); Fire and Ice (every th attack is a Frost Shard or a Magma Bolt, in turn); Fledging (attacks faster with every kill). Bottom row, left to right: Focus (every hit on the same creep deals more damage); Frost Nova (every creep that dies in range releases a frost nova); Frozen Moment (frozen creeps take more damage from this tower). Only exactly 9 icons, 3 rows of 3 in a square image, nothing more.
+
+NO TEXT ANYWHERE!
+
+
+--- ability_icons_49.png ---
+
+> Pictures only, no text anywhere. A square image (1:1, as tall as it is wide) with a sheet of exactly 9 icons, 3 rows of 3, square fantasy game ability icons in a grid, every cell a perfect square, separated by thin solid magenta (#FF00FF) lines with a magenta border. Each icon fills its square: a bold, simple picture of the ability on its own dark blue-grey painted background with a soft colored glow, clear dark outlines, painted shading, in the style of early 2000s fantasy strategy game icons. Show the ability, not a tower. No health bars, no interface elements. Top row, left to right: Gear Snare (every seconds drops a snare that roots creeps walking over it); Gift of Ages (when a new wave starts, towers nearby gain experience); Gilded Thorns (hits poison, stacking). Middle row, left to right: Grave Cold (hits slow the creep); Grim Tithe (creeps it hits drop items more often, more as the tower levels); Grind (every seconds it grinds the strongest creep in range with its souls). Bottom row, left to right: Growing Storm (its chains grow stronger with every jump); Growth (grows stronger with every kill); Hammer of Light (every seconds its hammer falls on the densest group of creeps). Only exactly 9 icons, 3 rows of 3 in a square image, nothing more.
+
+NO TEXT ANYWHERE!
+
+
+--- ability_icons_50.png ---
+
+> Pictures only, no text anywhere. A square image (1:1, as tall as it is wide) with a sheet of exactly 9 icons, 3 rows of 3, square fantasy game ability icons in a grid, every cell a perfect square, separated by thin solid magenta (#FF00FF) lines with a magenta border. Each icon fills its square: a bold, simple picture of the ability on its own dark blue-grey painted background with a soft colored glow, clear dark outlines, painted shading, in the style of early 2000s fantasy strategy game icons. Show the ability, not a tower. No health bars, no interface elements. Top row, left to right: Harvest (every creep that dies in range gives a soul); Heat (kills heat it up); Ice Lilies (keeps a garden of ice lilies that slow, poison and burst into frost). Middle row, left to right: Master Smith (creeps it hits drop better items); Meteor Bolt (every th attack drops a burning meteor wrapped in lightning); Molten Shot (shots burn every creep they hit). Bottom row, left to right: Moonlight (hits slow the creep); Overcharge (every th attack deals more damage and arcs further); Patron (towers nearby find more items and gain more experience). Only exactly 9 icons, 3 rows of 3 in a square image, nothing more.
+
+NO TEXT ANYWHERE!
+
+
+--- ability_icons_51.png ---
+
+> Pictures only, no text anywhere. A square image (1:1, as tall as it is wide) with a sheet of exactly 9 icons, 3 rows of 3, square fantasy game ability icons in a grid, every cell a perfect square, separated by thin solid magenta (#FF00FF) lines with a magenta border. Each icon fills its square: a bold, simple picture of the ability on its own dark blue-grey painted background with a soft colored glow, clear dark outlines, painted shading, in the style of early 2000s fantasy strategy game icons. Show the ability, not a tower. No health bars, no interface elements. Top row, left to right: Preserved Loot (slowed creeps in range drop items more often); Radiance (towers nearby deal more damage); Rimeroot (hits have a chance to root the creep). Middle row, left to right: Rooting (roots every creep the first time it comes into range); Rot (hits add Rot: poison and less armor for every stack); Shooting Stars (every th attack a star falls on the target). Bottom row, left to right: Smelted Gold (a crit that kills gives extra gold); Soaked (hit creeps take more damage from Storm and Nature towers); Solar Blessing (towers nearby get more crit chance). Only exactly 9 icons, 3 rows of 3 in a square image, nothing more.
+
+NO TEXT ANYWHERE!
+
+
+--- ability_icons_52.png ---
+
+> Pictures only, no text anywhere. A square image (1:1, as tall as it is wide) with a sheet of exactly 9 icons, 3 rows of 3, square fantasy game ability icons in a grid, every cell a perfect square, separated by thin solid magenta (#FF00FF) lines with a magenta border. Each icon fills its square: a bold, simple picture of the ability on its own dark blue-grey painted background with a soft colored glow, clear dark outlines, painted shading, in the style of early 2000s fantasy strategy game icons. Show the ability, not a tower. No health bars, no interface elements. Top row, left to right: Soul Frost (every nova makes the next ones stronger); Soul Stars (kills in range light stars that give towers nearby damage); Spikes (hits lower the armor of the creep, stacking). Middle row, left to right: Spreading Fire (a burning creep that dies sets the closest creep on fire); Starlight Chain (every hit makes towers nearattack faster); Starlit Bolts (its attacks deal more damage for every star). Bottom row, left to right: Stop Time (every seconds every creep in range freezes); Storm Feeds on Cold (attacks faster for every slowed creep in range); Sunbeam (every rd attack calls a sunbeam that hits and burns). Only exactly 9 icons, 3 rows of 3 in a square image, nothing more.
+
+NO TEXT ANYWHERE!
+
+
+--- ability_icons_53.png ---
+
+> Pictures only, no text anywhere. A square image (1:1, as tall as it is wide) with a sheet of exactly 8 icons, 3 rows of 3, square fantasy game ability icons in a grid, every cell a perfect square, separated by thin solid magenta (#FF00FF) lines with a magenta border. Each icon fills its square: a bold, simple picture of the ability on its own dark blue-grey painted background with a soft colored glow, clear dark outlines, painted shading, in the style of early 2000s fantasy strategy game icons. Show the ability, not a tower. No health bars, no interface elements. Top row, left to right: Thaw and Grow (grows stronger with kills); Thermal Shock (hitting a chilled creep bursts into scalding steam); Thunder Wings (attacks poison every creep they hit). Middle row, left to right: Torment (creeps dying in range explode); Treasure Sense (creeps it hits drop items more often); Valor (gains more experience). Bottom row, left to right: Void Bolt (a creep it kills releases more bolts); Wildfire (hits burn, and the fire spreads from creep to creep). Only exactly 8 icons, 3 rows of 3 in a square image, nothing more.
+
+NO TEXT ANYWHERE!
+
+

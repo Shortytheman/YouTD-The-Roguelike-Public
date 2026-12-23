@@ -1,0 +1,3 @@
+#!/bin/sh
+# After git pull / git merge
+exec "$(dirname "$0")/refresh-godot" ORIG_HEAD HEAD

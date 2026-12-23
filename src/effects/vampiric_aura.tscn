@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://djkt0t0jveoks"]
+
+[ext_resource type="Texture2D" path="res://art/effects/vortex_frame1.png" id="1_loyqc"]
+[ext_resource type="Texture2D" path="res://art/effects/vortex_frame2.png" id="2_e4hb7"]
+[ext_resource type="Texture2D" path="res://art/effects/vortex_frame3.png" id="3_a0iut"]
+[ext_resource type="Texture2D" path="res://art/effects/vortex_frame4.png" id="4_f82qf"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_loyqc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_loyqc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_e4hb7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_a0iut")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_f82qf")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 4.285714285714286
+}]
+
+[node name="VampiricAura" type="AnimatedSprite2D" unique_id=1269204212]
+modulate = Color(1.0, 0.34999999403954, 0.30000001192093, 1.0)
+scale = Vector2(0.55172414, 0.27586207)
+sprite_frames = SubResource("SpriteFrames_loyqc")

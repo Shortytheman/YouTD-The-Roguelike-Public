@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" load_steps=2 format=3 uid="uid://ckycglhcigase"]
+
+[ext_resource type="Texture2D" path="res://art/icons/trinkets.png" id="1_nuh5s"]
+
+[resource]
+atlas = ExtResource("1_nuh5s")
+region = Rect2(256, 256, 128, 128)

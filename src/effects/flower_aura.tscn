@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cbbhsyg5lx04c"]
+
+[ext_resource type="Texture2D" path="res://art/effects/ground_aura_frame1.png" id="1_do3rt"]
+[ext_resource type="Texture2D" path="res://art/effects/ground_aura_frame2.png" id="2_gatah"]
+[ext_resource type="Texture2D" path="res://art/effects/ground_aura_frame3.png" id="3_wiirm"]
+[ext_resource type="Texture2D" path="res://art/effects/ground_aura_frame4.png" id="4_6q8xs"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ymv6t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_do3rt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_gatah")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_wiirm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_6q8xs")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.454545454545455
+}]
+
+[node name="FlowerAura" type="AnimatedSprite2D" unique_id=1813527322]
+modulate = Color(0.5, 0.94999998807907, 0.40000000596046, 0.784314)
+scale = Vector2(0.55172414, 0.27586207)
+sprite_frames = SubResource("SpriteFrames_ymv6t")

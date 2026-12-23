@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://ccodrffahp8tj"]
+
+[ext_resource type="Texture2D" path="res://art/effects/charm_frame1.png" id="1_j7skw"]
+[ext_resource type="Texture2D" path="res://art/effects/charm_frame2.png" id="2_du2b2"]
+[ext_resource type="Texture2D" path="res://art/effects/charm_frame3.png" id="3_v535c"]
+[ext_resource type="Texture2D" path="res://art/effects/charm_frame4.png" id="4_4saav"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_a70oi"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_j7skw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_du2b2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_v535c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_4saav")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.857142857142857
+}]
+
+[node name="CrippleTarget" type="AnimatedSprite2D" unique_id=898787506]
+modulate = Color(0.75, 0.55000001192093, 1.0, 1.0)
+scale = Vector2(0.4137931, 0.4137931)
+sprite_frames = SubResource("SpriteFrames_a70oi")

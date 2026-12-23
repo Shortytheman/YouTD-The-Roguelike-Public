@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://uedbjov7gtur"]
+
+[ext_resource type="Texture2D" path="res://art/effects/shockwave_frame1.png" id="1_5xvrb"]
+[ext_resource type="Texture2D" path="res://art/effects/shockwave_frame2.png" id="2_nhjmu"]
+[ext_resource type="Texture2D" path="res://art/effects/shockwave_frame3.png" id="3_486kp"]
+[ext_resource type="Texture2D" path="res://art/effects/shockwave_frame4.png" id="4_w5urn"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_deyc4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_5xvrb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_nhjmu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_486kp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_w5urn")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.666666666666667
+}]
+
+[node name="Roar" type="AnimatedSprite2D" unique_id=755484405]
+modulate = Color(1.0, 0.87999999523163, 0.64999997615814, 1.0)
+scale = Vector2(0.6896552, 0.6896552)
+sprite_frames = SubResource("SpriteFrames_deyc4")
+offset = Vector2(0, -145)

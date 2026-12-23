@@ -1,0 +1,1864 @@
+{
+	"ancient_protector_missile": {
+		"animation": "default",
+		"frame_count": 9,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			2.0,
+			2.0
+		],
+		"speed": 20.0,
+		"sprite": "."
+	},
+	"animated_dead_target": {
+		"animation": "default",
+		"frame_count": 12,
+		"loop": true,
+		"offset": [
+			0.0,
+			-20.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			3.0,
+			3.0
+		],
+		"speed": 30.0,
+		"sprite": "."
+	},
+	"apply_potion": {
+		"animation": "default",
+		"frame_count": 13,
+		"loop": true,
+		"offset": [
+			0.0,
+			-10.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			3.0,
+			3.0
+		],
+		"speed": 30.0,
+		"sprite": "."
+	},
+	"arcane_tower_attack": {
+		"animation": "default",
+		"frame_count": 14,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			3.0,
+			3.0
+		],
+		"speed": 30.0,
+		"sprite": "."
+	},
+	"arcane_tower_attack_flat": {
+		"animation": "default",
+		"frame_count": 14,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			4.0,
+			2.0
+		],
+		"speed": 30.0,
+		"sprite": "."
+	},
+	"avatar_caster": {
+		"animation": "default",
+		"frame_count": 15,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			3.0,
+			3.0
+		],
+		"speed": 20.0,
+		"sprite": "."
+	},
+	"banshee_missile": {
+		"animation": "default",
+		"frame_count": 11,
+		"loop": true,
+		"offset": [
+			0.0,
+			5.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			2.0,
+			2.0
+		],
+		"speed": 20.0,
+		"sprite": "."
+	},
+	"blink_target": {
+		"animation": "default",
+		"frame_count": 20,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			2.0,
+			2.0
+		],
+		"speed": 30.0,
+		"sprite": "."
+	},
+	"blood_splatter": {
+		"animation": "default",
+		"frame_count": 8,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			2.0,
+			2.0
+		],
+		"speed": 20.0,
+		"sprite": "."
+	},
+	"build_tower": {
+		"animation": "default",
+		"frame_count": 14,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			4.0,
+			2.0
+		],
+		"speed": 40.0,
+		"sprite": "."
+	},
+	"charm_target": {
+		"animation": "default",
+		"frame_count": 22,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			2.0,
+			2.0
+		],
+		"speed": 30.0,
+		"sprite": "."
+	},
+	"chimaera_acid": {
+		"animation": "default",
+		"frame_count": 12,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			3.0,
+			3.0
+		],
+		"speed": 30.0,
+		"sprite": "."
+	},
+	"cloud_of_fog_cycle": {
+		"animation": "default",
+		"frame_count": 8,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			5.0,
+			5.0
+		],
+		"speed": 10.0,
+		"sprite": "."
+	},
+	"cloud_of_fog_small": {
+		"animation": "default",
+		"frame_count": 10,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			4.0,
+			4.0
+		],
+		"speed": 20.0,
+		"sprite": "."
+	},
+	"cripple_target": {
+		"animation": "default",
+		"frame_count": 14,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			3.0,
+			3.0
+		],
+		"speed": 10.0,
+		"sprite": "."
+	},
+	"crushing_wave": {
+		"animation": "default",
+		"frame_count": 14,
+		"loop": true,
+		"offset": [
+			0.0,
+			-20.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			3.0,
+			3.0
+		],
+		"speed": 15.0,
+		"sprite": "."
+	},
+	"crypt_fiend_eggsack": {
+		"animation": "default",
+		"frame_count": 13,
+		"loop": true,
+		"offset": [
+			0.0,
+			-10.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			3.0,
+			3.0
+		],
+		"speed": 20.0,
+		"sprite": "."
+	},
+	"cyclone_target": {
+		"animation": "default",
+		"frame_count": 8,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			3.0,
+			3.0
+		],
+		"speed": 20.0,
+		"sprite": "."
+	},
+	"death_and_decay": {
+		"animation": "default",
+		"frame_count": 10,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			2.0,
+			2.0
+		],
+		"speed": 20.0,
+		"sprite": "."
+	},
+	"death_coil": {
+		"animation": "default",
+		"frame_count": 23,
+		"loop": true,
+		"offset": [
+			0.0,
+			-30.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			3.0,
+			3.0
+		],
+		"speed": 30.0,
+		"sprite": "."
+	},
+	"death_explode": {
+		"animation": "default",
+		"frame_count": 8,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			32.0,
+			32.0
+		],
+		"scale": [
+			1.33299994468689,
+			1.0
+		],
+		"speed": 15.0,
+		"sprite": "."
+	},
+	"devour": {
+		"animation": "default",
+		"frame_count": 13,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			3.0,
+			3.0
+		],
+		"speed": 20.0,
+		"sprite": "."
+	},
+	"dispel_magic_target": {
+		"animation": "default",
+		"frame_count": 11,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			3.0,
+			3.0
+		],
+		"speed": 20.0,
+		"sprite": "."
+	},
+	"doom_death": {
+		"animation": "default",
+		"frame_count": 12,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			6.0,
+			3.0
+		],
+		"speed": 20.0,
+		"sprite": "."
+	},
+	"faerie_dragon_missile": {
+		"animation": "default",
+		"frame_count": 12,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			3.0,
+			3.0
+		],
+		"speed": 20.0,
+		"sprite": "."
+	},
+	"firelord_death_explode": {
+		"animation": "default",
+		"frame_count": 12,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			2.0,
+			2.0
+		],
+		"speed": 20.0,
+		"sprite": "."
+	},
+	"flame_strike_embers": {
+		"animation": "default",
+		"frame_count": 17,
+		"loop": true,
+		"offset": [
+			0.0,
+			-10.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			2.0,
+			2.0
+		],
+		"speed": 30.0,
+		"sprite": "."
+	},
+	"flower_aura": {
+		"animation": "default",
+		"frame_count": 11,
+		"loop": false,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			4.0,
+			2.0
+		],
+		"speed": 15.0,
+		"sprite": "."
+	},
+	"frag_boom_spawn": {
+		"animation": "default",
+		"frame_count": 10,
+		"loop": true,
+		"offset": [
+			0.0,
+			-10.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			3.0,
+			3.0
+		],
+		"speed": 20.0,
+		"sprite": "."
+	},
+	"freezing_breath": {
+		"animation": "default",
+		"frame_count": 12,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			2.0,
+			2.0
+		],
+		"speed": 20.0,
+		"sprite": "."
+	},
+	"freezing_breath_purple": {
+		"animation": "default",
+		"frame_count": 12,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			2.0,
+			2.0
+		],
+		"speed": 20.0,
+		"sprite": "."
+	},
+	"frost_armor_damage": {
+		"animation": "default",
+		"frame_count": 11,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			2.0,
+			2.0
+		],
+		"speed": 20.0,
+		"sprite": "."
+	},
+	"frost_armor_damage_purple": {
+		"animation": "default",
+		"frame_count": 11,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			2.0,
+			2.0
+		],
+		"speed": 20.0,
+		"sprite": "."
+	},
+	"frost_bolt_missile": {
+		"animation": "default",
+		"frame_count": 7,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			3.0,
+			3.0
+		],
+		"speed": 15.0,
+		"sprite": "."
+	},
+	"glaive": {
+		"animation": "default",
+		"frame_count": 18,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			4.0,
+			2.0
+		],
+		"speed": 20.0,
+		"sprite": "."
+	},
+	"gold_credit": {
+		"animation": "default",
+		"frame_count": 12,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			3.0,
+			3.0
+		],
+		"speed": 20.0,
+		"sprite": "."
+	},
+	"healing_wave_target": {
+		"animation": "default",
+		"frame_count": 11,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			3.0,
+			3.0
+		],
+		"speed": 20.0,
+		"sprite": "."
+	},
+	"holy_bolt": {
+		"animation": "default",
+		"frame_count": 8,
+		"loop": true,
+		"offset": [
+			5.0,
+			-18.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			4.0,
+			4.0
+		],
+		"speed": 15.0,
+		"sprite": "."
+	},
+	"holy_bolt_green": {
+		"animation": "default",
+		"frame_count": 8,
+		"loop": true,
+		"offset": [
+			-5.0,
+			-18.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			4.0,
+			4.0
+		],
+		"speed": 15.0,
+		"sprite": "."
+	},
+	"howl_caster": {
+		"animation": "default",
+		"frame_count": 15,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			10.0,
+			5.0
+		],
+		"speed": 20.0,
+		"sprite": "."
+	},
+	"immolation_damage": {
+		"animation": "default",
+		"frame_count": 12,
+		"loop": true,
+		"offset": [
+			0.0,
+			-20.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			2.0,
+			2.0
+		],
+		"speed": 20.0,
+		"sprite": "."
+	},
+	"impale_hit_target": {
+		"animation": "default",
+		"frame_count": 13,
+		"loop": true,
+		"offset": [
+			0.0,
+			-20.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			3.0,
+			3.0
+		],
+		"speed": 20.0,
+		"sprite": "."
+	},
+	"impale_target_dust": {
+		"animation": "default",
+		"frame_count": 14,
+		"loop": true,
+		"offset": [
+			0.0,
+			-15.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			2.0,
+			2.0
+		],
+		"speed": 20.0,
+		"sprite": "."
+	},
+	"incinerate": {
+		"animation": "default",
+		"frame_count": 11,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			3.0,
+			3.0
+		],
+		"speed": 20.0,
+		"sprite": "."
+	},
+	"keeper_grove_missile": {
+		"animation": "default",
+		"frame_count": 7,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			2.0,
+			2.0
+		],
+		"speed": 15.0,
+		"sprite": "."
+	},
+	"level_up": {
+		"animation": "default",
+		"frame_count": 12,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			1.5,
+			1.5
+		],
+		"speed": 15.0,
+		"sprite": "."
+	},
+	"mana_burn_target": {
+		"animation": "default",
+		"frame_count": 9,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			2.0,
+			2.0
+		],
+		"speed": 20.0,
+		"sprite": "."
+	},
+	"mana_shield_cycle": {
+		"animation": "default",
+		"frame_count": 8,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			2.0,
+			2.0
+		],
+		"speed": 10.0,
+		"sprite": "."
+	},
+	"mass_teleport_caster": {
+		"animation": "default",
+		"frame_count": 9,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			2.0,
+			2.0
+		],
+		"speed": 20.0,
+		"sprite": "."
+	},
+	"mass_teleport_target": {
+		"animation": "default",
+		"frame_count": 7,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			2.0,
+			2.0
+		],
+		"speed": 20.0,
+		"sprite": "."
+	},
+	"monsoon_bolt": {
+		"animation": "default",
+		"frame_count": 8,
+		"loop": true,
+		"offset": [
+			5.0,
+			-18.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			4.0,
+			4.0
+		],
+		"speed": 15.0,
+		"sprite": "."
+	},
+	"moonwell_target": {
+		"animation": "default",
+		"frame_count": 14,
+		"loop": true,
+		"offset": [
+			0.0,
+			-20.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			3.0,
+			3.0
+		],
+		"speed": 20.0,
+		"sprite": "."
+	},
+	"mortar_missile": {
+		"animation": "default",
+		"frame_count": 14,
+		"loop": true,
+		"offset": [
+			0.0,
+			-20.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			2.0,
+			2.0
+		],
+		"speed": 30.0,
+		"sprite": "."
+	},
+	"naga_death": {
+		"animation": "default",
+		"frame_count": 15,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			2.0,
+			2.0
+		],
+		"speed": 30.0,
+		"sprite": "."
+	},
+	"ne_cancel_death": {
+		"animation": "default",
+		"frame_count": 14,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			2.0,
+			2.0
+		],
+		"speed": 30.0,
+		"sprite": "."
+	},
+	"ne_death": {
+		"animation": "default",
+		"frame_count": 15,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			2.0,
+			2.0
+		],
+		"speed": 30.0,
+		"sprite": "."
+	},
+	"placeholder": {
+		"animation": "default",
+		"frame_count": 12,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			3.0,
+			3.0
+		],
+		"speed": 20.0,
+		"sprite": "."
+	},
+	"polymorph_target": {
+		"animation": "default",
+		"frame_count": 24,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			3.0,
+			3.0
+		],
+		"speed": 30.0,
+		"sprite": "."
+	},
+	"projectile_explosion_astral": {
+		"animation": "default",
+		"frame_count": 7,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			2.0,
+			2.0
+		],
+		"speed": 15.0,
+		"sprite": "."
+	},
+	"projectile_explosion_darkness": {
+		"animation": "default",
+		"frame_count": 7,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			2.0,
+			2.0
+		],
+		"speed": 15.0,
+		"sprite": "."
+	},
+	"projectile_explosion_fire": {
+		"animation": "default",
+		"frame_count": 7,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			2.0,
+			2.0
+		],
+		"speed": 20.0,
+		"sprite": "."
+	},
+	"projectile_explosion_ice": {
+		"animation": "default",
+		"frame_count": 7,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			2.0,
+			2.0
+		],
+		"speed": 15.0,
+		"sprite": "."
+	},
+	"projectile_explosion_iron": {
+		"animation": "default",
+		"frame_count": 7,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			2.0,
+			2.0
+		],
+		"speed": 15.0,
+		"sprite": "."
+	},
+	"projectile_explosion_nature": {
+		"animation": "default",
+		"frame_count": 7,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			2.0,
+			2.0
+		],
+		"speed": 15.0,
+		"sprite": "."
+	},
+	"projectile_explosion_storm": {
+		"animation": "default",
+		"frame_count": 7,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			2.0,
+			2.0
+		],
+		"speed": 15.0,
+		"sprite": "."
+	},
+	"purge_buff_target": {
+		"animation": "default",
+		"frame_count": 14,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			3.0,
+			3.0
+		],
+		"speed": 20.0,
+		"sprite": "."
+	},
+	"quillspray": {
+		"animation": "default",
+		"frame_count": 21,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			3.0,
+			3.0
+		],
+		"speed": 30.0,
+		"sprite": "."
+	},
+	"raise_skeleton": {
+		"animation": "default",
+		"frame_count": 14,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			2.0,
+			2.0
+		],
+		"speed": 20.0,
+		"sprite": "."
+	},
+	"replenish_mana": {
+		"animation": "default",
+		"frame_count": 9,
+		"loop": true,
+		"offset": [
+			0.0,
+			-10.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			2.0,
+			2.0
+		],
+		"speed": 15.0,
+		"sprite": "."
+	},
+	"revive_human": {
+		"animation": "default",
+		"frame_count": 13,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			2.0,
+			2.0
+		],
+		"speed": 20.0,
+		"sprite": "."
+	},
+	"roar": {
+		"animation": "default",
+		"frame_count": 11,
+		"loop": true,
+		"offset": [
+			0.0,
+			-20.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			5.0,
+			5.0
+		],
+		"speed": 30.0,
+		"sprite": "."
+	},
+	"roots": {
+		"animation": "default",
+		"frame_count": 7,
+		"loop": false,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			2.0,
+			2.0
+		],
+		"speed": 15.0,
+		"sprite": "."
+	},
+	"shackle": {
+		"animation": "default",
+		"frame_count": 10,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			3.0,
+			3.0
+		],
+		"speed": 15.0,
+		"sprite": "."
+	},
+	"shockwave_missile": {
+		"animation": "default",
+		"frame_count": 10,
+		"loop": true,
+		"offset": [
+			0.0,
+			-20.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			3.0,
+			3.0
+		],
+		"speed": 20.0,
+		"sprite": "."
+	},
+	"silence_area": {
+		"animation": "default",
+		"frame_count": 14,
+		"loop": true,
+		"offset": [
+			0.0,
+			-20.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			4.0,
+			4.0
+		],
+		"speed": 20.0,
+		"sprite": "."
+	},
+	"small_flame_spawn": {
+		"animation": "default",
+		"frame_count": 10,
+		"loop": true,
+		"offset": [
+			0.0,
+			-25.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			3.0,
+			3.0
+		],
+		"speed": 15.0,
+		"sprite": "."
+	},
+	"spell_aiil": {
+		"animation": "default",
+		"frame_count": 11,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			3.0,
+			3.0
+		],
+		"speed": 20.0,
+		"sprite": "."
+	},
+	"spell_ailb": {
+		"animation": "default",
+		"frame_count": 23,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			2.0,
+			2.0
+		],
+		"speed": 40.0,
+		"sprite": "."
+	},
+	"spell_aima": {
+		"animation": "default",
+		"frame_count": 11,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			3.0,
+			3.0
+		],
+		"speed": 20.0,
+		"sprite": "."
+	},
+	"spell_aire": {
+		"animation": "default",
+		"frame_count": 9,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			3.0,
+			3.0
+		],
+		"speed": 20.0,
+		"sprite": "."
+	},
+	"spell_aire_flat": {
+		"animation": "default",
+		"frame_count": 10,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			3.0,
+			1.5
+		],
+		"speed": 15.0,
+		"sprite": "."
+	},
+	"spell_aiso": {
+		"animation": "default",
+		"frame_count": 9,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			3.0,
+			3.0
+		],
+		"speed": 20.0,
+		"sprite": "."
+	},
+	"spell_alim": {
+		"animation": "default",
+		"frame_count": 12,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			3.0,
+			3.0
+		],
+		"speed": 20.0,
+		"sprite": "."
+	},
+	"spell_breaker_target": {
+		"animation": "default",
+		"frame_count": 15,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			3.0,
+			3.0
+		],
+		"speed": 20.0,
+		"sprite": "."
+	},
+	"spirit_link_target": {
+		"animation": "default",
+		"frame_count": 10,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			3.0,
+			3.0
+		],
+		"speed": 15.0,
+		"sprite": "."
+	},
+	"stampede_missile_death": {
+		"animation": "default",
+		"frame_count": 7,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			1.0,
+			1.0
+		],
+		"speed": 15.0,
+		"sprite": "."
+	},
+	"starfall_target": {
+		"animation": "default",
+		"frame_count": 6,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			3.0,
+			3.0
+		],
+		"speed": 15.0,
+		"sprite": "."
+	},
+	"stun_visual": {
+		"animation": "default",
+		"frame_count": 8,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			32.0,
+			32.0
+		],
+		"scale": [
+			3.0,
+			2.0
+		],
+		"speed": 5.0,
+		"sprite": "."
+	},
+	"thunder_clap": {
+		"animation": "default",
+		"frame_count": 11,
+		"loop": true,
+		"offset": [
+			0.0,
+			5.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			5.0,
+			5.0
+		],
+		"speed": 20.0,
+		"sprite": "."
+	},
+	"undead_dissipate": {
+		"animation": "default",
+		"frame_count": 15,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			2.0,
+			2.0
+		],
+		"speed": 30.0,
+		"sprite": "."
+	},
+	"upgrade_tower": {
+		"animation": "default",
+		"frame_count": 14,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			4.0,
+			2.0
+		],
+		"speed": 30.0,
+		"sprite": "."
+	},
+	"vampiric_aura": {
+		"animation": "default",
+		"frame_count": 14,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			4.0,
+			2.0
+		],
+		"speed": 15.0,
+		"sprite": "."
+	},
+	"voodoo_aura": {
+		"animation": "default",
+		"frame_count": 12,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			4.0,
+			2.0
+		],
+		"speed": 20.0,
+		"sprite": "."
+	},
+	"warstomp_caster": {
+		"animation": "default",
+		"frame_count": 13,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			4.0,
+			2.0
+		],
+		"speed": 20.0,
+		"sprite": "."
+	},
+	"wind_shear": {
+		"animation": "default",
+		"frame_count": 14,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			3.0,
+			3.0
+		],
+		"speed": 20.0,
+		"sprite": "."
+	},
+	"wisp_explode": {
+		"animation": "default",
+		"frame_count": 13,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			2.0,
+			2.0
+		],
+		"speed": 20.0,
+		"sprite": "."
+	},
+	"ziggurat_frost_missile": {
+		"animation": "default",
+		"frame_count": 8,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			3.0,
+			3.0
+		],
+		"speed": 15.0,
+		"sprite": "."
+	},
+	"zombify_target": {
+		"animation": "default",
+		"frame_count": 8,
+		"loop": true,
+		"offset": [
+			0.0,
+			0.0
+		],
+		"old_size": [
+			64.0,
+			64.0
+		],
+		"scale": [
+			2.0,
+			2.0
+		],
+		"speed": 15.0,
+		"sprite": "."
+	}
+}

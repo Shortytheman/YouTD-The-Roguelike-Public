@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dfblikx15it53"]
+
+[ext_resource type="Texture2D" path="res://art/effects/flames_frame1.png" id="1_hx54v"]
+[ext_resource type="Texture2D" path="res://art/effects/flames_frame2.png" id="2_7vpde"]
+[ext_resource type="Texture2D" path="res://art/effects/flames_frame3.png" id="3_qucbc"]
+[ext_resource type="Texture2D" path="res://art/effects/flames_frame4.png" id="4_n4ise"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_e5wwr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_hx54v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_7vpde")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_qucbc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_n4ise")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.666666666666667
+}]
+
+[node name="ImmolationDamage" type="AnimatedSprite2D" unique_id=1782101416]
+modulate = Color(1.0, 0.64999997615814, 0.25, 1.0)
+scale = Vector2(0.27586207, 0.27586207)
+sprite_frames = SubResource("SpriteFrames_e5wwr")
+offset = Vector2(0, -145)

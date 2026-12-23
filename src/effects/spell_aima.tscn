@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://k65fnntkfoas"]
+
+[ext_resource type="Texture2D" path="res://art/effects/rising_sparkles_frame1.png" id="1_rxhu2"]
+[ext_resource type="Texture2D" path="res://art/effects/rising_sparkles_frame2.png" id="2_xvvo8"]
+[ext_resource type="Texture2D" path="res://art/effects/rising_sparkles_frame3.png" id="3_qb1ig"]
+[ext_resource type="Texture2D" path="res://art/effects/rising_sparkles_frame4.png" id="4_sccwy"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7v5qv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_rxhu2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_xvvo8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_qb1ig")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_sccwy")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.666666666666667
+}]
+
+[node name="SpellAlma" type="AnimatedSprite2D" unique_id=1603748439]
+modulate = Color(0.55000001192093, 1.0, 0.55000001192093, 1.0)
+scale = Vector2(0.375, 0.375)
+sprite_frames = SubResource("SpriteFrames_7v5qv")

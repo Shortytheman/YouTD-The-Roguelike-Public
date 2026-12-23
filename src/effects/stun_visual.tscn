@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cba2dbefq4uio"]
+
+[ext_resource type="Texture2D" path="res://art/effects/stun_frame1.png" id="1_q1vb1"]
+[ext_resource type="Texture2D" path="res://art/effects/stun_frame2.png" id="2_d6qcd"]
+[ext_resource type="Texture2D" path="res://art/effects/stun_frame3.png" id="3_gi2mj"]
+[ext_resource type="Texture2D" path="res://art/effects/stun_frame4.png" id="4_hss88"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xv0u4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_q1vb1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_d6qcd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_gi2mj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_hss88")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.5
+}]
+
+[node name="StunVisual" type="AnimatedSprite2D" unique_id=674239326]
+modulate = Color(0.376471, 0.831373, 0.921569, 1)
+scale = Vector2(0.5, 0.33)
+sprite_frames = SubResource("SpriteFrames_xv0u4")

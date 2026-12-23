@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dsffc5jrrdshf"]
+
+[ext_resource type="Texture2D" path="res://art/effects/ground_aura_frame1.png" id="1_8wcja"]
+[ext_resource type="Texture2D" path="res://art/effects/ground_aura_frame2.png" id="2_86b6m"]
+[ext_resource type="Texture2D" path="res://art/effects/ground_aura_frame3.png" id="3_sja0i"]
+[ext_resource type="Texture2D" path="res://art/effects/ground_aura_frame4.png" id="4_q38eu"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0gxdd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_8wcja")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_86b6m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_sja0i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_q38eu")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.666666666666667
+}]
+
+[node name="DeathAndDecay" type="AnimatedSprite2D" unique_id=1570154665]
+modulate = Color(0.60000002384186, 1.0, 0.30000001192093, 1.0)
+scale = Vector2(0.27586207, 0.27586207)
+sprite_frames = SubResource("SpriteFrames_0gxdd")

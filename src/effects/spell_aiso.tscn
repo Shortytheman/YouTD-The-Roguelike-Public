@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://tofwa3vfsvni"]
+
+[ext_resource type="Texture2D" path="res://art/effects/charm_frame1.png" id="1_slkgc"]
+[ext_resource type="Texture2D" path="res://art/effects/charm_frame2.png" id="2_nw1t1"]
+[ext_resource type="Texture2D" path="res://art/effects/charm_frame3.png" id="3_0mqxc"]
+[ext_resource type="Texture2D" path="res://art/effects/charm_frame4.png" id="4_ym61y"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qggn8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_slkgc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_nw1t1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_0mqxc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ym61y")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.666666666666667
+}]
+
+[node name="SpellAlso" type="AnimatedSprite2D" unique_id=1736522860]
+modulate = Color(0.75, 0.55000001192093, 1.0, 1.0)
+scale = Vector2(0.4137931, 0.4137931)
+sprite_frames = SubResource("SpriteFrames_qggn8")

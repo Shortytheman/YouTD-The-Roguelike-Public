@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://djr2oy8i57ega"]
+
+[ext_resource type="Texture2D" path="res://art/effects/vortex_frame1.png" id="1_xtw4m"]
+[ext_resource type="Texture2D" path="res://art/effects/vortex_frame2.png" id="2_tx5s3"]
+[ext_resource type="Texture2D" path="res://art/effects/vortex_frame3.png" id="3_ey1l4"]
+[ext_resource type="Texture2D" path="res://art/effects/vortex_frame4.png" id="4_cvkh2"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_co12d"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_xtw4m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_tx5s3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ey1l4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_cvkh2")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.714285714285714
+}]
+
+[node name="WindShear" type="AnimatedSprite2D" unique_id=1415108809]
+modulate = Color(0.69999998807907, 1.0, 0.94999998807907, 1.0)
+scale = Vector2(0.4137931, 0.4137931)
+sprite_frames = SubResource("SpriteFrames_co12d")

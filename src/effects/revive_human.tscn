@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://drjxuxfw4ygny"]
+
+[ext_resource type="Texture2D" path="res://art/effects/light_beam_frame1.png" id="1_k28ev"]
+[ext_resource type="Texture2D" path="res://art/effects/light_beam_frame2.png" id="2_ax6n3"]
+[ext_resource type="Texture2D" path="res://art/effects/light_beam_frame3.png" id="3_aslyp"]
+[ext_resource type="Texture2D" path="res://art/effects/light_beam_frame4.png" id="4_fa2j2"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3rooq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_k28ev")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_ax6n3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_aslyp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_fa2j2")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.153846153846153
+}]
+
+[node name="ReviveHuman" type="AnimatedSprite2D" unique_id=731913462]
+modulate = Color(1.0, 0.9200000166893, 0.60000002384186, 1.0)
+scale = Vector2(0.27586207, 0.27586207)
+sprite_frames = SubResource("SpriteFrames_3rooq")

@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://drjb6fsqipejn"]
+
+[ext_resource type="Texture2D" path="res://art/effects/orb_frame1.png" id="1_ov40l"]
+[ext_resource type="Texture2D" path="res://art/effects/orb_frame2.png" id="2_xapyp"]
+[ext_resource type="Texture2D" path="res://art/effects/orb_frame3.png" id="3_0scsd"]
+[ext_resource type="Texture2D" path="res://art/effects/orb_frame4.png" id="4_5nuhw"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_irghv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ov40l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_xapyp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_0scsd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_5nuhw")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.666666666666667
+}]
+
+[node name="ZigguratFrostMissile" type="AnimatedSprite2D" unique_id=1968047807]
+modulate = Color(0.55000001192093, 0.85000002384186, 1.0, 1.0)
+scale = Vector2(0.4137931, 0.4137931)
+sprite_frames = SubResource("SpriteFrames_irghv")

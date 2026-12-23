@@ -1,0 +1,45 @@
+#!/bin/sh
+# Rebuilds Godot's script class list and imported files after git
+# changed scripts, scenes or art (pull, merge, rebase, checkout).
+#
+# Without it, a pull that adds a new class_name script makes every
+# script that uses it fail to compile, and the game hangs on the
+# loading screen until the editor rescans the project.
+#
+# Called by the hooks next to it with the old and new commit.
+# Turn the hooks on once per clone:
+#   git config core.hooksPath .githooks
+# Skip it once with: SKIP_GODOT_REFRESH=1 git pull
+
+old="$1"
+new="$2"
+[ -n "$SKIP_GODOT_REFRESH" ] && exit 0
+[ -z "$old" ] || [ -z "$new" ] || [ "$old" = "$new" ] && exit 0
+
+changed=$(git diff --name-only "$old" "$new" -- '*.gd' '*.tscn' '*.tres' '*.png' '*.jpg' '*.webp' '*.wav' '*.ogg' '*.ttf' '*.otf' 'project.godot' 2>/dev/null | head -1)
+[ -z "$changed" ] && exit 0
+
+root=$(git rev-parse --show-toplevel)
+godot="$GODOT"
+if [ -z "$godot" ]; then
+	for candidate in "$root/../godot/Godot_v4.7.2-stable_win64_console.exe" \
+		"$(sed -n 's/.*"godot": *"\([^"]*\)".*/\1/p' "$root/toolkit.json" 2>/dev/null)"; do
+		if [ -n "$candidate" ] && [ -f "$candidate" ]; then
+			godot="$candidate"
+			break
+		fi
+	done
+fi
+if [ -z "$godot" ]; then
+	echo "refresh-godot: Godot not found (set GODOT=<path to godot exe>). Open the project in the editor once so it rescans."
+	exit 0
+fi
+
+echo "refresh-godot: scripts or assets changed, updating Godot's cache (close the Godot editor first if it's open)..."
+"$godot" --headless --path "$root" --import >/dev/null 2>&1
+if grep -q . "$root/.godot/global_script_class_cache.cfg" 2>/dev/null; then
+	echo "refresh-godot: done"
+else
+	echo "refresh-godot: Godot import failed, open the project in the editor to rescan"
+fi
+exit 0

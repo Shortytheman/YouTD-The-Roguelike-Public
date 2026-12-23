@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" load_steps=2 format=3 uid="uid://r7qkt7vep0ar"]
+
+[ext_resource type="Texture2D" path="res://art/hud/menu_towers.png" id="1_vh3id"]
+
+[resource]
+atlas = ExtResource("1_vh3id")
+region = Rect2(0, 0, 128, 128)

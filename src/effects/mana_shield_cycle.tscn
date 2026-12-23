@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://x0axb4onqksl"]
+
+[ext_resource type="Texture2D" path="res://art/effects/vortex_frame1.png" id="1_wmusj"]
+[ext_resource type="Texture2D" path="res://art/effects/vortex_frame2.png" id="2_ei3va"]
+[ext_resource type="Texture2D" path="res://art/effects/vortex_frame3.png" id="3_u5sd3"]
+[ext_resource type="Texture2D" path="res://art/effects/vortex_frame4.png" id="4_c7abc"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vult0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_wmusj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_ei3va")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_u5sd3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_c7abc")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="ManaShieldCycle" type="AnimatedSprite2D" unique_id=1561251749]
+modulate = Color(0.784314, 1, 1, 0.854902)
+scale = Vector2(0.27586207, 0.27586207)
+sprite_frames = SubResource("SpriteFrames_vult0")

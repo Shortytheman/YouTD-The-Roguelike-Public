@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://cgi40xm7251x"]
+
+[ext_resource type="Texture2D" path="res://art/effects/rising_sparkles_frame1.png" id="1_647f5"]
+[ext_resource type="Texture2D" path="res://art/effects/rising_sparkles_frame2.png" id="2_tfjpy"]
+[ext_resource type="Texture2D" path="res://art/effects/rising_sparkles_frame3.png" id="3_qnvpw"]
+[ext_resource type="Texture2D" path="res://art/effects/rising_sparkles_frame4.png" id="4_flcyt"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xxf7q"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_647f5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_tfjpy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_qnvpw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_flcyt")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.666666666666667
+}]
+
+[node name="UpgradeTower" type="AnimatedSprite2D" unique_id=67500919]
+modulate = Color(1.0, 0.85000002384186, 0.34999999403954, 1.0)
+z_index = -1
+y_sort_enabled = true
+scale = Vector2(0.5, 0.25)
+sprite_frames = SubResource("SpriteFrames_xxf7q")

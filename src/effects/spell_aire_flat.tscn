@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bi67eqa114fqx"]
+
+[ext_resource type="Texture2D" path="res://art/effects/ground_aura_frame1.png" id="1_hsi4t"]
+[ext_resource type="Texture2D" path="res://art/effects/ground_aura_frame2.png" id="2_x7d63"]
+[ext_resource type="Texture2D" path="res://art/effects/ground_aura_frame3.png" id="3_dumng"]
+[ext_resource type="Texture2D" path="res://art/effects/ground_aura_frame4.png" id="4_mp7f7"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g6vnt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_hsi4t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_x7d63")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_dumng")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_mp7f7")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.0
+}]
+
+[node name="SpellAlreFlat" type="AnimatedSprite2D" unique_id=2124543388]
+modulate = Color(0.75, 0.55000001192093, 1.0, 1.0)
+scale = Vector2(0.4137931, 0.20689654)
+sprite_frames = SubResource("SpriteFrames_g6vnt")

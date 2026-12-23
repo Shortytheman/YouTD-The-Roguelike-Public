@@ -1,0 +1,63 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Texture2D" path="res://art/projectiles/hell_bat_frame1.png" id="1_frame"]
+[ext_resource type="Texture2D" path="res://art/projectiles/hell_bat_frame2.png" id="2_frame"]
+[ext_resource type="Texture2D" path="res://art/projectiles/hell_bat_frame3.png" id="3_frame"]
+[ext_resource type="Texture2D" path="res://art/projectiles/hell_bat_frame4.png" id="4_frame"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bats"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_frame")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_frame")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_frame")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_frame")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.0
+}]
+
+[node name="HellBatSwarm" type="AnimatedSprite2D"]
+scale = Vector2(0.9, 0.9)
+sprite_frames = SubResource("SpriteFrames_bats")
+offset = Vector2(0, -160)
+
+[node name="Bat2" type="AnimatedSprite2D" parent="."]
+position = Vector2(-130, -50)
+scale = Vector2(0.8, 0.8)
+sprite_frames = SubResource("SpriteFrames_bats")
+autoplay = "default"
+frame = 1
+offset = Vector2(0, -160)
+
+[node name="Bat3" type="AnimatedSprite2D" parent="."]
+position = Vector2(120, -80)
+scale = Vector2(0.75, 0.75)
+sprite_frames = SubResource("SpriteFrames_bats")
+autoplay = "default"
+frame = 2
+offset = Vector2(0, -160)
+
+[node name="Bat4" type="AnimatedSprite2D" parent="."]
+position = Vector2(-50, 70)
+scale = Vector2(0.7, 0.7)
+sprite_frames = SubResource("SpriteFrames_bats")
+autoplay = "default"
+frame = 3
+offset = Vector2(0, -160)
+
+[node name="Bat5" type="AnimatedSprite2D" parent="."]
+position = Vector2(80, 50)
+scale = Vector2(0.65, 0.65)
+sprite_frames = SubResource("SpriteFrames_bats")
+autoplay = "default"
+frame = 2
+offset = Vector2(0, -160)

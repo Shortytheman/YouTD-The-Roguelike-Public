@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://iyviqm3y5a2q"]
+
+[ext_resource type="Texture2D" path="res://art/effects/egg.png" id="1_0n82g"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bualk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_0n82g")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="barrel" type="AnimatedSprite2D" unique_id=121331672]
+scale = Vector2(0.6666667, 0.6666667)
+sprite_frames = SubResource("SpriteFrames_bualk")
+offset = Vector2(0, -75)

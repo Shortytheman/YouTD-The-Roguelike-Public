@@ -1,0 +1,84 @@
+[gd_scene load_steps=3 format=3 uid="uid://bx0xth6bthpon"]
+
+[ext_resource type="Theme" uid="uid://bql5sxaowafw3" path="res://resources/theme/wc3_theme.tres" id="1_phxvu"]
+[ext_resource type="Script" path="res://src/ui/game_menu/credits_menu.gd" id="2_u7bhi"]
+
+
+[node name="CreditsMenu" type="PanelContainer"]
+custom_minimum_size = Vector2(800, 900)
+theme = ExtResource("1_phxvu")
+theme_type_variation = &"MainPanelContainer"
+script = ExtResource("2_u7bhi")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"LabelLarge"
+text = "Credits"
+horizontal_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "[color=GOLD]YouTD - The Roguelike[/color]
+
+A private LAN co-op roguelike tower defense game.
+
+Built on [color=LIGHTBLUE]YouTD 2[/color] by Kvel2D, Praytic and contributors (github.com/Praytic/youtd2), based on [color=LIGHTBLUE]YouTD[/color] by geX and the YouTD community.
+
+YouTD 2 assets: CC BY-NC 4.0 (creativecommons.org/licenses/by-nc/4.0), modified.
+
+Monsters made for this game in [color=LIGHTBLUE]Blender[/color].
+
+Sounds made from recordings by [color=LIGHTBLUE]Kenney[/color] (kenney.nl, CC0) and [color=LIGHTBLUE]rubberduck[/color] (opengameart.org, CC0). Victory fanfare by [color=LIGHTBLUE]Spring Spring[/color] (opengameart.org, CC0).
+
+This game was made with the [color=LIGHTBLUE]Godot Engine[/color] (godotengine.org/license).
+
+YouTD 2 code: MIT License, Copyright (c) 2023 Icob2Games.
+
+[color=GRAY]MIT License
+
+Copyright (c) 2023 Icob2Games
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the \"Software\"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.[/color]"
+fit_content = true
+
+[node name="CloseButton" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+focus_mode = 0
+text = "Close"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/CloseButton" to="." method="_on_close_button_pressed"]

@@ -1,0 +1,89 @@
+{
+	"_comment": "Props on the map, see docs/prop_prompts.md. Each sheet is 4x4, props listed row by row. size = longest side on screen in pixels at zoom 1. place: road = on the road, sparse, flat; wall = on the road along the foot of a wall; around = on plateau tops that are not build areas, away from the paths. light = color of a flickering glow. raise = wall props hung this many pixels up on the wall face. grey = made grey (removes the pink left from the background on thin white lines). flat = lies flat on the wall face, slanted with the wall. skip = not used. max = at most this many on the map. min = at least this many (placed first).",
+	"sheets": [
+		{
+			"file": "props_road.png",
+			"props": [
+				{"name": "bones", "size": 70, "place": "road"},
+				{"name": "horned_skull", "size": 50, "place": "road"},
+				{"name": "rib_cage", "size": 70, "place": "road"},
+				{"name": "arrows", "size": 50, "place": "road"},
+				{"name": "rubble", "size": 70, "place": "wall"},
+				{"name": "cobblestones", "size": 45, "place": "road"},
+				{"name": "broken_shield", "size": 50, "place": "road"},
+				{"name": "broken_sword", "size": 60, "place": "road"},
+				{"name": "puddle", "size": 90, "place": "road"},
+				{"name": "slime", "size": 60, "place": "road", "light": "#7dff4a"},
+				{"name": "mushrooms_small", "size": 40, "place": "wall"},
+				{"name": "weeds", "size": 45, "place": "wall"},
+				{"name": "grain_sack", "size": 55, "place": "road"},
+				{"name": "helmet", "size": 40, "place": "road"},
+				{"name": "coins", "size": 40, "place": "road"},
+				{"name": "broken_wheel", "size": 60, "place": "road"}
+			]
+		},
+		{
+			"file": "props_wall.png",
+			"props": [
+				{"name": "cobweb_big", "size": 130, "place": "corner", "skip": true},
+				{"name": "cobweb_small", "size": 90, "place": "corner", "skip": true},
+				{"name": "cobweb_spider", "size": 80, "place": "wall", "raise": 10, "flat": true, "min": 2, "grey": true},
+				{"name": "web_strands", "size": 60, "place": "wall", "raise": 40, "flat": true, "grey": true},
+				{"name": "spider_eggs", "size": 70, "place": "wall"},
+				{"name": "egg_nest", "size": 80, "place": "wall"},
+				{"name": "egg_cracked", "size": 60, "place": "wall"},
+				{"name": "slime_eggs", "size": 65, "place": "wall", "light": "#7dff4a"},
+				{"name": "torch", "size": 90, "place": "wall", "raise": 70, "light": "#ffa040"},
+				{"name": "chains", "size": 80, "place": "wall", "raise": 60},
+				{"name": "banner", "size": 85, "place": "wall", "raise": 12, "flat": true, "max": 4, "min": 2},
+				{"name": "ivy", "size": 90, "place": "wall", "raise": 85},
+				{"name": "skull_pile", "size": 80, "place": "wall"},
+				{"name": "candles", "size": 45, "place": "wall", "light": "#ffa040"},
+				{"name": "barrel", "size": 65, "place": "wall"},
+				{"name": "crates", "size": 85, "place": "wall"}
+			]
+		},
+		{
+			"file": "props_camp.png",
+			"props": [
+				{"name": "goblin_hut", "size": 220, "place": "around", "max": 2},
+				{"name": "tent", "size": 190, "place": "around", "max": 2},
+				{"name": "watchtower", "size": 240, "place": "around", "max": 1},
+				{"name": "ruined_hut", "size": 220, "place": "around", "max": 2},
+				{"name": "campfire", "size": 100, "place": "around", "light": "#ffa040", "max": 3},
+				{"name": "cooking_pot", "size": 100, "place": "around", "light": "#ffa040", "max": 2},
+				{"name": "weapon_rack", "size": 110, "place": "around", "max": 2},
+				{"name": "signpost", "size": 100, "place": "around", "max": 2},
+				{"name": "broken_cart", "size": 160, "place": "around", "max": 2},
+				{"name": "well", "size": 150, "place": "around", "max": 2},
+				{"name": "haystack", "size": 120, "place": "around", "max": 2},
+				{"name": "anvil", "size": 80, "place": "around", "max": 1},
+				{"name": "palisade", "size": 160, "place": "around", "max": 2},
+				{"name": "skull_pole", "size": 150, "place": "around", "max": 2},
+				{"name": "brazier", "size": 90, "place": "around", "light": "#ffa040"},
+				{"name": "firewood", "size": 90, "place": "around"}
+			]
+		},
+		{
+			"file": "props_nature.png",
+			"props": [
+				{"name": "dead_tree", "size": 230, "place": "around"},
+				{"name": "dark_tree", "size": 240, "place": "around"},
+				{"name": "hollow_log", "size": 150, "place": "around"},
+				{"name": "stump", "size": 100, "place": "around"},
+				{"name": "boulder", "size": 120, "place": "around"},
+				{"name": "rocks", "size": 100, "place": "around"},
+				{"name": "thorn_bush", "size": 110, "place": "around"},
+				{"name": "ferns", "size": 100, "place": "around"},
+				{"name": "glow_mushrooms", "size": 90, "place": "around", "light": "#3fd8ff", "max": 3},
+				{"name": "crystals", "size": 110, "place": "around", "light": "#b46bff", "max": 3},
+				{"name": "fallen_pillar", "size": 160, "place": "around", "max": 2},
+				{"name": "statue", "size": 180, "place": "around", "max": 2},
+				{"name": "gravestones", "size": 100, "place": "around", "max": 2},
+				{"name": "archway", "size": 200, "place": "around", "max": 2},
+				{"name": "altar", "size": 110, "place": "around", "light": "#ffa040", "max": 1},
+				{"name": "obelisk", "size": 190, "place": "around", "light": "#4dff7a", "max": 2}
+			]
+		}
+	]
+}

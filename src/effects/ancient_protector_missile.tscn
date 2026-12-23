@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://b7caj5bx5chdf"]
+
+[ext_resource type="Texture2D" path="res://art/effects/orb_frame1.png" id="1_a2d60"]
+[ext_resource type="Texture2D" path="res://art/effects/orb_frame2.png" id="2_5i3e0"]
+[ext_resource type="Texture2D" path="res://art/effects/orb_frame3.png" id="3_7fkqo"]
+[ext_resource type="Texture2D" path="res://art/effects/orb_frame4.png" id="4_st2nu"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_m8uo0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_a2d60")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_5i3e0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_7fkqo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_st2nu")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.666666666666667
+}]
+
+[node name="AncientProtectorMissile" type="AnimatedSprite2D" unique_id=1031052760]
+modulate = Color(0.5, 0.94999998807907, 0.40000000596046, 1.0)
+scale = Vector2(0.27586207, 0.27586207)
+sprite_frames = SubResource("SpriteFrames_m8uo0")

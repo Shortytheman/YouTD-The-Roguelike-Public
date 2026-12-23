@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://d21tamnhvp66t"]
+
+[ext_resource type="Texture2D" path="res://art/effects/orb_frame1.png" id="1_w7da6"]
+[ext_resource type="Texture2D" path="res://art/effects/orb_frame2.png" id="2_ow10l"]
+[ext_resource type="Texture2D" path="res://art/effects/orb_frame3.png" id="3_r6fmx"]
+[ext_resource type="Texture2D" path="res://art/effects/orb_frame4.png" id="4_4k7be"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pe1yo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_w7da6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_ow10l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_r6fmx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_4k7be")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 4.444444444444445
+}]
+
+[node name="Glaive" type="AnimatedSprite2D" unique_id=1344931491]
+modulate = Color(1, 1, 1, 0.784314)
+scale = Vector2(0.55172414, 0.27586207)
+sprite_frames = SubResource("SpriteFrames_pe1yo")

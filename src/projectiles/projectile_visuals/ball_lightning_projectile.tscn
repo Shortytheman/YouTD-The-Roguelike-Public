@@ -1,0 +1,53 @@
+[gd_scene load_steps=9 format=3 uid="uid://bp0yq6h8y1fpr"]
+
+[ext_resource type="Script" path="res://src/projectiles/projectile_visuals/default_projectile.gd" id="1_ue3pq"]
+[ext_resource type="Texture2D" path="res://art/effects/orb_frame1.png" id="2_orb1"]
+[ext_resource type="Texture2D" path="res://art/effects/orb_frame2.png" id="3_orb2"]
+[ext_resource type="Texture2D" path="res://art/effects/orb_frame3.png" id="4_orb3"]
+[ext_resource type="Texture2D" path="res://art/effects/orb_frame4.png" id="5_orb4"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mxonc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_orb1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_orb2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_orb3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_orb4")
+}],
+"loop": true,
+"name": &"default",
+"speed": 12.0
+}]
+
+[sub_resource type="Curve" id="Curve_rkf74"]
+min_value = -200.0
+max_value = 200.0
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.533708, 182.418), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_pdi52"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="BallLightningProjectile" type="Node2D"]
+modulate = Color(0.6, 0.85, 1, 1)
+script = ExtResource("1_ue3pq")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.28, 0.28)
+sprite_frames = SubResource("SpriteFrames_mxonc")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+lifetime = 0.1
+texture = ExtResource("2_orb1")
+gravity = Vector2(0, 0)
+radial_accel_curve = SubResource("Curve_rkf74")
+scale_amount_min = 0.22
+scale_amount_max = 0.25
+color_ramp = SubResource("Gradient_pdi52")

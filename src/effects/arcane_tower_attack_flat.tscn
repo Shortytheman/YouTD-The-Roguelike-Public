@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://b74645564x2rj"]
+
+[ext_resource type="Texture2D" path="res://art/effects/shockwave_frame1.png" id="1_cgxuq"]
+[ext_resource type="Texture2D" path="res://art/effects/shockwave_frame2.png" id="2_6yav8"]
+[ext_resource type="Texture2D" path="res://art/effects/shockwave_frame3.png" id="3_kiip2"]
+[ext_resource type="Texture2D" path="res://art/effects/shockwave_frame4.png" id="4_xpj3c"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6np2d"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_cgxuq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_6yav8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_kiip2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_xpj3c")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.666666666666667
+}]
+
+[node name="ArcaneTowerAttackFlat" type="AnimatedSprite2D" unique_id=1615216645]
+modulate = Color(0.75, 0.55000001192093, 1.0, 1.0)
+scale = Vector2(0.55172414, 0.27586207)
+sprite_frames = SubResource("SpriteFrames_6np2d")

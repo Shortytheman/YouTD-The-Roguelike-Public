@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://djmwggj8te8j0"]
+
+[ext_resource type="Texture2D" path="res://art/effects/impact_frame1.png" id="1_m5wey"]
+[ext_resource type="Texture2D" path="res://art/effects/impact_frame2.png" id="2_wt6mv"]
+[ext_resource type="Texture2D" path="res://art/effects/impact_frame3.png" id="3_68cfv"]
+[ext_resource type="Texture2D" path="res://art/effects/impact_frame4.png" id="4_k33u2"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_m5wey"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_m5wey")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_wt6mv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_68cfv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_k33u2")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.666666666666667
+}]
+
+[node name="Placeholder" type="AnimatedSprite2D" unique_id=462312573]
+scale = Vector2(0.4137931, 0.4137931)
+sprite_frames = SubResource("SpriteFrames_m5wey")

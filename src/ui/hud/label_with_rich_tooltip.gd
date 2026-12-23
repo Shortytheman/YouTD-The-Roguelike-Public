@@ -1,0 +1,5 @@
+class_name LabelWithRichTooltip extends Label
+
+
+func _make_custom_tooltip(for_text: String) -> Object:
+	return Utils.make_rich_text_tooltip(for_text)

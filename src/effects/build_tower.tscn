@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://cy4uhju281nqs"]
+
+[ext_resource type="Texture2D" path="res://art/effects/construction_frame1.png" id="1_rfwbc"]
+[ext_resource type="Texture2D" path="res://art/effects/construction_frame2.png" id="2_2ttik"]
+[ext_resource type="Texture2D" path="res://art/effects/construction_frame3.png" id="3_v03c5"]
+[ext_resource type="Texture2D" path="res://art/effects/construction_frame4.png" id="4_b08ph"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s6gy0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_rfwbc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_2ttik")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_v03c5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_b08ph")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.666666666666667
+}]
+
+[node name="BuildTower" type="AnimatedSprite2D" unique_id=1007723901]
+scale = Vector2(0.55172414, 0.27586207)
+sprite_frames = SubResource("SpriteFrames_s6gy0")

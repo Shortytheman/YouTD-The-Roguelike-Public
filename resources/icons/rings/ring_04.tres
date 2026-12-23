@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" load_steps=2 format=3 uid="uid://dnxd285fuarc7"]
+
+[ext_resource type="Texture2D" path="res://art/icons/rings.png" id="1_xjuvi"]
+
+[resource]
+atlas = ExtResource("1_xjuvi")
+region = Rect2(384, 0, 128, 128)

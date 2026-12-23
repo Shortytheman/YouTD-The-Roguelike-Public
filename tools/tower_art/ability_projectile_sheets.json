@@ -1,0 +1,127 @@
+{
+	"animated": [
+		{
+			"file": "ability_animated_1.png",
+			"towers": [
+				"drake_whisperer__blue_drake",
+				"drake_whisperer__bronze_drake",
+				"drake_whisperer__green_drake",
+				"drake_whisperer__red_drake",
+				"dutchmans_grave__dutchman"
+			]
+		},
+		{
+			"file": "ability_animated_2.png",
+			"towers": [
+				"dutchmans_grave__soul",
+				"frog_pipe__frog",
+				"goblin_stronghold__robot",
+				"goblin_stronghold__sapper",
+				"helicopter_zone__copter"
+			]
+		},
+		{
+			"file": "ability_animated_3.png",
+			"towers": [
+				"hippogryph_egg__hippo",
+				"little_phoenix__phoenix",
+				"mister_fireflies__moth",
+				"shadow__orb",
+				"spider_queen__spider"
+			]
+		}
+	],
+	"still": [
+		{
+			"file": "ability_objects_1.png",
+			"towers": [
+				"ancient_energy_converter__orb",
+				"annoyed_tree__rock",
+				"baby_tuskin__snowball",
+				"ball_lightning_accelerator__energetic_weapon",
+				"blaster_staff__staff",
+				"bonk_the_living_mountain__rock",
+				"cenarion__roots",
+				"chameleon_glaive__chameleon",
+				"chaos_warlock__attack_shadowbolt",
+				"chaos_warlock__wave_shadowbolt",
+				"cloudy_temple_of_absorption__missile",
+				"coconut_sapling__coco",
+				"crimson_wyrm__wyrm",
+				"dark_battery__missile",
+				"dimensional_flux_collector__flux",
+				"drake_whisperer__bronze_drake_attack",
+				"dutchmans_grave__cannonball",
+				"dutchmans_grave__soulstorm"
+			]
+		},
+		{
+			"file": "ability_objects_2.png",
+			"towers": [
+				"ebonfrost_crystal__bombardment",
+				"ebonfrost_crystal__icicle_missile",
+				"ebonfrost_crystal__icicle_prop",
+				"fire_battery__fireball",
+				"fire_star__firestar",
+				"fragmentation_round__frag",
+				"gatling_gun__ball",
+				"glaive_master__bounder",
+				"glaive_master__storm",
+				"goblin_stronghold__emitter",
+				"greyfang__shard",
+				"gryphon_rider__hammer",
+				"gryphon_rider__stormbolt",
+				"harby__missile",
+				"harpy_witch__missile",
+				"holy_hand_grenade__grenade",
+				"ice_battery__missile",
+				"living_volcano__lava"
+			]
+		},
+		{
+			"file": "ability_objects_3.png",
+			"towers": [
+				"magic_battery__missile",
+				"marine__shard",
+				"mefis_rocket__rocket",
+				"meteor_totem__missile",
+				"militia_watchtower__axe",
+				"morphling__damage",
+				"morphling__speed",
+				"nortrom_the_silencer__glaive",
+				"overcharge_shot__overcharge",
+				"planar_gate__bouncing",
+				"poison_battery__orb",
+				"safirons_cold_grave__shard",
+				"servant_of_the_twin_flames__green",
+				"servant_of_the_twin_flames__red",
+				"shadow__lesser_orb",
+				"sniper__rocket",
+				"sorceress__missile",
+				"soul_vault__acid_skull"
+			]
+		},
+		{
+			"file": "ability_objects_4.png",
+			"towers": [
+				"soulflame_device__soulflame",
+				"spell_collector__spell",
+				"storm_battery__missile",
+				"taita_the_hermit__frostbolt",
+				"teacher__blue",
+				"teacher__green",
+				"teacher__red",
+				"the_council_of_demons__missile",
+				"thief_apprentice__steal",
+				"tidewater_stream__stone",
+				"tidewater_stream__water",
+				"tiny_storm_lantern__ball",
+				"undisturbed_crypt__ball",
+				"undisturbed_crypt__meat",
+				"village_witch__missile",
+				"witch_doctor__voljin",
+				"young_northern_troll__axe"
+			]
+		}
+	]
+}

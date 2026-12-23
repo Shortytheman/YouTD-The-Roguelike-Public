@@ -1,0 +1,526 @@
+{
+	"afflicted_obelisk": [
+		"attack"
+	],
+	"ancient_energy_converter": [
+		"spell"
+	],
+	"annoyed_tree": [
+		"spell"
+	],
+	"arcane_storm": [
+		"attack",
+		"spell"
+	],
+	"area_roaster": [
+		"spell"
+	],
+	"ash_geyser": [
+		"spell"
+	],
+	"astral_rift": [
+		"spell"
+	],
+	"baby_tuskin": [
+		"spell"
+	],
+	"ball_lightning_accelerator": [
+		"spell"
+	],
+	"blast_furnace": [
+		"spell"
+	],
+	"blight_mire": [
+		"spell"
+	],
+	"boiling_glacier": [
+		"spell"
+	],
+	"bonk_the_living_mountain": [
+		"spell"
+	],
+	"broken_cage": [
+		"spell"
+	],
+	"broken_circle_of_wind": [
+		"attack"
+	],
+	"broken_lightning_rod": [
+		"spell"
+	],
+	"buried_soul": [
+		"spell"
+	],
+	"burning_watchtower": [
+		"spell"
+	],
+	"caged_fire": [
+		"spell"
+	],
+	"cenarion": [
+		"spell"
+	],
+	"chaining_storm": [
+		"attack",
+		"spell"
+	],
+	"chaos_warlock": [
+		"attack",
+		"spell"
+	],
+	"charged_obelisk": [
+		"spell"
+	],
+	"cinder_oak": [
+		"spell"
+	],
+	"cloud_warrior": [
+		"attack"
+	],
+	"cloudy_temple_of_absorption": [
+		"spell"
+	],
+	"coconut_sapling": [
+		"spell"
+	],
+	"cold_troll": [
+		"spell"
+	],
+	"crimson_wyrm": [
+		"spell"
+	],
+	"cryo_vault": [
+		"spell"
+	],
+	"cursed_grounds": [
+		"spell"
+	],
+	"cute_small_spider": [
+		"spell"
+	],
+	"dark_battery": [
+		"spell"
+	],
+	"dimensional_flux_collector": [
+		"attack"
+	],
+	"drake_whisperer": [
+		"attack",
+		"spell"
+	],
+	"dreadlord": [
+		"spell"
+	],
+	"dutchmans_grave": [
+		"attack",
+		"spell"
+	],
+	"dynamo_foundry": [
+		"spell"
+	],
+	"ebonfrost_crystal": [
+		"attack",
+		"spell"
+	],
+	"ember_thicket": [
+		"spell"
+	],
+	"energy_junction": [
+		"attack",
+		"spell"
+	],
+	"essence_of_fury": [
+		"spell"
+	],
+	"eye_of_the_blizzard": [
+		"spell"
+	],
+	"fenced_flames": [
+		"attack"
+	],
+	"fire_battery": [
+		"spell"
+	],
+	"fire_star": [
+		"attack"
+	],
+	"firestorm_cell": [
+		"spell"
+	],
+	"fisherman": [
+		"attack"
+	],
+	"forest_protectress": [
+		"attack"
+	],
+	"frost_root": [
+		"spell"
+	],
+	"frostheart_colossus": [
+		"spell"
+	],
+	"frosty_rock": [
+		"spell"
+	],
+	"garden_of_eden": [
+		"spell"
+	],
+	"gate_of_torment": [
+		"spell"
+	],
+	"gatling_gun": [
+		"attack"
+	],
+	"genis_sage": [
+		"spell"
+	],
+	"glaive_master": [
+		"attack"
+	],
+	"gnoll_thunder_mage": [
+		"spell"
+	],
+	"goblin_stronghold": [
+		"spell"
+	],
+	"golden_colossus": [
+		"spell"
+	],
+	"grab-o-bot": [
+		"spell"
+	],
+	"green_lightning": [
+		"spell"
+	],
+	"greyfang": [
+		"attack"
+	],
+	"gryphon_rider": [
+		"attack",
+		"spell"
+	],
+	"harby": [
+		"spell"
+	],
+	"harpy_witch": [
+		"attack"
+	],
+	"helicopter_zone": [
+		"attack"
+	],
+	"hell_bat": [
+		"spell"
+	],
+	"hellfire_pit": [
+		"spell"
+	],
+	"ice_battery": [
+		"spell"
+	],
+	"icy_spirit": [
+		"spell"
+	],
+	"igloo": [
+		"spell"
+	],
+	"inexperienced_huntress": [
+		"spell"
+	],
+	"initiate_elementalist": [
+		"spell"
+	],
+	"it": [
+		"spell"
+	],
+	"kraken": [
+		"attack"
+	],
+	"lesser_priest": [
+		"spell"
+	],
+	"lich_king": [
+		"spell"
+	],
+	"lich_phylactery": [
+		"spell"
+	],
+	"lightning_eye": [
+		"spell"
+	],
+	"lightning_generator": [
+		"spell"
+	],
+	"little_phoenix": [
+		"attack"
+	],
+	"living_volcano": [
+		"spell"
+	],
+	"lunar_sentinel": [
+		"spell"
+	],
+	"magic_battery": [
+		"spell"
+	],
+	"magic_mushroom": [
+		"spell"
+	],
+	"mana-touched_drake": [
+		"attack",
+		"spell"
+	],
+	"marine": [
+		"spell"
+	],
+	"meteor_totem": [
+		"spell"
+	],
+	"militia_watchtower": [
+		"attack"
+	],
+	"mister_fireflies": [
+		"spell"
+	],
+	"morphling": [
+		"spell"
+	],
+	"mud_golem": [
+		"attack"
+	],
+	"necromantic_altar": [
+		"spell"
+	],
+	"night_sky": [
+		"spell"
+	],
+	"nortrom_the_silencer": [
+		"attack"
+	],
+	"owl_of_wisdom": [
+		"attack",
+		"spell"
+	],
+	"phantom": [
+		"spell"
+	],
+	"plague_doctor": [
+		"spell"
+	],
+	"plagued_crypt": [
+		"spell"
+	],
+	"planar_gate": [
+		"attack"
+	],
+	"plasma_brazier": [
+		"spell"
+	],
+	"poison_battery": [
+		"spell"
+	],
+	"portal_to_swine_purgatory": [
+		"attack",
+		"spell"
+	],
+	"prince_of_lightning": [
+		"spell"
+	],
+	"razorboar_thornweaver": [
+		"attack"
+	],
+	"red_ball_lightning": [
+		"spell"
+	],
+	"rooted_chasm": [
+		"spell"
+	],
+	"sacred_altar": [
+		"spell"
+	],
+	"safirons_cold_grave": [
+		"spell"
+	],
+	"scales": [
+		"spell"
+	],
+	"sea_turtle": [
+		"attack"
+	],
+	"servant_of_the_twin_flames": [
+		"attack",
+		"spell"
+	],
+	"sewer_connection": [
+		"spell"
+	],
+	"shadow": [
+		"attack",
+		"spell"
+	],
+	"shard_of_souls": [
+		"attack",
+		"spell"
+	],
+	"silver_knight": [
+		"spell"
+	],
+	"skink": [
+		"spell"
+	],
+	"small_frost_fire": [
+		"spell"
+	],
+	"small_ice_mine": [
+		"spell"
+	],
+	"small_torch": [
+		"spell"
+	],
+	"sniper": [
+		"spell"
+	],
+	"solar_collector": [
+		"spell"
+	],
+	"solar_throne": [
+		"spell"
+	],
+	"sorceress": [
+		"spell"
+	],
+	"soul_engine": [
+		"spell"
+	],
+	"soul_reaper": [
+		"spell"
+	],
+	"soul_vault": [
+		"spell"
+	],
+	"soulflame_device": [
+		"spell"
+	],
+	"spell_collector": [
+		"spell"
+	],
+	"spider_queen": [
+		"spell"
+	],
+	"star_gazer": [
+		"attack",
+		"spell"
+	],
+	"starbound_conductor": [
+		"spell"
+	],
+	"starfall_observatory": [
+		"spell"
+	],
+	"steam_vent": [
+		"spell"
+	],
+	"storm_battery": [
+		"spell"
+	],
+	"storm_caldera": [
+		"spell"
+	],
+	"storm_coil": [
+		"attack",
+		"spell"
+	],
+	"stormforge_anvil": [
+		"spell"
+	],
+	"sun_crusader": [
+		"spell"
+	],
+	"taita_the_hermit": [
+		"attack"
+	],
+	"tempest_spire": [
+		"spell"
+	],
+	"tentacle_spawn": [
+		"spell"
+	],
+	"tesla_coil": [
+		"spell"
+	],
+	"the_conduit": [
+		"spell"
+	],
+	"the_council_of_demons": [
+		"spell"
+	],
+	"the_fire_lord": [
+		"spell"
+	],
+	"the_furnace": [
+		"spell"
+	],
+	"the_omnislasher": [
+		"attack"
+	],
+	"thornspitter_engine": [
+		"spell"
+	],
+	"thornwarden": [
+		"spell"
+	],
+	"thunderbird_nest": [
+		"spell"
+	],
+	"tidewater_stream": [
+		"spell"
+	],
+	"time_manipulator": [
+		"spell"
+	],
+	"tiny_storm_lantern": [
+		"attack"
+	],
+	"tundra_stalker": [
+		"spell"
+	],
+	"undisturbed_crypt": [
+		"attack"
+	],
+	"valor": [
+		"spell"
+	],
+	"village_witch": [
+		"spell"
+	],
+	"void_tempest": [
+		"spell"
+	],
+	"vulshok_the_berserker": [
+		"attack"
+	],
+	"warrior_of_light": [
+		"spell"
+	],
+	"wild_warbeast": [
+		"spell"
+	],
+	"winter_garden": [
+		"spell"
+	],
+	"witch_doctor": [
+		"attack",
+		"spell"
+	],
+	"wooden_trap": [
+		"spell"
+	],
+	"ymir": [
+		"spell"
+	],
+	"young_northern_troll": [
+		"attack"
+	],
+	"zeus": [
+		"spell"
+	]
+}

@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://u6qbdra7m00b"]
+
+[ext_resource type="Texture2D" path="res://art/effects/impact_frame1.png" id="1_mtg6d"]
+[ext_resource type="Texture2D" path="res://art/effects/impact_frame2.png" id="2_dkbdp"]
+[ext_resource type="Texture2D" path="res://art/effects/impact_frame3.png" id="3_vxx65"]
+[ext_resource type="Texture2D" path="res://art/effects/impact_frame4.png" id="4_8dvje"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jyqpd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_mtg6d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_dkbdp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_vxx65")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_8dvje")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.666666666666667
+}]
+
+[node name="GenericProjectileExplode2" type="AnimatedSprite2D" unique_id=658197866]
+modulate = Color(0.55000001192093, 0.85000002384186, 1.0, 0.784314)
+scale = Vector2(0.27586207, 0.27586207)
+sprite_frames = SubResource("SpriteFrames_jyqpd")

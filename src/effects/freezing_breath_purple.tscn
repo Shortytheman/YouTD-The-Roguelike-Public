@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dmd0qdxhvb0ca"]
+
+[ext_resource type="Texture2D" path="res://art/effects/frost_frame1.png" id="1_5ncpg"]
+[ext_resource type="Texture2D" path="res://art/effects/frost_frame2.png" id="2_2uaef"]
+[ext_resource type="Texture2D" path="res://art/effects/frost_frame3.png" id="3_pc5db"]
+[ext_resource type="Texture2D" path="res://art/effects/frost_frame4.png" id="4_eatv4"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cdv24"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_5ncpg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_2uaef")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_pc5db")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_eatv4")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.666666666666667
+}]
+
+[node name="FreezingBreathPurple" type="AnimatedSprite2D" unique_id=1323417496]
+modulate = Color(0.64999997615814, 0.40000000596046, 0.89999997615814, 1.0)
+scale = Vector2(0.27586207, 0.27586207)
+sprite_frames = SubResource("SpriteFrames_cdv24")

@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bs40lw6xkpf0e"]
+
+[ext_resource type="Texture2D" path="res://art/effects/light_beam_frame1.png" id="1_ngjh7"]
+[ext_resource type="Texture2D" path="res://art/effects/light_beam_frame2.png" id="2_hkmly"]
+[ext_resource type="Texture2D" path="res://art/effects/light_beam_frame3.png" id="3_buuss"]
+[ext_resource type="Texture2D" path="res://art/effects/light_beam_frame4.png" id="4_lysnf"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_05uxx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ngjh7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_hkmly")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_buuss")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_lysnf")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.666666666666667
+}]
+
+[node name="HolyBolt" type="AnimatedSprite2D" unique_id=1754470099]
+modulate = Color(1.0, 0.9200000166893, 0.60000002384186, 1.0)
+scale = Vector2(0.55172414, 0.55172414)
+sprite_frames = SubResource("SpriteFrames_05uxx")
+offset = Vector2(36.25, -130.5)

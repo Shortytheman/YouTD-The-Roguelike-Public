@@ -1,0 +1,15 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://src/towers/animated_tower_sprite.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://art/towers/cenarion_frame1.png" id="frame_0"]
+[ext_resource type="Texture2D" path="res://art/towers/cenarion_frame2.png" id="frame_1"]
+[ext_resource type="Texture2D" path="res://art/towers/cenarion_frame3.png" id="frame_2"]
+[ext_resource type="Texture2D" path="res://art/towers/cenarion_frame4.png" id="frame_3"]
+
+[node name="Sprite2D" type="Sprite2D"]
+scale = Vector2(1.0714, 1.0714)
+texture = ExtResource("frame_0")
+offset = Vector2(0.0, -132.3)
+script = ExtResource("1_script")
+facing = 1
+frames = Array[Texture2D]([ExtResource("frame_0"), ExtResource("frame_1"), ExtResource("frame_2"), ExtResource("frame_3")])

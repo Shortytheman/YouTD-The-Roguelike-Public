@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://lrcquuvk3v0q"]
+
+[ext_resource type="Texture2D" path="res://art/effects/chains_frame1.png" id="1_60xnb"]
+[ext_resource type="Texture2D" path="res://art/effects/chains_frame2.png" id="2_vpwy5"]
+[ext_resource type="Texture2D" path="res://art/effects/chains_frame3.png" id="3_k4jrc"]
+[ext_resource type="Texture2D" path="res://art/effects/chains_frame4.png" id="4_ythm1"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_huiid"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_60xnb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_vpwy5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_k4jrc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ythm1")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.0
+}]
+
+[node name="SpiritLinkTarget" type="AnimatedSprite2D" unique_id=1229339229]
+modulate = Color(0.75, 0.55000001192093, 1.0, 1.0)
+scale = Vector2(0.4137931, 0.4137931)
+sprite_frames = SubResource("SpriteFrames_huiid")

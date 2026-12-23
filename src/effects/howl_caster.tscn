@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://hghu1sxl0so8"]
+
+[ext_resource type="Texture2D" path="res://art/effects/shockwave_frame1.png" id="1_ii0pl"]
+[ext_resource type="Texture2D" path="res://art/effects/shockwave_frame2.png" id="2_4gb1s"]
+[ext_resource type="Texture2D" path="res://art/effects/shockwave_frame3.png" id="3_hfq8k"]
+[ext_resource type="Texture2D" path="res://art/effects/shockwave_frame4.png" id="4_gbgbn"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4jk01"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ii0pl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_4gb1s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_hfq8k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_gbgbn")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.333333333333333
+}]
+
+[node name="HowlCaster" type="AnimatedSprite2D" unique_id=1604831603]
+modulate = Color(1.0, 0.87999999523163, 0.64999997615814, 0.784314)
+scale = Vector2(1.3793104, 0.6896552)
+sprite_frames = SubResource("SpriteFrames_4jk01")

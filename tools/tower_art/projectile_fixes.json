@@ -1,0 +1,12 @@
+{
+	"skip": {
+		"storm_objects_2.png": [6],
+		"ability_objects_3.png": [19]
+	},
+	"grid": {
+		"iron_objects_2.png": [5, 4]
+	},
+	"split": {
+		"ability_objects_3.png": [[16, 0.64]]
+	}
+}

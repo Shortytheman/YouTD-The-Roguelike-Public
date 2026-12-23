@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://fphxu25e68dr"]
+
+[ext_resource type="Texture2D" path="res://art/effects/purge_frame1.png" id="1_vbprf"]
+[ext_resource type="Texture2D" path="res://art/effects/purge_frame2.png" id="2_8vq6r"]
+[ext_resource type="Texture2D" path="res://art/effects/purge_frame3.png" id="3_jaopw"]
+[ext_resource type="Texture2D" path="res://art/effects/purge_frame4.png" id="4_netv5"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lhyyy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_vbprf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_8vq6r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_jaopw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_netv5")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.714285714285714
+}]
+
+[node name="PurgeBuffTarget" type="AnimatedSprite2D" unique_id=605981323]
+modulate = Color(0.5, 0.64999997615814, 1.0, 1.0)
+scale = Vector2(0.4137931, 0.4137931)
+sprite_frames = SubResource("SpriteFrames_lhyyy")

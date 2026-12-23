@@ -1,0 +1,42 @@
+[
+	{
+		"file": "effects_1.png",
+		"types": [
+			"impact",
+			"explosion",
+			"smoke",
+			"shockwave",
+			"ground_aura"
+		]
+	},
+	{
+		"file": "effects_2.png",
+		"types": [
+			"rising_sparkles",
+			"light_beam",
+			"lightning_strike",
+			"vortex",
+			"chains"
+		]
+	},
+	{
+		"file": "effects_3.png",
+		"types": [
+			"roots",
+			"spirit",
+			"stun",
+			"purge",
+			"splash"
+		]
+	},
+	{
+		"file": "effects_4.png",
+		"types": [
+			"flames",
+			"frost",
+			"orb",
+			"construction",
+			"charm"
+		]
+	}
+]

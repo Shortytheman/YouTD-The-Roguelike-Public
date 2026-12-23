@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://uh0ny0hofn0o"]
+
+[ext_resource type="Texture2D" path="res://art/effects/ground_aura_frame1.png" id="1_i1p2n"]
+[ext_resource type="Texture2D" path="res://art/effects/ground_aura_frame2.png" id="2_2he5s"]
+[ext_resource type="Texture2D" path="res://art/effects/ground_aura_frame3.png" id="3_qnqg8"]
+[ext_resource type="Texture2D" path="res://art/effects/ground_aura_frame4.png" id="4_4l1hs"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_djqc7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_i1p2n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_2he5s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_qnqg8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_4l1hs")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.714285714285714
+}]
+
+[node name="SilenceArea" type="AnimatedSprite2D" unique_id=1336036190]
+modulate = Color(0.64999997615814, 0.40000000596046, 0.89999997615814, 1.0)
+scale = Vector2(0.55172414, 0.55172414)
+sprite_frames = SubResource("SpriteFrames_djqc7")
+offset = Vector2(0, -145)

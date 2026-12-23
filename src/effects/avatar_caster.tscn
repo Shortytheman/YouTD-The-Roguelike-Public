@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://ci6751l13nudt"]
+
+[ext_resource type="Texture2D" path="res://art/effects/rising_sparkles_frame1.png" id="1_bmyp7"]
+[ext_resource type="Texture2D" path="res://art/effects/rising_sparkles_frame2.png" id="2_ssvic"]
+[ext_resource type="Texture2D" path="res://art/effects/rising_sparkles_frame3.png" id="3_k8bmk"]
+[ext_resource type="Texture2D" path="res://art/effects/rising_sparkles_frame4.png" id="4_ht85b"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rhn6c"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_bmyp7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_ssvic")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_k8bmk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ht85b")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.333333333333333
+}]
+
+[node name="AvatarCaster" type="AnimatedSprite2D" unique_id=1691705511]
+modulate = Color(1.0, 0.85000002384186, 0.34999999403954, 1.0)
+scale = Vector2(0.375, 0.375)
+sprite_frames = SubResource("SpriteFrames_rhn6c")

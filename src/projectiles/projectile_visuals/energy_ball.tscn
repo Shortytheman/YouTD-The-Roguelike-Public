@@ -1,0 +1,33 @@
+[gd_scene load_steps=6 format=3 uid="uid://c24kk0jdlwm2v"]
+
+[ext_resource type="Texture2D" path="res://art/effects/orb_frame1.png" id="1_orb1"]
+[ext_resource type="Texture2D" path="res://art/effects/orb_frame2.png" id="2_orb2"]
+[ext_resource type="Texture2D" path="res://art/effects/orb_frame3.png" id="3_orb3"]
+[ext_resource type="Texture2D" path="res://art/effects/orb_frame4.png" id="4_orb4"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bhmsy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_orb1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_orb2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_orb3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_orb4")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[node name="EnergyBall" type="Node2D"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+modulate = Color(0.486275, 1, 1, 1)
+scale = Vector2(0.28, 0.28)
+sprite_frames = SubResource("SpriteFrames_bhmsy")

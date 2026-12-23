@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cq8xe3fb6xuxr"]
+
+[ext_resource type="Texture2D" path="res://art/effects/shockwave_frame1.png" id="1_gqwhs"]
+[ext_resource type="Texture2D" path="res://art/effects/shockwave_frame2.png" id="2_1kx5t"]
+[ext_resource type="Texture2D" path="res://art/effects/shockwave_frame3.png" id="3_6u863"]
+[ext_resource type="Texture2D" path="res://art/effects/shockwave_frame4.png" id="4_7kylp"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_l82vi"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_gqwhs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_1kx5t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_6u863")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_7kylp")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 4.285714285714286
+}]
+
+[node name="CrushingWave" type="AnimatedSprite2D" unique_id=1627615050]
+modulate = Color(1.0, 0.87999999523163, 0.64999997615814, 1.0)
+scale = Vector2(0.4137931, 0.4137931)
+sprite_frames = SubResource("SpriteFrames_l82vi")
+offset = Vector2(0, -145)

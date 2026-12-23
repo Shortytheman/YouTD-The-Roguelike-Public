@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dg7ufr7xju145"]
+
+[ext_resource type="Texture2D" path="res://art/effects/light_beam_frame1.png" id="1_6dtxm"]
+[ext_resource type="Texture2D" path="res://art/effects/light_beam_frame2.png" id="2_2sarh"]
+[ext_resource type="Texture2D" path="res://art/effects/light_beam_frame3.png" id="3_4ertn"]
+[ext_resource type="Texture2D" path="res://art/effects/light_beam_frame4.png" id="4_pnu8p"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8i8gy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_6dtxm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_2sarh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_4ertn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_pnu8p")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.666666666666667
+}]
+
+[node name="StarfallTarget" type="AnimatedSprite2D" unique_id=1485604127]
+modulate = Color(1.0, 0.9200000166893, 0.60000002384186, 1.0)
+scale = Vector2(0.4137931, 0.4137931)
+sprite_frames = SubResource("SpriteFrames_8i8gy")

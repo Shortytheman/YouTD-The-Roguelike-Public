@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Theme" uid="uid://bql5sxaowafw3" path="res://resources/theme/wc3_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://src/ui/roguelike/paragon_menu.gd" id="2_script"]
+
+[node name="ParagonMenu" type="PanelContainer"]
+custom_minimum_size = Vector2(1560, 0)
+theme = ExtResource("1_theme")
+theme_type_variation = &"MainPanelContainer"
+script = ExtResource("2_script")

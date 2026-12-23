@@ -1,0 +1,622 @@
+[
+	{
+		"file": "ice_animated_1.png",
+		"towers": [
+			"abominable_snowman",
+			"frost_root",
+			"icy_skulls",
+			"lesser_ice_defender",
+			"small_frozen_mushroom"
+		]
+	},
+	{
+		"file": "ice_animated_2.png",
+		"towers": [
+			"snowy_pebble",
+			"baby_tuskin",
+			"cold_obelisk",
+			"cold_troll",
+			"frosty_rock"
+		]
+	},
+	{
+		"file": "ice_animated_3.png",
+		"towers": [
+			"magna_warrior",
+			"polar_bear_cub",
+			"small_ice_mine",
+			"tundra_stalker",
+			"chilled_spire"
+		]
+	},
+	{
+		"file": "ice_animated_4.png",
+		"towers": [
+			"ice_battery",
+			"icy_core",
+			"icy_spirit",
+			"igloo",
+			"sea_turtle"
+		]
+	},
+	{
+		"file": "ice_animated_5.png",
+		"towers": [
+			"young_northern_troll",
+			"ebonfrost_crystal",
+			"fisherman",
+			"frozen_well",
+			"genis_sage"
+		]
+	},
+	{
+		"file": "ice_animated_6.png",
+		"towers": [
+			"lich_king",
+			"safirons_cold_grave",
+			"taita_the_hermit",
+			"the_frozen_wyrm",
+			"tidewater_stream"
+		]
+	},
+	{
+		"file": "nature_animated_1.png",
+		"towers": [
+			"baby_plant",
+			"lesser_natural_defender",
+			"small_cactus",
+			"tiny_shrub",
+			"tree_stump"
+		]
+	},
+	{
+		"file": "nature_animated_2.png",
+		"towers": [
+			"afflicted_obelisk",
+			"annoyed_tree",
+			"cute_small_spider",
+			"forest_troll",
+			"nature_sprites"
+		]
+	},
+	{
+		"file": "nature_animated_3.png",
+		"towers": [
+			"rooted_chasm",
+			"skink",
+			"coconut_sapling",
+			"forest_archer",
+			"inexperienced_huntress"
+		]
+	},
+	{
+		"file": "nature_animated_4.png",
+		"towers": [
+			"jungle_stalker",
+			"lesser_wolves_den",
+			"poison_battery",
+			"razorboar_thornweaver"
+		]
+	},
+	{
+		"file": "nature_animated_5.png",
+		"towers": [
+			"regenerating_well",
+			"bonk_the_living_mountain",
+			"cenarion",
+			"forest_protectress"
+		]
+	},
+	{
+		"file": "nature_animated_6.png",
+		"towers": [
+			"garden_of_eden",
+			"green_dragon_roost",
+			"greyfang",
+			"magic_mushroom"
+		]
+	},
+	{
+		"file": "nature_animated_7.png",
+		"towers": [
+			"morphling",
+			"mud_golem",
+			"sacred_altar",
+			"wild_warbeast"
+		]
+	},
+	{
+		"file": "fire_animated_1.png",
+		"towers": [
+			"broken_fire_pit",
+			"felweed",
+			"fiery_pebble",
+			"lesser_flamy_defender",
+			"small_fire_sprayer"
+		]
+	},
+	{
+		"file": "fire_animated_2.png",
+		"towers": [
+			"small_torch",
+			"area_roaster",
+			"ash_geyser",
+			"burning_watchtower",
+			"embershell_turtle_hatchling"
+		]
+	},
+	{
+		"file": "fire_animated_3.png",
+		"towers": [
+			"fenced_flames",
+			"fiery_dog",
+			"firestorm_cell",
+			"lesser_elemental_ghost",
+			"small_brazier"
+		]
+	},
+	{
+		"file": "fire_animated_4.png",
+		"towers": [
+			"caged_fire",
+			"cruel_fire",
+			"fire_battery",
+			"geothermal_extractor",
+			"inflamed_stone"
+		]
+	},
+	{
+		"file": "fire_animated_5.png",
+		"towers": [
+			"little_phoenix",
+			"portal_to_swine_purgatory",
+			"shaman",
+			"black_rock_totem",
+			"crimson_wyrm"
+		]
+	},
+	{
+		"file": "fire_animated_6.png",
+		"towers": [
+			"dragon_sorcerer",
+			"fire_star",
+			"living_volcano",
+			"meteor_totem",
+			"servant_of_the_twin_flames"
+		]
+	},
+	{
+		"file": "fire_animated_7.png",
+		"towers": [
+			"the_fire_lord",
+			"the_furnace",
+			"the_omnislasher",
+			"vulshok_the_berserker"
+		]
+	},
+	{
+		"file": "astral_animated_1.png",
+		"towers": [
+			"astral_lantern",
+			"glowing_solar_orb",
+			"lesser_astral_defender",
+			"minor_magic_ruin",
+			"ruined_sun_pedestal"
+		]
+	},
+	{
+		"file": "astral_animated_2.png",
+		"towers": [
+			"basic_knowledge",
+			"healing_obelisk",
+			"initiate_elementalist",
+			"lesser_priest",
+			"lunar_sentinel"
+		]
+	},
+	{
+		"file": "astral_animated_3.png",
+		"towers": [
+			"small_light",
+			"small_serpent_ward",
+			"star_gazer",
+			"teacher",
+			"holy_energy"
+		]
+	},
+	{
+		"file": "astral_animated_4.png",
+		"towers": [
+			"magic_battery",
+			"mana-touched_drake",
+			"princess_of_light",
+			"solar_emitter"
+		]
+	},
+	{
+		"file": "astral_animated_5.png",
+		"towers": [
+			"sun_crusader",
+			"warrior_of_light",
+			"astral_rift",
+			"drake_whisperer"
+		]
+	},
+	{
+		"file": "astral_animated_6.png",
+		"towers": [
+			"library_of_alexandria",
+			"nortrom_the_silencer",
+			"owl_of_wisdom",
+			"planar_gate"
+		]
+	},
+	{
+		"file": "astral_animated_7.png",
+		"towers": [
+			"sorceress",
+			"time_manipulator",
+			"timevault",
+			"witch_doctor"
+		]
+	},
+	{
+		"file": "darkness_animated_1.png",
+		"towers": [
+			"broken_cage",
+			"dark_fire_pit",
+			"haunted_rubble",
+			"lesser_dark_defender",
+			"small_frost_fire"
+		]
+	},
+	{
+		"file": "darkness_animated_2.png",
+		"towers": [
+			"tentacle_spawn",
+			"tombstone",
+			"bone_shrine",
+			"buried_soul",
+			"essence_of_fury"
+		]
+	},
+	{
+		"file": "darkness_animated_3.png",
+		"towers": [
+			"lesser_skeletal_mage",
+			"necromantic_altar",
+			"small_bug_nest",
+			"thief_apprentice",
+			"village_witch"
+		]
+	},
+	{
+		"file": "darkness_animated_4.png",
+		"towers": [
+			"cursed_grounds",
+			"dark_battery",
+			"hall_of_souls",
+			"lunar_emitter",
+			"mister_fireflies"
+		]
+	},
+	{
+		"file": "darkness_animated_5.png",
+		"towers": [
+			"sacrificial_lamb",
+			"shard_of_souls",
+			"undisturbed_crypt",
+			"void_drake",
+			"black_dragon_roost"
+		]
+	},
+	{
+		"file": "darkness_animated_6.png",
+		"towers": [
+			"chaos_warlock",
+			"death_knight",
+			"dreadlord",
+			"dutchmans_grave",
+			"harby"
+		]
+	},
+	{
+		"file": "darkness_animated_7.png",
+		"towers": [
+			"it",
+			"kraken",
+			"monolith_of_chaos",
+			"plagued_crypt",
+			"shadow"
+		]
+	},
+	{
+		"file": "darkness_animated_8.png",
+		"towers": [
+			"soul_vault",
+			"soulflame_device",
+			"spider_queen",
+			"the_council_of_demons"
+		]
+	},
+	{
+		"file": "iron_animated_1.png",
+		"towers": [
+			"abandoned_pit",
+			"lesser_iron_defender",
+			"mossy_acid_sprayer",
+			"obelisk_of_fortuity",
+			"small_pocket_rocket"
+		]
+	},
+	{
+		"file": "iron_animated_2.png",
+		"towers": [
+			"trash_heap",
+			"burrow",
+			"contraption",
+			"energy_junction",
+			"militia_watchtower"
+		]
+	},
+	{
+		"file": "iron_animated_3.png",
+		"towers": [
+			"rowing_boat",
+			"sewer_connection",
+			"small_ray_blaster",
+			"sniper",
+			"wooden_trap"
+		]
+	},
+	{
+		"file": "iron_animated_4.png",
+		"towers": [
+			"bomb_turret",
+			"coin_machine",
+			"marine",
+			"miner",
+			"particle_accelerator"
+		]
+	},
+	{
+		"file": "iron_animated_5.png",
+		"towers": [
+			"rundown_iron_sentry",
+			"silver_knight",
+			"solar_collector",
+			"ball_lightning_accelerator",
+			"bronze_dragon_roost"
+		]
+	},
+	{
+		"file": "iron_animated_6.png",
+		"towers": [
+			"dwarven_forgery",
+			"gatling_gun",
+			"glaive_master",
+			"goblin_stronghold",
+			"grab-o-bot"
+		]
+	},
+	{
+		"file": "iron_animated_7.png",
+		"towers": [
+			"helicopter_zone",
+			"nuclear_missile_launcher",
+			"the_steam_engine",
+			"valor",
+			"xeno_research_facility"
+		]
+	},
+	{
+		"file": "storm_animated_1.png",
+		"towers": [
+			"broken_lightning_rod",
+			"lesser_storm_defender",
+			"rotted_flashing_grave",
+			"ruined_monolith",
+			"ruined_storm_cap"
+		]
+	},
+	{
+		"file": "storm_animated_2.png",
+		"towers": [
+			"broken_circle_of_wind",
+			"cloud_warrior",
+			"lightning_generator",
+			"phantom",
+			"ruined_wind_tower"
+		]
+	},
+	{
+		"file": "storm_animated_3.png",
+		"towers": [
+			"stormy_dog",
+			"tiny_storm_lantern",
+			"gnoll_thunder_mage",
+			"green_lightning",
+			"harpy_witch"
+		]
+	},
+	{
+		"file": "storm_animated_4.png",
+		"towers": [
+			"lightning_totem",
+			"prince_of_lightning",
+			"red_ball_lightning",
+			"spell_collector",
+			"storm_battery"
+		]
+	},
+	{
+		"file": "storm_animated_5.png",
+		"towers": [
+			"zealot",
+			"ancient_energy_converter",
+			"arcane_storm",
+			"chaining_storm",
+			"charged_obelisk"
+		]
+	},
+	{
+		"file": "storm_animated_6.png",
+		"towers": [
+			"cloudy_temple_of_absorption",
+			"dimensional_flux_collector",
+			"gryphon_rider",
+			"lightning_eye",
+			"scales"
+		]
+	},
+	{
+		"file": "storm_animated_7.png",
+		"towers": [
+			"storm_coil",
+			"storm_focus",
+			"the_conduit",
+			"zeus"
+		]
+	},
+	{
+		"file": "new_animated_1.png",
+		"towers": [
+			"tide_caller",
+			"plague_doctor",
+			"gamblers_shrine",
+			"thornwarden"
+		]
+	},
+	{
+		"file": "new_animated_2.png",
+		"towers": [
+			"stormforge_anvil",
+			"ember_cradle",
+			"frostheart_colossus",
+			"grove_heart"
+		]
+	},
+	{
+		"file": "new_animated_3.png",
+		"towers": [
+			"starfall_observatory",
+			"soul_reaper",
+			"siege_breaker",
+			"tempest_spire"
+		]
+	},
+	{
+		"file": "hybrid_animated_1.png",
+		"elements": ["fire+ice", "fire+ice", "ice+storm", "ice+storm"],
+		"towers": [
+			"steam_vent",
+			"boiling_glacier",
+			"hailcaller_totem",
+			"eye_of_the_blizzard"
+		]
+	},
+	{
+		"file": "hybrid_animated_2.png",
+		"elements": ["storm+iron", "storm+iron", "iron+nature", "iron+nature"],
+		"towers": [
+			"tesla_coil",
+			"dynamo_foundry",
+			"thornspitter_engine",
+			"clockwork_treant"
+		]
+	},
+	{
+		"file": "hybrid_animated_3.png",
+		"elements": ["nature+darkness", "nature+darkness", "darkness+astral", "darkness+astral"],
+		"towers": [
+			"blight_mire",
+			"corpse_bloom",
+			"star_reliquary",
+			"night_sky"
+		]
+	},
+	{
+		"file": "hybrid_animated_4.png",
+		"elements": ["fire", "fire"],
+		"towers": [
+			"sun_prism",
+			"solar_throne"
+		]
+	},
+	{
+		"file": "hybrid_animated_5.png",
+		"elements": ["fire+storm", "fire+storm", "ice+iron", "ice+iron"],
+		"towers": [
+			"plasma_brazier",
+			"storm_caldera",
+			"frost_cannon",
+			"cryo_vault"
+		]
+	},
+	{
+		"file": "hybrid_animated_6.png",
+		"elements": ["storm+nature", "storm+nature", "iron+darkness", "iron+darkness"],
+		"towers": [
+			"rainmaker_shrine",
+			"thunderbird_nest",
+			"iron_maiden",
+			"soul_engine"
+		]
+	},
+	{
+		"file": "hybrid_animated_7.png",
+		"elements": ["nature+astral", "nature+astral", "darkness+fire", "darkness+fire"],
+		"towers": [
+			"moonpetal_grove",
+			"world_tree",
+			"hellfire_pit",
+			"gate_of_torment"
+		]
+	},
+	{
+		"file": "hybrid_animated_8.png",
+		"elements": ["astral+ice", "astral+ice"],
+		"towers": [
+			"moonstone_spire",
+			"frozen_star"
+		]
+	},
+	{
+		"file": "hybrid_animated_9.png",
+		"elements": ["fire+iron", "fire+iron", "ice+nature", "ice+nature"],
+		"towers": [
+			"blast_furnace",
+			"great_forge",
+			"frostbloom",
+			"winter_garden"
+		]
+	},
+	{
+		"file": "hybrid_animated_10.png",
+		"elements": ["storm+darkness", "storm+darkness", "iron+astral", "iron+astral"],
+		"towers": [
+			"black_thundercloud",
+			"void_tempest",
+			"gilded_sentinel",
+			"golden_colossus"
+		]
+	},
+	{
+		"file": "hybrid_animated_11.png",
+		"elements": ["nature+fire", "nature+fire", "darkness+ice", "darkness+ice"],
+		"towers": [
+			"ember_thicket",
+			"cinder_oak",
+			"rime_crypt",
+			"lich_phylactery"
+		]
+	},
+	{
+		"file": "hybrid_animated_12.png",
+		"elements": ["astral+storm", "astral+storm"],
+		"towers": [
+			"aurora_pillar",
+			"starbound_conductor"
+		]
+	}
+]

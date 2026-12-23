@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cpnfir3ok371u"]
+
+[ext_resource type="Texture2D" path="res://art/effects/spirit_frame1.png" id="1_pmnkm"]
+[ext_resource type="Texture2D" path="res://art/effects/spirit_frame2.png" id="2_meoxb"]
+[ext_resource type="Texture2D" path="res://art/effects/spirit_frame3.png" id="3_bqt3t"]
+[ext_resource type="Texture2D" path="res://art/effects/spirit_frame4.png" id="4_xhtuy"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_egnpx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_pmnkm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_meoxb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_bqt3t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_xhtuy")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.666666666666667
+}]
+
+[node name="NeDeath" type="AnimatedSprite2D" unique_id=362954319]
+modulate = Color(0.75, 0.55000001192093, 1.0, 1.0)
+scale = Vector2(0.26890758, 0.26890758)
+sprite_frames = SubResource("SpriteFrames_egnpx")

@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://1eyng44n6jkh"]
+
+[ext_resource type="Texture2D" path="res://art/effects/orb_frame1.png" id="1_ydnyn"]
+[ext_resource type="Texture2D" path="res://art/effects/orb_frame2.png" id="2_82xmu"]
+[ext_resource type="Texture2D" path="res://art/effects/orb_frame3.png" id="3_cw6b5"]
+[ext_resource type="Texture2D" path="res://art/effects/orb_frame4.png" id="4_uhd3l"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_v3o0g"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ydnyn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_82xmu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_cw6b5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_uhd3l")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.666666666666667
+}]
+
+[node name="MortarMissile" type="AnimatedSprite2D" unique_id=913475206]
+modulate = Color(1.0, 0.55000001192093, 0.20000000298023, 1.0)
+scale = Vector2(0.27586207, 0.27586207)
+sprite_frames = SubResource("SpriteFrames_v3o0g")
+offset = Vector2(0, -145)
+

@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://busiae8sbe32o"]
+
+[ext_resource type="Texture2D" path="res://art/effects/flames_frame1.png" id="1_6fvnr"]
+[ext_resource type="Texture2D" path="res://art/effects/flames_frame2.png" id="2_4cxe2"]
+[ext_resource type="Texture2D" path="res://art/effects/flames_frame3.png" id="3_j4o15"]
+[ext_resource type="Texture2D" path="res://art/effects/flames_frame4.png" id="4_t7rjb"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_f2ywn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_6fvnr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_4cxe2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_j4o15")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_t7rjb")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.0
+}]
+
+[node name="SmallFlameSpawn" type="AnimatedSprite2D" unique_id=2097342165]
+modulate = Color(1.0, 0.64999997615814, 0.25, 0.784314)
+scale = Vector2(0.4137931, 0.4137931)
+sprite_frames = SubResource("SpriteFrames_f2ywn")
+offset = Vector2(0, -181.25)

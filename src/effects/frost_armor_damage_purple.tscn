@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cyukhjvhwm8p5"]
+
+[ext_resource type="Texture2D" path="res://art/effects/frost_frame1.png" id="1_3nqsa"]
+[ext_resource type="Texture2D" path="res://art/effects/frost_frame2.png" id="2_4xy1p"]
+[ext_resource type="Texture2D" path="res://art/effects/frost_frame3.png" id="3_vv1py"]
+[ext_resource type="Texture2D" path="res://art/effects/frost_frame4.png" id="4_8q3cc"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ch17l"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_3nqsa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_4xy1p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_vv1py")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_8q3cc")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.666666666666667
+}]
+
+[node name="FrostArmorDamagePurple" type="AnimatedSprite2D" unique_id=1276334635]
+modulate = Color(0.64999997615814, 0.40000000596046, 0.89999997615814, 1.0)
+scale = Vector2(0.27586207, 0.27586207)
+sprite_frames = SubResource("SpriteFrames_ch17l")

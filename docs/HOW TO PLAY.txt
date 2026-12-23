@@ -1,0 +1,34 @@
+YouTD - The Roguelike
+=====================
+
+1. Unzip this whole folder somewhere, for example on the Desktop.
+   Keep "YouTD - The Roguelike.exe" and "YouTD - The Roguelike.pck"
+   together in the same folder. The game needs both.
+
+2. Double-click "YouTD - The Roguelike.exe".
+
+   Windows may show "Windows protected your PC", because the game
+   isn't signed by a known publisher. Click "More info", then
+   "Run anyway".
+
+3. Playing together over LAN:
+   - One player hosts: Multiplayer -> LAN -> Create.
+   - The other player joins with the IP address shown in the lobby.
+   - The first time, Windows Firewall asks about network access.
+     Allow it for private networks.
+   - Over the internet, use Tailscale or ZeroTier, and join with
+     the host's Tailscale or ZeroTier IP.
+
+Progress and profiles
+---------------------
+Profiles, unlocks, workers, wins and paragon points are saved on
+each computer in:
+
+    %APPDATA%\Godot\app_userdata\YouTD - The Roguelike\
+
+(Paste that into the Windows Run box, Win + R, to open it.)
+
+To move your progress to another computer, copy "progression.json"
+(and optionally "settings.save") from that folder on the old
+computer to the same folder on the new computer. Start the game
+once on the new computer first so the folder exists.

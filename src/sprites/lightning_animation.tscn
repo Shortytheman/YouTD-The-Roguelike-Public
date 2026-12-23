@@ -1,0 +1,31 @@
+[gd_scene load_steps=6 format=3 uid="uid://cwy7ctjsapvwn"]
+
+[ext_resource type="Texture2D" path="res://art/effects/lightning_beam_frame1.png" id="1_beam1"]
+[ext_resource type="Texture2D" path="res://art/effects/lightning_beam_frame2.png" id="2_beam2"]
+[ext_resource type="Texture2D" path="res://art/effects/lightning_beam_frame3.png" id="3_beam3"]
+[ext_resource type="Texture2D" path="res://art/effects/lightning_beam_frame4.png" id="4_beam4"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6f1bs"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_beam1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_beam2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_beam3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_beam4")
+}],
+"loop": true,
+"name": &"default",
+"speed": 15.0
+}]
+
+[node name="LightningAnimation" type="AnimatedSprite2D"]
+modulate = Color(0.7, 0.85, 1, 1)
+sprite_frames = SubResource("SpriteFrames_6f1bs")
+autoplay = "default"

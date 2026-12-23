@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dgolqtowte6ol"]
+
+[ext_resource type="Texture2D" path="res://art/effects/orb_frame1.png" id="1_rkuyp"]
+[ext_resource type="Texture2D" path="res://art/effects/orb_frame2.png" id="2_2pcd6"]
+[ext_resource type="Texture2D" path="res://art/effects/orb_frame3.png" id="3_l5y44"]
+[ext_resource type="Texture2D" path="res://art/effects/orb_frame4.png" id="4_ymecg"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fkl0o"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_rkuyp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_2pcd6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_l5y44")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ymecg")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.217391304347826
+}]
+
+[node name="DeathCoil" type="AnimatedSprite2D" unique_id=2056122894]
+modulate = Color(0.60000002384186, 1.0, 0.75, 1.0)
+scale = Vector2(0.4137931, 0.4137931)
+sprite_frames = SubResource("SpriteFrames_fkl0o")
+offset = Vector2(0, -217.5)

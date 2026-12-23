@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://d4gfpjag8c6oi"]
+
+[ext_resource type="Texture2D" path="res://art/effects/orb_frame1.png" id="1_3afsd"]
+[ext_resource type="Texture2D" path="res://art/effects/orb_frame2.png" id="2_vyxk6"]
+[ext_resource type="Texture2D" path="res://art/effects/orb_frame3.png" id="3_bbkap"]
+[ext_resource type="Texture2D" path="res://art/effects/orb_frame4.png" id="4_l60kv"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5t2oc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_3afsd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_vyxk6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_bbkap")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_l60kv")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.666666666666667
+}]
+
+[node name="KeeperGroveMissile" type="AnimatedSprite2D" unique_id=226739448]
+modulate = Color(0.5, 0.94999998807907, 0.40000000596046, 0.784314)
+scale = Vector2(0.27586207, 0.27586207)
+sprite_frames = SubResource("SpriteFrames_5t2oc")

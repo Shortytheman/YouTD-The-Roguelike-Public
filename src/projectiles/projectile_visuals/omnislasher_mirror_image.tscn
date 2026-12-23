@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://bkmfctakea8qe"]
+
+[ext_resource type="Texture2D" path="res://art/towers/the_omnislasher_frame1.png" id="1_rd0ul"]
+
+[sub_resource type="Gradient" id="Gradient_4ewt2"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="OmnislasherMirrorImage" type="Node2D"]
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+position = Vector2(-10, -60)
+lifetime = 0.1
+texture = ExtResource("1_rd0ul")
+gravity = Vector2(0, 0)
+scale_amount_min = 0.5
+scale_amount_max = 0.5
+color_ramp = SubResource("Gradient_4ewt2")

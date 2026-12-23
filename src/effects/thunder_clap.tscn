@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://b8p33d4fgjd0b"]
+
+[ext_resource type="Texture2D" path="res://art/effects/shockwave_frame1.png" id="1_33bsx"]
+[ext_resource type="Texture2D" path="res://art/effects/shockwave_frame2.png" id="2_7728r"]
+[ext_resource type="Texture2D" path="res://art/effects/shockwave_frame3.png" id="3_kiren"]
+[ext_resource type="Texture2D" path="res://art/effects/shockwave_frame4.png" id="4_0124l"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_57l3f"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_33bsx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_7728r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_kiren")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_0124l")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.666666666666667
+}]
+
+[node name="ThunderClap" type="AnimatedSprite2D" unique_id=1351275309]
+modulate = Color(1.0, 0.87999999523163, 0.64999997615814, 1.0)
+scale = Vector2(0.6896552, 0.6896552)
+sprite_frames = SubResource("SpriteFrames_57l3f")
+offset = Vector2(0, 36.25)

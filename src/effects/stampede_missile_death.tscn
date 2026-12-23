@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://5hsslpdsg4ih"]
+
+[ext_resource type="Texture2D" path="res://art/effects/smoke_frame1.png" id="1_nl4ue"]
+[ext_resource type="Texture2D" path="res://art/effects/smoke_frame2.png" id="2_q0mjg"]
+[ext_resource type="Texture2D" path="res://art/effects/smoke_frame3.png" id="3_pvfue"]
+[ext_resource type="Texture2D" path="res://art/effects/smoke_frame4.png" id="4_j7tfd"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qug7p"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_nl4ue")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_q0mjg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_pvfue")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_j7tfd")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.666666666666667
+}]
+
+[node name="StampedeMissileDeath" type="AnimatedSprite2D" unique_id=1917302255]
+modulate = Color(1.0, 0.87999999523163, 0.64999997615814, 1.0)
+scale = Vector2(0.13559322, 0.13559322)
+sprite_frames = SubResource("SpriteFrames_qug7p")
