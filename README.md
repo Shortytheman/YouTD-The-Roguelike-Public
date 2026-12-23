@@ -1,6 +1,7 @@
 # YouTD - The Roguelike
 
-A private LAN co-op roguelike tower defense game, built on YouTD 2.
+A LAN co-op roguelike tower defense game, based on YouTD, the Warcraft 3
+map by geX and the YouTD community, and built on YouTD 2.
 
 Start with one unique tower per element and a single worker. Win runs
 to unlock more unique towers, workers and longer game modes (80, 120,
@@ -48,23 +49,36 @@ after `--`:
 Test runs use separate save files and never touch real profiles. See
 `src/tests/lan_smoke_test.gd`.
 
-## Credits
+## Credits and licensing
 
-Built on [YouTD 2](https://github.com/Praytic/youtd2) by Kvel2D,
-Praytic and contributors, based on "YouTD", a Warcraft 3 mod by geX
-and the YouTD community.
-
-The art is made for this project. The tower, item and creep texts and
-game data come from YouTD 2. Fonts are credited in `assets/fonts`.
-
-Art sources (sheets, originals) are kept outside the repository, in
-`art_sources` next to the project folder, see
-`tools/tower_art/README.md`.
+- YouTD is the original Warcraft 3 map, by geX and the YouTD community.
+  Its players designed most of the towers and items. The game shows the
+  author on each tower and item.
+- The towers, items and their logic, names and descriptions come from
+  [YouTD 2](https://github.com/Praytic/youtd2) by Kvel2D, Praytic and
+  contributors, changed and extended for this game. The game engine and
+  menus are also built on YouTD 2.
+- The roguelike mode, boons, merchant and hybrid towers are made for
+  this game.
+- The art is made for this game. YouTD 2's art and sounds are not used.
+  The monsters, blood and explosions are made in
+  [Blender](https://www.blender.org).
+- Sounds are mixed from recordings by [Kenney](https://kenney.nl) and
+  [rubberduck](https://opengameart.org/content/80-cc0-rpg-sfx). The
+  victory fanfare is by
+  [Spring Spring](https://opengameart.org/content/just-a-random-fanfare).
+  All are CC0, see `assets/sfx/CREDITS.txt`.
+- Fonts: Marcellus and Cinzel (SIL Open Font License), see
+  `assets/fonts`.
+- Made with the [Godot Engine](https://godotengine.org) (MIT).
+- This is a free fan project. It is not affiliated with Blizzard
+  Entertainment, the YouTD authors or the YouTD 2 team.
 
 ## License
 
-The source code is licensed under the MIT license, see `LICENSE`.
+The source code is under the MIT license, see `LICENSE`. The YouTD 2
+code in it is Copyright (c) 2023 Icob2Games.
 
-Texts and data from YouTD 2 are licensed under
-[CC-BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/legalcode),
-see `assets/LICENSE.md`. This project is for non-commercial use.
+The texts from YouTD 2, changed in places, are under
+[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), see
+`assets/LICENSE.md`. This game is for non-commercial use only.

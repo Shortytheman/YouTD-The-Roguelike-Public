@@ -38,19 +38,28 @@ size_flags_vertical = 3
 bbcode_enabled = true
 text = "[color=GOLD]YouTD - The Roguelike[/color]
 
-A private LAN co-op roguelike tower defense game.
+A roguelike tower defense based on [color=LIGHTBLUE]YouTD[/color], the Warcraft 3 map by geX and the YouTD community.
 
-Built on [color=LIGHTBLUE]YouTD 2[/color] by Kvel2D, Praytic and contributors (github.com/Praytic/youtd2), based on [color=LIGHTBLUE]YouTD[/color] by geX and the YouTD community.
+[color=GOLD]Towers and items[/color]
+The towers, items and their logic, names and descriptions come from [color=LIGHTBLUE]YouTD 2[/color] by Kvel2D, Praytic and contributors (github.com/Praytic/youtd2), changed and extended for this game. Most were designed by players of the original YouTD. The author is shown on each tower and item.
 
-YouTD 2 assets: CC BY-NC 4.0 (creativecommons.org/licenses/by-nc/4.0), modified.
+[color=GOLD]Game engine[/color]
+Built on [color=LIGHTBLUE]YouTD 2[/color] and made with the [color=LIGHTBLUE]Godot Engine[/color] (godotengine.org/license).
 
-Monsters made for this game in [color=LIGHTBLUE]Blender[/color].
+[color=GOLD]Art[/color]
+Made for this game. The monsters, blood and explosions are made in [color=LIGHTBLUE]Blender[/color] (blender.org).
 
-Sounds made from recordings by [color=LIGHTBLUE]Kenney[/color] (kenney.nl, CC0) and [color=LIGHTBLUE]rubberduck[/color] (opengameart.org, CC0). Victory fanfare by [color=LIGHTBLUE]Spring Spring[/color] (opengameart.org, CC0).
+[color=GOLD]Sound[/color]
+Mixed from recordings by [color=LIGHTBLUE]Kenney[/color] (kenney.nl) and [color=LIGHTBLUE]rubberduck[/color] (opengameart.org). Victory fanfare by [color=LIGHTBLUE]Spring Spring[/color] (opengameart.org). All CC0.
 
-This game was made with the [color=LIGHTBLUE]Godot Engine[/color] (godotengine.org/license).
+[color=GOLD]Fonts[/color]
+Marcellus and Cinzel, SIL Open Font License.
 
-YouTD 2 code: MIT License, Copyright (c) 2023 Icob2Games.
+[color=GOLD]Licenses[/color]
+YouTD 2 texts: CC BY-NC 4.0 (creativecommons.org/licenses/by-nc/4.0), changed in places.
+YouTD 2 code: MIT License, below.
+
+This is a free fan project. It is not affiliated with Blizzard Entertainment, the YouTD authors or the YouTD 2 team.
 
 [color=GRAY]MIT License
 
