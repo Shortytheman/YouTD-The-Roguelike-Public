@@ -11,9 +11,9 @@ class_name ParagonMenu extends PanelContainer
 
 signal close_pressed()
 
-const COLUMN_WIDTH: int = 360
-const ROW_HEIGHT: int = 128
-const DESCRIPTION_HEIGHT: int = 50
+const COLUMN_WIDTH: int = 454
+const ROW_HEIGHT: int = 164
+const DESCRIPTION_HEIGHT: int = 56
 
 var _points_label: Label
 var _rank_label_map: Dictionary = {}
@@ -28,55 +28,26 @@ var _reset_button: Button
 #########################
 
 func _ready():
-	theme_type_variation = &"MainPanelContainer"
+	var frame: MenuFrame = MenuFrame.create(self, "Paragon", MenuFrame.SIZE_L)
 
-	var vbox: VBoxContainer = VBoxContainer.new()
-	vbox.add_theme_constant_override("separation", 14)
-	add_child(vbox)
+	_points_label = MenuFrame.make_section_title("")
+	_points_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	frame.body.add_child(_points_label)
 
-	var title: Label = Label.new()
-	title.text = "Paragon"
-	title.theme_type_variation = &"LabelLarge"
-	title.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	vbox.add_child(title)
-
-	_points_label = Label.new()
-	_points_label.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	_points_label.add_theme_color_override("font_color", Color.GOLD)
-	vbox.add_child(_points_label)
-
-	var hint: Label = Label.new()
-	hint.text = _get_points_hint()
-#	NOTE: wraps inside the menu, so the text doesn't widen it
-	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var hint: Label = MenuFrame.make_label("Bonuses for every run. Grey: what one rank gives. Green: what you have now.", MenuFrame.FONT_SMALL, MenuFrame.COLOR_MUTED)
+	hint.tooltip_text = _get_points_hint()
+	hint.mouse_filter = Control.MOUSE_FILTER_STOP
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	hint.size_flags_horizontal = Control.SIZE_FILL
-	hint.add_theme_color_override("font_color", Color.LIGHT_GRAY)
-	vbox.add_child(hint)
+	frame.body.add_child(hint)
 
 	var columns: HBoxContainer = HBoxContainer.new()
-	columns.add_theme_constant_override("separation", 16)
-	vbox.add_child(columns)
-
+	columns.add_theme_constant_override("separation", 24)
+	frame.body.add_child(columns)
 	for category in ParagonBonuses.Category.values():
 		columns.add_child(_make_column(category))
 
-	var button_row: HBoxContainer = HBoxContainer.new()
-	button_row.alignment = BoxContainer.ALIGNMENT_END
-	button_row.add_theme_constant_override("separation", 10)
-	vbox.add_child(button_row)
-
-	_reset_button = Button.new()
-	_reset_button.text = "Reset all (refund points)"
-	_reset_button.focus_mode = Control.FOCUS_NONE
-	_reset_button.pressed.connect(Progression.reset_paragon_ranks)
-	button_row.add_child(_reset_button)
-
-	var close_button: Button = Button.new()
-	close_button.text = tr("CLOSE_BUTTON")
-	close_button.focus_mode = Control.FOCUS_NONE
-	close_button.pressed.connect(func(): close_pressed.emit())
-	button_row.add_child(close_button)
+	frame.add_back(func(): close_pressed.emit())
+	_reset_button = frame.add_danger("Reset and refund", Progression.reset_paragon_ranks)
 
 	_update_state()
 	Progression.changed.connect(_update_state)
@@ -90,12 +61,10 @@ func _ready():
 func _make_column(category: ParagonBonuses.Category) -> VBoxContainer:
 	var column: VBoxContainer = VBoxContainer.new()
 	column.custom_minimum_size = Vector2(COLUMN_WIDTH, 0)
-	column.add_theme_constant_override("separation", 8)
+	column.add_theme_constant_override("separation", 10)
 
-	var header: Label = Label.new()
-	header.text = ParagonBonuses.CATEGORY_NAMES[category]
+	var header: Label = MenuFrame.make_label(ParagonBonuses.CATEGORY_NAMES[category], MenuFrame.FONT_CARD_TITLE, MenuFrame.COLOR_TITLE)
 	header.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	header.add_theme_color_override("font_color", Color.GOLD)
 	column.add_child(header)
 
 	for bonus_id in ParagonBonuses.get_bonus_ids_for_category(category):
@@ -105,29 +74,22 @@ func _make_column(category: ParagonBonuses.Category) -> VBoxContainer:
 
 
 func _make_row(bonus_id: String) -> PanelContainer:
-	var row: PanelContainer = PanelContainer.new()
+	var row: PanelContainer = MenuFrame.make_card(14)
 	row.custom_minimum_size = Vector2(COLUMN_WIDTH, ROW_HEIGHT)
 
-	var margin: MarginContainer = MarginContainer.new()
-	for side in ["left", "right", "top", "bottom"]:
-		margin.add_theme_constant_override("margin_" + side, 8)
-	row.add_child(margin)
-
 	var vbox: VBoxContainer = VBoxContainer.new()
-	vbox.add_theme_constant_override("separation", 6)
-	margin.add_child(vbox)
+	vbox.add_theme_constant_override("separation", 2)
+	row.add_child(vbox)
 
 #	Top line: name and rank
 	var top: HBoxContainer = HBoxContainer.new()
 	vbox.add_child(top)
 
-	var name_label: Label = Label.new()
-	name_label.text = ParagonBonuses.BONUSES[bonus_id]["name"]
+	var name_label: Label = MenuFrame.make_label(ParagonBonuses.BONUSES[bonus_id]["name"])
 	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	name_label.add_theme_color_override("font_color", Color.GOLD)
 	top.add_child(name_label)
 
-	var rank_label: Label = Label.new()
+	var rank_label: Label = MenuFrame.make_label("", MenuFrame.FONT_SMALL, MenuFrame.COLOR_MUTED)
 	rank_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	top.add_child(rank_label)
 
@@ -135,13 +97,14 @@ func _make_row(bonus_id: String) -> PanelContainer:
 	var text_label: Label = Label.new()
 	text_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	text_label.custom_minimum_size = Vector2(0, DESCRIPTION_HEIGHT)
-	text_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	text_label.add_theme_font_size_override("font_size", 22)
+	text_label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	text_label.add_theme_font_size_override("font_size", MenuFrame.FONT_SMALL)
+	text_label.add_theme_constant_override("line_spacing", -2)
 	vbox.add_child(text_label)
 
 #	Bottom: progress towards max rank and the buy button
 	var bottom: HBoxContainer = HBoxContainer.new()
-	bottom.add_theme_constant_override("separation", 10)
+	bottom.add_theme_constant_override("separation", 16)
 	vbox.add_child(bottom)
 
 	var progress_bar: ProgressBar = ProgressBar.new()
@@ -152,9 +115,8 @@ func _make_row(bonus_id: String) -> PanelContainer:
 	progress_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	bottom.add_child(progress_bar)
 
-	var buy_button: Button = Button.new()
-	buy_button.custom_minimum_size = Vector2(120, 38)
-	buy_button.focus_mode = Control.FOCUS_NONE
+	var buy_button: Button = MenuFrame.make_button("", &"", 144, 46)
+	buy_button.add_theme_font_size_override("font_size", MenuFrame.FONT_SMALL)
 	buy_button.pressed.connect(func(): Progression.buy_paragon_rank(bonus_id))
 	bottom.add_child(buy_button)
 
@@ -168,7 +130,7 @@ func _make_row(bonus_id: String) -> PanelContainer:
 
 func _update_state():
 	var points: int = Progression.get_paragon_points()
-	_points_label.text = "Paragon points: %d" % points
+	_points_label.text = "%d paragon %s" % [points, "point" if points == 1 else "points"]
 
 	var any_ranks: bool = false
 
@@ -186,20 +148,18 @@ func _update_state():
 		var text_label: Label = _text_label_map[bonus_id]
 		if rank > 0:
 			text_label.text = ParagonBonuses.get_bonus_text(bonus_id, rank)
-			text_label.add_theme_color_override("font_color", Color.WHITE)
+			text_label.add_theme_color_override("font_color", MenuFrame.COLOR_GOOD)
 		else:
-			text_label.text = ParagonBonuses.get_bonus_text(bonus_id, 1) + " per rank"
-			text_label.add_theme_color_override("font_color", Color.GRAY)
+			text_label.text = ParagonBonuses.get_bonus_text(bonus_id, 1)
+			text_label.add_theme_color_override("font_color", MenuFrame.COLOR_MUTED)
 
 		var buy_button: Button = _buy_button_map[bonus_id]
-		buy_button.text = "Maxed" if is_max_rank else "Buy (%d)" % cost
+		buy_button.text = "Maxed" if is_max_rank else "%d %s" % [cost, "point" if cost == 1 else "points"]
 		buy_button.disabled = is_max_rank || cost > points
 		if !is_max_rank && cost > points:
-			buy_button.text = "Need %d" % cost
 			buy_button.tooltip_text = "Costs %d paragon %s, you have %d" % [cost, "point" if cost == 1 else "points", points]
 		else:
 			buy_button.tooltip_text = ""
-		buy_button.modulate.a = 0.5 if buy_button.disabled else 1.0
 
 		if rank > 0:
 			any_ranks = true

@@ -5,63 +5,34 @@
 
 
 [node name="CreditsMenu" type="PanelContainer"]
-custom_minimum_size = Vector2(800, 900)
 theme = ExtResource("1_phxvu")
-theme_type_variation = &"MainPanelContainer"
 script = ExtResource("2_u7bhi")
+_text = "[font_size=32][color=#e8c36a]YouTD - The Roguelike[/color][/font_size]
 
-[node name="MarginContainer" type="MarginContainer" parent="."]
-layout_mode = 2
-theme_override_constants/margin_left = 15
-theme_override_constants/margin_top = 15
-theme_override_constants/margin_right = 15
-theme_override_constants/margin_bottom = 15
+A roguelike tower defense based on [color=#9cc3e6]YouTD[/color], the Warcraft 3 map by geX and the YouTD community.
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
-layout_mode = 2
-theme_override_constants/separation = 15
+[font_size=32][color=#e8c36a]Towers and items[/color][/font_size]
+The towers, items and their logic, names and descriptions come from [color=#9cc3e6]YouTD 2[/color] by Kvel2D, Praytic and contributors (github.com/Praytic/youtd2), changed and extended for this game. Most were designed by players of the original YouTD. The author is shown on each tower and item.
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer"]
-layout_mode = 2
-theme_type_variation = &"LabelLarge"
-text = "Credits"
-horizontal_alignment = 1
+[font_size=32][color=#e8c36a]Game engine[/color][/font_size]
+Built on [color=#9cc3e6]YouTD 2[/color] and made with the [color=#9cc3e6]Godot Engine[/color] (godotengine.org/license).
 
-[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer"]
-layout_mode = 2
-size_flags_vertical = 3
+[font_size=32][color=#e8c36a]Art[/color][/font_size]
+Made for this game. The monsters, blood, explosions and much of the land around the roads are made in [color=#9cc3e6]Blender[/color] (blender.org).
 
-[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/ScrollContainer"]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-bbcode_enabled = true
-text = "[color=GOLD]YouTD - The Roguelike[/color]
+[font_size=32][color=#e8c36a]Sound[/color][/font_size]
+Mixed from recordings by [color=#9cc3e6]Kenney[/color] (kenney.nl) and [color=#9cc3e6]rubberduck[/color] (opengameart.org). Victory fanfare by [color=#9cc3e6]Spring Spring[/color] (opengameart.org). All CC0.
 
-A roguelike tower defense based on [color=LIGHTBLUE]YouTD[/color], the Warcraft 3 map by geX and the YouTD community.
-
-[color=GOLD]Towers and items[/color]
-The towers, items and their logic, names and descriptions come from [color=LIGHTBLUE]YouTD 2[/color] by Kvel2D, Praytic and contributors (github.com/Praytic/youtd2), changed and extended for this game. Most were designed by players of the original YouTD. The author is shown on each tower and item.
-
-[color=GOLD]Game engine[/color]
-Built on [color=LIGHTBLUE]YouTD 2[/color] and made with the [color=LIGHTBLUE]Godot Engine[/color] (godotengine.org/license).
-
-[color=GOLD]Art[/color]
-Made for this game. The monsters, blood, explosions and much of the land around the roads are made in [color=LIGHTBLUE]Blender[/color] (blender.org).
-
-[color=GOLD]Sound[/color]
-Mixed from recordings by [color=LIGHTBLUE]Kenney[/color] (kenney.nl) and [color=LIGHTBLUE]rubberduck[/color] (opengameart.org). Victory fanfare by [color=LIGHTBLUE]Spring Spring[/color] (opengameart.org). All CC0.
-
-[color=GOLD]Fonts[/color]
+[font_size=32][color=#e8c36a]Fonts[/color][/font_size]
 Marcellus and Cinzel, SIL Open Font License.
 
-[color=GOLD]Licenses[/color]
+[font_size=32][color=#e8c36a]Licenses[/color][/font_size]
 YouTD 2 texts: CC BY-NC 4.0 (creativecommons.org/licenses/by-nc/4.0), changed in places.
 YouTD 2 code: MIT License, below.
 
 This is a free fan project. It is not affiliated with Blizzard Entertainment, the YouTD authors or the YouTD 2 team.
 
-[color=GRAY]MIT License
+[color=#a9b0be]MIT License
 
 Copyright (c) 2023 Icob2Games
 
@@ -82,12 +53,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.[/color]"
-fit_content = true
-
-[node name="CloseButton" type="Button" parent="MarginContainer/VBoxContainer"]
-layout_mode = 2
-size_flags_horizontal = 8
-focus_mode = 0
-text = "Close"
-
-[connection signal="pressed" from="MarginContainer/VBoxContainer/CloseButton" to="." method="_on_close_button_pressed"]

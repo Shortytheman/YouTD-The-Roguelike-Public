@@ -34,15 +34,12 @@ var _hint_label: Label
 func _ready():
 	add_theme_constant_override("separation", 8)
 
-	var title: Label = Label.new()
-	title.text = "Play together"
-	title.add_theme_color_override("font_color", Color.GOLD)
-	title.add_theme_font_size_override("font_size", 28)
-	add_child(title)
-
-	_hint_label = Label.new()
-	_hint_label.add_theme_font_size_override("font_size", 22)
-	_hint_label.add_theme_color_override("font_color", Color(0.7, 0.72, 0.78))
+	var gap: Control = Control.new()
+	gap.custom_minimum_size.y = 16
+	add_child(gap)
+	add_child(MenuFrame.make_section_title("Play together"))
+	_hint_label = MenuFrame.make_label("", MenuFrame.FONT_SMALL, MenuFrame.COLOR_MUTED)
+	_hint_label.custom_minimum_size.y = 36
 	add_child(_hint_label)
 
 	for option in OPTIONS:

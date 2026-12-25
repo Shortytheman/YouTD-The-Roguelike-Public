@@ -161,7 +161,7 @@ func add_status_buttons(top_left_menu: TopLeftMenu):
 #		Gold like the other top bar buttons, white while its
 #		window is open
 		button.add_theme_font_size_override("font_size", 23)
-		button.add_theme_color_override("font_color", Color.GOLD)
+		button.add_theme_color_override("font_color", MenuFrame.COLOR_TITLE)
 		button.add_theme_color_override("font_hover_color", BUTTON_HOVER_COLOR)
 		button.add_theme_color_override("font_pressed_color", Color.WHITE)
 		button.add_theme_color_override("font_hover_pressed_color", Color.WHITE)
@@ -195,7 +195,7 @@ func add_status_buttons(top_left_menu: TopLeftMenu):
 		button.custom_minimum_size = Vector2(176, 50)
 		button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		button.add_theme_font_size_override("font_size", 23)
-		button.add_theme_color_override("font_color", Color.GOLD)
+		button.add_theme_color_override("font_color", MenuFrame.COLOR_TITLE)
 		button.add_theme_color_override("font_hover_color", BUTTON_HOVER_COLOR)
 
 #	Menu: the same as pressing Esc
@@ -206,7 +206,7 @@ func add_status_buttons(top_left_menu: TopLeftMenu):
 	_menu_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_menu_button.tooltip_text = "Open the game menu (Esc)"
 	_menu_button.add_theme_font_size_override("font_size", 23)
-	_menu_button.add_theme_color_override("font_color", Color.GOLD)
+	_menu_button.add_theme_color_override("font_color", MenuFrame.COLOR_TITLE)
 	_menu_button.add_theme_color_override("font_hover_color", BUTTON_HOVER_COLOR)
 	_menu_button.pressed.connect(func(): EventBus.player_requested_game_menu.emit())
 #	NOTE: first in the bar, in the top left corner, a little apart
@@ -275,7 +275,7 @@ func adopt_menu_button(button: MenuExpandingButton, key: String = ""):
 		badge.text = key
 		badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		badge.add_theme_font_size_override("font_size", KEY_BADGE_FONT_SIZE)
-		badge.add_theme_color_override("font_color", Color.GOLD)
+		badge.add_theme_color_override("font_color", MenuFrame.COLOR_TITLE)
 		badge.add_theme_color_override("font_outline_color", Color.BLACK)
 		badge.add_theme_constant_override("outline_size", 5)
 		button.add_child(badge)
@@ -440,5 +440,5 @@ func set_worker(builder_id: int):
 	_portrait = load(BuilderProperties.get_icon_path(builder_id))
 	var display_name: String = BuilderProperties.get_display_name(builder_id)
 	var description: String = BuilderProperties.get_description(builder_id)
-	_portrait_hover.tooltip_text = "[color=GOLD]%s[/color]\n \n%s" % [display_name, description]
+	_portrait_hover.tooltip_text = "[color=#e8c36a]%s[/color]\n \n%s" % [display_name, description]
 	queue_redraw()

@@ -29,7 +29,44 @@
 [ext_resource type="StyleBox" uid="uid://b6c3y3hvg15qk" path="res://resources/theme/unit_button/unique_rarity_panel_container.tres" id="13_15oyb"]
 [ext_resource type="Texture2D" uid="uid://dex1xjcdq1fv7" path="res://resources/ui_textures/rect_container_m.tres" id="14_02q6i"]
 [ext_resource type="StyleBox" uid="uid://d1kpcknbt4bgj" path="res://resources/theme/unit_button/passive_ability_button.tres" id="14_bh3ro"]
+[ext_resource type="StyleBox" path="res://resources/theme/menu/button_pressed.tres" id="menu_button_pressed"]
+[ext_resource type="StyleBox" path="res://resources/theme/menu/primary.tres" id="menu_primary"]
+[ext_resource type="StyleBox" path="res://resources/theme/menu/primary_hover.tres" id="menu_primary_hover"]
+[ext_resource type="StyleBox" path="res://resources/theme/menu/primary_pressed.tres" id="menu_primary_pressed"]
+[ext_resource type="StyleBox" path="res://resources/theme/menu/quiet_normal.tres" id="menu_quiet_normal"]
+[ext_resource type="StyleBox" path="res://resources/theme/menu/quiet_hover.tres" id="menu_quiet_hover"]
+[ext_resource type="StyleBox" path="res://resources/theme/menu/quiet_pressed.tres" id="menu_quiet_pressed"]
+[ext_resource type="Texture2D" path="res://art/ui/menu/check_on.png" id="menu_check_on"]
+[ext_resource type="Texture2D" path="res://art/ui/menu/check_off.png" id="menu_check_off"]
+[ext_resource type="Texture2D" path="res://art/ui/menu/arrow_down.png" id="menu_arrow_down"]
+[ext_resource type="StyleBox" path="res://resources/theme/menu/dropdown_normal.tres" id="menu_dropdown_normal"]
+[ext_resource type="StyleBox" path="res://resources/theme/menu/dropdown_hover.tres" id="menu_dropdown_hover"]
+[ext_resource type="StyleBox" path="res://resources/theme/menu/dropdown_pressed.tres" id="menu_dropdown_pressed"]
+[ext_resource type="StyleBox" path="res://resources/theme/menu/dropdown_disabled.tres" id="menu_dropdown_disabled"]
+[ext_resource type="StyleBox" path="res://resources/theme/menu/field.tres" id="menu_field"]
+[ext_resource type="StyleBox" path="res://resources/theme/menu/field_focus.tres" id="menu_field_focus"]
+[ext_resource type="StyleBox" path="res://resources/theme/menu/field_read_only.tres" id="menu_field_read_only"]
+[ext_resource type="StyleBox" path="res://resources/theme/menu/popup.tres" id="menu_popup"]
+[ext_resource type="StyleBox" path="res://resources/theme/menu/popup_hover.tres" id="menu_popup_hover"]
+[ext_resource type="Texture2D" path="res://art/ui/menu/grabber.png" id="menu_grabber"]
+[ext_resource type="Texture2D" path="res://art/ui/menu/grabber_hover.png" id="menu_grabber_hover"]
+[ext_resource type="StyleBox" path="res://resources/theme/menu/slider_track.tres" id="menu_slider_track"]
+[ext_resource type="StyleBox" path="res://resources/theme/menu/slider_fill.tres" id="menu_slider_fill"]
+[ext_resource type="StyleBox" path="res://resources/theme/menu/scroll_track.tres" id="menu_scroll_track"]
+[ext_resource type="StyleBox" path="res://resources/theme/menu/scroll_grabber.tres" id="menu_scroll_grabber"]
+[ext_resource type="StyleBox" path="res://resources/theme/menu/scroll_grabber_hover.tres" id="menu_scroll_grabber_hover"]
+[ext_resource type="StyleBox" path="res://resources/theme/menu/bar_background.tres" id="menu_bar_background"]
+[ext_resource type="StyleBox" path="res://resources/theme/menu/bar_fill.tres" id="menu_bar_fill"]
+[ext_resource type="StyleBox" path="res://resources/theme/menu/separator_v.tres" id="menu_separator_v"]
+[ext_resource type="StyleBox" path="res://resources/theme/menu/separator_h.tres" id="menu_separator_h"]
+[ext_resource type="StyleBox" path="res://resources/theme/menu/window.tres" id="menu_window"]
 
+[ext_resource type="StyleBox" path="res://resources/theme/menu/tile.tres" id="menu_tile"]
+[ext_resource type="StyleBox" path="res://resources/theme/menu/tile_hover.tres" id="menu_tile_hover"]
+[ext_resource type="StyleBox" path="res://resources/theme/menu/tile_pressed.tres" id="menu_tile_pressed"]
+[ext_resource type="StyleBox" path="res://resources/theme/menu/danger.tres" id="menu_danger"]
+[ext_resource type="StyleBox" path="res://resources/theme/menu/danger_hover.tres" id="menu_danger_hover"]
+[ext_resource type="StyleBox" path="res://resources/theme/menu/danger_pressed.tres" id="menu_danger_pressed"]
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_q5aqc"]
 texture = ExtResource("10_r42uk")
 modulate_color = Color(0.392157, 0.392157, 0.392157, 1)
@@ -73,14 +110,6 @@ content_margin_top = 2.0
 content_margin_right = 2.0
 content_margin_bottom = 2.0
 texture = ExtResource("7_7y0mp")
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_r2ior"]
-atlas = ExtResource("7_0ykvr")
-region = Rect2(32, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_1tbsw"]
-atlas = ExtResource("7_0ykvr")
-region = Rect2(0, 0, 32, 32)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_axp0f"]
 
@@ -188,7 +217,7 @@ modulate_color = Color(0.784314, 0.784314, 0.784314, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sxyqq"]
 content_margin_left = 8.0
 content_margin_right = 8.0
-bg_color = Color(0, 0, 0, 1)
+bg_color = Color(0.066667, 0.090196, 0.133333, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7t6hr"]
 texture = ExtResource("10_r42uk")
@@ -426,18 +455,47 @@ BuffGroupButton/styles/disabled = SubResource("StyleBoxTexture_nrl13")
 BuffGroupButton/styles/hover = SubResource("StyleBoxTexture_brhe4")
 BuffGroupButton/styles/normal = SubResource("StyleBoxTexture_d8adj")
 BuffGroupButton/styles/pressed = SubResource("StyleBoxTexture_bjyac")
+Button/colors/font_color = Color(0.902, 0.882, 0.839, 1)
+Button/colors/font_disabled_color = Color(0.5, 0.51, 0.55, 1)
+Button/colors/font_hover_color = Color(1, 0.93, 0.74, 1)
+Button/colors/font_pressed_color = Color(0.9, 0.8, 0.58, 1)
 Button/font_sizes/font_size = 24
 Button/styles/disabled = ExtResource("7_mn43h")
 Button/styles/hover = ExtResource("8_pql3q")
 Button/styles/normal = ExtResource("9_xj4hs")
-Button/styles/pressed = ExtResource("8_pql3q")
+Button/styles/pressed = ExtResource("menu_button_pressed")
+ButtonDanger/base_type = &"Button"
+ButtonDanger/colors/font_color = Color(0.898, 0.541, 0.482, 1)
+ButtonDanger/colors/font_hover_color = Color(1, 0.72, 0.66, 1)
+ButtonDanger/colors/font_pressed_color = Color(0.85, 0.5, 0.45, 1)
+ButtonDanger/styles/hover = ExtResource("menu_danger_hover")
+ButtonDanger/styles/normal = ExtResource("menu_danger")
+ButtonDanger/styles/pressed = ExtResource("menu_danger_pressed")
 ButtonLarge/base_type = &"Button"
 ButtonLarge/font_sizes/font_size = 50
+ButtonPrimary/base_type = &"Button"
+ButtonPrimary/colors/font_color = Color(1, 0.95, 0.82, 1)
+ButtonPrimary/colors/font_hover_color = Color(1, 1, 0.94, 1)
+ButtonPrimary/colors/font_pressed_color = Color(1, 0.88, 0.62, 1)
+ButtonPrimary/styles/hover = ExtResource("menu_primary_hover")
+ButtonPrimary/styles/normal = ExtResource("menu_primary")
+ButtonPrimary/styles/pressed = ExtResource("menu_primary_pressed")
+ButtonQuiet/base_type = &"Button"
+ButtonQuiet/colors/font_color = Color(0.8, 0.8, 0.8, 1)
+ButtonQuiet/colors/font_hover_color = Color(0.91, 0.765, 0.416, 1)
+ButtonQuiet/styles/disabled = ExtResource("menu_quiet_normal")
+ButtonQuiet/styles/hover = ExtResource("menu_quiet_hover")
+ButtonQuiet/styles/normal = ExtResource("menu_quiet_normal")
+ButtonQuiet/styles/pressed = ExtResource("menu_quiet_pressed")
 CenterPanel/base_type = &"PanelContainer"
 CenterPanel/styles/panel = ExtResource("2_4l726")
+CheckBox/colors/font_color = Color(0.902, 0.882, 0.839, 1)
+CheckBox/colors/font_hover_color = Color(1, 0.93, 0.74, 1)
+CheckBox/colors/font_hover_pressed_color = Color(1, 0.93, 0.74, 1)
+CheckBox/colors/font_pressed_color = Color(0.902, 0.882, 0.839, 1)
 CheckBox/constants/h_separation = 10
-CheckBox/icons/checked = SubResource("AtlasTexture_r2ior")
-CheckBox/icons/unchecked = SubResource("AtlasTexture_1tbsw")
+CheckBox/icons/checked = ExtResource("menu_check_on")
+CheckBox/icons/unchecked = ExtResource("menu_check_off")
 CheckBox/styles/disabled = SubResource("StyleBoxEmpty_axp0f")
 CheckBox/styles/focus = SubResource("StyleBoxEmpty_v3ojd")
 CheckBox/styles/hover = SubResource("StyleBoxEmpty_n2dwr")
@@ -482,13 +540,24 @@ FilterButton/styles/focus = SubResource("StyleBoxEmpty_3rl6t")
 FilterButton/styles/hover = SubResource("StyleBoxEmpty_5u1yn")
 FilterButton/styles/normal = SubResource("StyleBoxEmpty_e1jfq")
 FilterButton/styles/pressed = SubResource("StyleBoxEmpty_atyef")
+HScrollBar/styles/grabber = ExtResource("menu_scroll_grabber")
+HScrollBar/styles/grabber_highlight = ExtResource("menu_scroll_grabber_hover")
+HScrollBar/styles/grabber_pressed = ExtResource("menu_scroll_grabber_hover")
+HScrollBar/styles/scroll = ExtResource("menu_scroll_track")
+HSeparator/styles/separator = ExtResource("menu_separator_h")
+HSlider/icons/grabber = ExtResource("menu_grabber")
+HSlider/icons/grabber_disabled = ExtResource("menu_grabber")
+HSlider/icons/grabber_highlight = ExtResource("menu_grabber_hover")
+HSlider/styles/grabber_area = ExtResource("menu_slider_fill")
+HSlider/styles/grabber_area_highlight = ExtResource("menu_slider_fill")
+HSlider/styles/slider = ExtResource("menu_slider_track")
 InfoContainer/base_type = &"PanelContainer"
 InfoContainer/styles/panel = SubResource("StyleBoxFlat_2t7ys")
 Label/font_sizes/font_size = 24
 LabelLarge/base_type = &"Label"
 LabelLarge/font_sizes/font_size = 36
 LabelSectionTitle/base_type = &"Label"
-LabelSectionTitle/colors/font_color = Color(0.945098, 0.945098, 0, 1)
+LabelSectionTitle/colors/font_color = Color(0.909804, 0.764706, 0.415686, 1)
 LabelSectionTitle/font_sizes/font_size = 26
 LabelSectionTitle/styles/normal = SubResource("StyleBoxFlat_sxyqq")
 LabelSmall/base_type = &"Label"
@@ -500,12 +569,39 @@ LargeCircleButton/styles/disabled = SubResource("StyleBoxTexture_7t6hr")
 LargeCircleButton/styles/hover = SubResource("StyleBoxTexture_q1dmk")
 LargeCircleButton/styles/normal = SubResource("StyleBoxTexture_e3c08")
 LargeCircleButton/styles/pressed = SubResource("StyleBoxTexture_htago")
+LineEdit/colors/caret_color = Color(0.91, 0.765, 0.416, 1)
+LineEdit/colors/font_color = Color(0.902, 0.882, 0.839, 1)
+LineEdit/styles/focus = ExtResource("menu_field_focus")
+LineEdit/styles/normal = ExtResource("menu_field")
+LineEdit/styles/read_only = ExtResource("menu_field_read_only")
 MainPanelContainer/base_type = &"PanelContainer"
 MainPanelContainer/styles/panel = ExtResource("1_7apqd")
 MenuButton/styles/disabled = SubResource("StyleBoxTexture_6lvfq")
 MenuButton/styles/hover = SubResource("StyleBoxTexture_raa15")
 MenuButton/styles/normal = SubResource("StyleBoxTexture_v0wbc")
 MenuButton/styles/pressed = SubResource("StyleBoxTexture_uye1s")
+MenuHeading/base_type = &"Label"
+MenuHeading/colors/font_color = Color(0.91, 0.765, 0.416, 1)
+MenuHeading/font_sizes/font_size = 30
+MenuMuted/base_type = &"Label"
+MenuMuted/colors/font_color = Color(0.663, 0.69, 0.745, 1)
+MenuMuted/font_sizes/font_size = 24
+MenuText/base_type = &"Label"
+MenuText/colors/font_color = Color(0.902, 0.882, 0.839, 1)
+MenuText/font_sizes/font_size = 26
+MenuTitle/base_type = &"Label"
+MenuTitle/colors/font_color = Color(0.91, 0.765, 0.416, 1)
+MenuTitle/colors/font_shadow_color = Color(0, 0, 0, 0.7)
+MenuTitle/constants/shadow_offset_x = 0
+MenuTitle/constants/shadow_offset_y = 3
+MenuTitle/constants/shadow_outline_size = 4
+MenuTitle/font_sizes/font_size = 48
+MenuWindow/base_type = &"PanelContainer"
+MenuWindow/styles/panel = ExtResource("menu_window")
+MenuTile/base_type = &"Button"
+MenuTile/styles/hover = ExtResource("menu_tile_hover")
+MenuTile/styles/normal = ExtResource("menu_tile")
+MenuTile/styles/pressed = ExtResource("menu_tile_pressed")
 MessageLabel/base_type = &"RichTextLabel"
 MessageLabel/colors/default_color = Color(1, 1, 1, 1)
 MessageLabel/colors/font_shadow_color = Color(0, 0, 0, 1)
@@ -515,6 +611,13 @@ MessageLabel/font_sizes/bold_italics_font_size = 32
 MessageLabel/font_sizes/italics_font_size = 32
 MessageLabel/font_sizes/mono_font_size = 32
 MessageLabel/font_sizes/normal_font_size = 32
+OptionButton/constants/arrow_margin = 14
+OptionButton/font_sizes/font_size = 26
+OptionButton/icons/arrow = ExtResource("menu_arrow_down")
+OptionButton/styles/disabled = ExtResource("menu_dropdown_disabled")
+OptionButton/styles/hover = ExtResource("menu_dropdown_hover")
+OptionButton/styles/normal = ExtResource("menu_dropdown_normal")
+OptionButton/styles/pressed = ExtResource("menu_dropdown_pressed")
 Panel/styles/panel = ExtResource("4_enpnq")
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_vfmo2")
 PassiveAbilityButton/base_type = &"Button"
@@ -523,16 +626,25 @@ PassiveAbilityButton/styles/focus = ExtResource("14_bh3ro")
 PassiveAbilityButton/styles/hover = ExtResource("14_bh3ro")
 PassiveAbilityButton/styles/normal = ExtResource("14_bh3ro")
 PassiveAbilityButton/styles/pressed = ExtResource("14_bh3ro")
+PopupMenu/colors/font_hover_color = Color(1, 0.93, 0.74, 1)
+PopupMenu/constants/item_end_padding = 20
+PopupMenu/constants/item_start_padding = 12
+PopupMenu/constants/v_separation = 14
+PopupMenu/font_sizes/font_size = 26
+PopupMenu/styles/hover = ExtResource("menu_popup_hover")
+PopupMenu/styles/panel = ExtResource("menu_popup")
+ProgressBar/styles/background = ExtResource("menu_bar_background")
+ProgressBar/styles/fill = ExtResource("menu_bar_fill")
 RareRarityPanelContainer/base_type = &"PanelContainer"
 RareRarityPanelContainer/styles/panel = ExtResource("6_unpbn")
 ResourceTab/base_type = &"Panel"
 ResourceTab/styles/panel = SubResource("8")
-RichTextLabel/fonts/bold_font = ExtResource("font_bold")
 RichTextLabel/font_sizes/bold_font_size = 24
 RichTextLabel/font_sizes/bold_italics_font_size = 24
 RichTextLabel/font_sizes/italics_font_size = 24
 RichTextLabel/font_sizes/mono_font_size = 24
 RichTextLabel/font_sizes/normal_font_size = 24
+RichTextLabel/fonts/bold_font = ExtResource("font_bold")
 RightSidePanel/base_type = &"PanelContainer"
 SidePanel/base_type = &"PanelContainer"
 SidePanel/styles/panel = ExtResource("5_uofvg")
@@ -542,7 +654,7 @@ SmallButton/colors/icon_disabled_color = Color(1, 1, 1, 1)
 SmallButton/styles/disabled = ExtResource("7_mn43h")
 SmallButton/styles/hover = ExtResource("8_pql3q")
 SmallButton/styles/normal = ExtResource("9_xj4hs")
-SmallButton/styles/pressed = ExtResource("8_pql3q")
+SmallButton/styles/pressed = ExtResource("menu_button_pressed")
 TabContainer/constants/side_margin = 40
 TabContainer/styles/panel = ExtResource("1_7apqd")
 TabContainer/styles/tab_disabled = SubResource("StyleBoxTexture_4b6ct")
@@ -605,3 +717,8 @@ UnitButtonBright/styles/disabled = ExtResource("1_xn0v5")
 UnitButtonBright/styles/hover = ExtResource("1_xn0v5")
 UnitButtonBright/styles/normal = ExtResource("1_xn0v5")
 UnitButtonBright/styles/pressed = ExtResource("1_xn0v5")
+VScrollBar/styles/grabber = ExtResource("menu_scroll_grabber")
+VScrollBar/styles/grabber_highlight = ExtResource("menu_scroll_grabber_hover")
+VScrollBar/styles/grabber_pressed = ExtResource("menu_scroll_grabber_hover")
+VScrollBar/styles/scroll = ExtResource("menu_scroll_track")
+VSeparator/styles/separator = ExtResource("menu_separator_v")

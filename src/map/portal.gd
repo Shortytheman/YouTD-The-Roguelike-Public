@@ -59,6 +59,14 @@ func _ready():
 	_vortex.scale = Vector2.ONE * _size * 0.78 / vortex_texture.get_width()
 	flat.add_child(_vortex)
 
+#	The ring is made of stones lying on the ground
+	var shadow: Sprite2D = Sprite2D.new()
+	shadow.texture = ring_texture
+	shadow.modulate = Color(0, 0, 0, 0.5)
+	shadow.scale = Vector2.ONE * _size * 1.02 / ring_texture.get_width()
+	shadow.position = Vector2(0, _size * 0.022)
+	flat.add_child(shadow)
+
 	var ring: Sprite2D = Sprite2D.new()
 	ring.texture = ring_texture
 	ring.scale = Vector2.ONE * _size / ring_texture.get_width()

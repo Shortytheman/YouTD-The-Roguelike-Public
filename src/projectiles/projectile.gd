@@ -68,6 +68,8 @@ var _physics_enabled: bool = true
 var _periodic_timer: ManualTimer = null
 var _spawn_time: float
 var _visual_path: String
+# The height at which the visual is now
+var _visual_z: float = INF
 var _use_lightning_visual: bool
 var _explosion_art: String
 
@@ -120,9 +122,12 @@ func update(delta: float):
 
 
 func set_position_wc3(value: Vector3):
-	super(value)
+	_position_wc3 = value
+	position = Vector2(value.x * Constants.WC3_DISTANCE_TO_PIXELS, value.y / 2 * Constants.WC3_DISTANCE_TO_PIXELS)
 
-	_visual_node.position.y = -value.z
+	if value.z != _visual_z:
+		_visual_z = value.z
+		_visual_node.position.y = -value.z
 
 
 func avert_destruction():
@@ -255,32 +260,34 @@ func _update_normal(delta: float):
 	if _is_homing:
 		_turn_towards_target(delta)
 		
+#	NOTE: the code below doesn't use the setters and moves the
+#	projectile only once, because it runs for hundreds of
+#	projectiles on every tick
 # 	Apply rotation
-	var new_direction: float = _direction + _rotation
-	set_direction(new_direction)
+	if _rotation != 0 || absf(_direction) > 180:
+		set_direction(_direction + _rotation)
 
 # 	Apply acceleration
-	var new_speed: float = _speed + _acceleration * delta
-	set_speed(new_speed)
+	if _acceleration != 0:
+		set_speed(_speed + _acceleration * delta)
 
 #	Move forward, based on current direction
 	var move_vector: Vector2 = (Vector2(1, 0) * _speed * delta).rotated(deg_to_rad(_direction))
-	var new_position_2d: Vector2 = get_position_wc3_2d() + move_vector
-	set_position_wc3_2d(new_position_2d)
-	
+	var new_position_2d: Vector2 = Vector2(_position_wc3.x, _position_wc3.y) + move_vector
+	var new_position: Vector3 = Vector3(new_position_2d.x, new_position_2d.y, _position_wc3.z)
+
 #	Change z coordinate
 #	NOTE: derive speed for changing z from angle of travel
 #	vector. This way, target z will be reached roughly at
 #	the same time as target x and y.
-	var current_position: Vector3 = get_position_wc3()
-	var target_pos_is_defined: bool = _target_pos != Vector3.INF
-	var should_update_z_to_match_target_z: bool = target_pos_is_defined && !_ignore_target_z
+	var should_update_z_to_match_target_z: bool = !_ignore_target_z && _target_pos != Vector3.INF
 
 	if _physics_enabled:
 		_physics_z_speed = clampf(_physics_z_speed - _gravity, -Constants.PROJECTILE_SPEED_MAX, Constants.PROJECTILE_SPEED_MAX)
 
-		var new_z: float = clampf(get_z() + _physics_z_speed, 0, 10000)
-		set_z(new_z)
+		var new_z: float = clampf(_position_wc3.z + _physics_z_speed, 0, 10000)
+		new_position.z = new_z
+		set_position_wc3(new_position)
 
 		var reached_ground: bool = new_z == 0
 
@@ -292,12 +299,14 @@ func _update_normal(delta: float):
 
 			return
 	elif should_update_z_to_match_target_z:
-		var travel_vector: Vector3 = _target_pos - current_position
+		var travel_vector: Vector3 = _target_pos - new_position
 		var travel_vector_flat: Vector3 = Vector3(travel_vector.x, travel_vector.y, 0)
 		var travel_angle_z: float = travel_vector.angle_to(travel_vector_flat)
 		var z_speed: float = get_speed() * sin(travel_angle_z)
-		var new_z: float = move_toward(get_z(), _target_pos.z, z_speed * delta)
-		set_z(new_z)
+		new_position.z = move_toward(_position_wc3.z, _target_pos.z, z_speed * delta)
+		set_position_wc3(new_position)
+	else:
+		set_position_wc3(new_position)
 
 	if _is_homing:
 #		NOTE: contact distance prevents projectiles from
@@ -405,6 +414,10 @@ func _update_interpolated(delta: float):
 
 # Returns true if projectile expired because of a collision
 func _collide_with_units() -> bool:
+#	Most projectiles don't collide with anything
+	if _collision_target_type == null:
+		return false
+
 	var units_in_range: Array[Unit] = Utils.get_units_in_range(_caster, _collision_target_type, get_position_wc3_2d(), _collision_radius)
 
 # 	Remove units that have already collided. This way, we

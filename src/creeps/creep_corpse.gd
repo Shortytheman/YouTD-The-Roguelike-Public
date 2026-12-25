@@ -22,11 +22,15 @@ class_name CreepCorpse extends Unit
 
 const DURATION: float = 10
 const RANDOM_OFFSET: float = 5
+# A creep lying down is wider than one standing
+const SHADOW_WIDTH_RATIO: float = 1.7
+const SHADOW_ALPHA: float = 0.6
 
 var _creep_uid: int = 0
 var _creep_unit_scale: float = 1.0
 # How high an air creep was when it died, 0 for ground creeps
 var _fall_height: float = 0.0
+var _shadow_width: float = 0.0
 
 # An air creep falls during these frames of its death animation
 const FALL_START_FRAME: float = 1.0
@@ -84,6 +88,14 @@ func _ready():
 	fade_tween.tween_property(_sprite, "modulate",
 		Color(_sprite.modulate.r, _sprite.modulate.g, _sprite.modulate.b, 0),
 		0.2 * DURATION).set_delay(0.8 * DURATION).set_trans(Tween.TRANS_LINEAR)
+
+	var shadow: Sprite2D = Creep.make_shadow(_shadow_width)
+	shadow.modulate.a = SHADOW_ALPHA
+	add_child(shadow)
+	move_child(shadow, 0)
+	var shadow_tween: Tween = create_tween()
+	shadow_tween.set_speed_scale(game_speed)
+	shadow_tween.tween_property(shadow, "modulate:a", 0.0, 0.2 * DURATION).set_delay(0.8 * DURATION)
 
 
 #########################
@@ -147,6 +159,7 @@ static func make(creep: Creep, sprite: AnimatedSprite2D, death_animation: String
 	corpse._setup_sprite(sprite, death_animation)
 	corpse._creep_uid = creep.get_uid()
 	corpse._creep_unit_scale = creep.get_unit_scale()
+	corpse._shadow_width = creep.get_shadow_width() * SHADOW_WIDTH_RATIO
 	if creep.get_size() == CreepSize.enm.AIR:
 		corpse._fall_height = creep.get_z()
 

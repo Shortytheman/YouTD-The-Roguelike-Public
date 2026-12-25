@@ -1,8 +1,9 @@
-[gd_scene load_steps=21 format=3 uid="uid://d12sm4nc5wwqt"]
+[gd_scene load_steps=22 format=3 uid="uid://d12sm4nc5wwqt"]
 
 [ext_resource type="Script" path="res://src/ui/title_screen/title_screen.gd" id="1_dx8oa"]
 [ext_resource type="Texture2D" path="res://art/title/title_background.png" id="title_background"]
-[ext_resource type="Texture2D" path="res://art/title/title_logo_keyed.png" id="title_logo"]
+[ext_resource type="Script" path="res://src/ui/title_screen/main_menu.gd" id="main_menu"]
+[ext_resource type="Script" path="res://src/ui/title_screen/title_background.gd" id="background_script"]
 [ext_resource type="PackedScene" uid="uid://cusqgcgg37fj7" path="res://src/ui/title_screen/lan_match/setup_lan_game.tscn" id="2_2qgi3"]
 [ext_resource type="Theme" uid="uid://bql5sxaowafw3" path="res://resources/theme/wc3_theme.tres" id="2_ec3wj"]
 [ext_resource type="PackedScene" uid="uid://bx0xth6bthpon" path="res://src/ui/game_menu/credits_menu.tscn" id="4_rdxi7"]
@@ -19,16 +20,14 @@
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vbfm6"]
 
-[node name="TitleScreen" type="Node" node_paths=PackedStringArray("_tab_container", "_configure_singleplayer_menu", "_spacer_before_quit_button", "_quit_button", "_notification_panel", "_progress_title", "_progress_stats", "_title_logo")]
+[node name="TitleScreen" type="Node" node_paths=PackedStringArray("_tab_container", "_configure_singleplayer_menu", "_notification_panel", "_main_menu", "_background", "_dim")]
 script = ExtResource("1_dx8oa")
-_title_logo = NodePath("UI/TitleLogo")
 _tab_container = NodePath("UI/TabContainer")
 _configure_singleplayer_menu = NodePath("UI/TabContainer/ConfigureSingleplayerMenu")
-_spacer_before_quit_button = NodePath("UI/TabContainer/MainTab/Columns/Play/Spacer")
-_quit_button = NodePath("UI/TabContainer/MainTab/Columns/Play/QuitButton")
-_progress_title = NodePath("UI/TabContainer/MainTab/Columns/Progress/ProfileName")
-_progress_stats = NodePath("UI/TabContainer/MainTab/Columns/Progress/Stats")
 _notification_panel = NodePath("UI/MarginContainer2/NotificationPanel")
+_main_menu = NodePath("UI/MainMenu")
+_background = NodePath("UI/Background")
+_dim = NodePath("UI/BackgroundDim")
 
 [node name="SetupLanGame" parent="." node_paths=PackedStringArray("_title_screen", "_lan_connect_menu", "_lan_lobby_menu") instance=ExtResource("2_2qgi3")]
 _title_screen = NodePath("..")
@@ -55,6 +54,7 @@ mouse_filter = 2
 texture = ExtResource("title_background")
 expand_mode = 1
 stretch_mode = 6
+script = ExtResource("background_script")
 
 [node name="BackgroundDim" type="ColorRect" parent="UI"]
 layout_mode = 1
@@ -64,22 +64,17 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0, 0, 0, 0.3)
+color = Color(0.02, 0.031, 0.059, 1)
 
-[node name="TitleLogo" type="TextureRect" parent="UI"]
+[node name="MainMenu" type="Control" parent="UI"]
 layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -290.0
-offset_top = 8.0
-offset_right = 290.0
-offset_bottom = 338.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
-texture = ExtResource("title_logo")
-expand_mode = 1
-stretch_mode = 5
+script = ExtResource("main_menu")
 
 [node name="TabContainer" type="TabContainer" parent="UI"]
 layout_mode = 1
@@ -88,140 +83,16 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -202.0
-offset_top = -150.0
-offset_right = 202.0
-offset_bottom = 270.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_vbfm6")
 current_tab = 0
 tabs_visible = false
 
-[node name="MainTab" type="PanelContainer" parent="UI/TabContainer"]
+[node name="MainTab" type="Control" parent="UI/TabContainer"]
 layout_mode = 2
-theme = ExtResource("2_ec3wj")
-theme_type_variation = &"MainPanelContainer"
+mouse_filter = 2
 metadata/_tab_index = 0
-
-[node name="Columns" type="HBoxContainer" parent="UI/TabContainer/MainTab"]
-layout_mode = 2
-theme_override_constants/separation = 28
-
-[node name="Play" type="VBoxContainer" parent="UI/TabContainer/MainTab/Columns"]
-custom_minimum_size = Vector2(340, 0)
-layout_mode = 2
-theme_override_constants/separation = 8
-
-[node name="PlayTitle" type="Label" parent="UI/TabContainer/MainTab/Columns/Play"]
-layout_mode = 2
-theme_type_variation = &"LabelLarge"
-theme_override_colors/font_color = Color(1, 0.84, 0, 1)
-text = "Play"
-horizontal_alignment = 1
-
-[node name="SingleplayerButton" type="Button" parent="UI/TabContainer/MainTab/Columns/Play"]
-layout_mode = 2
-focus_mode = 0
-theme_type_variation = &"ButtonLarge"
-text = "SINGLEPLAYER_BUTTON"
-
-[node name="MultiplayerButton" type="Button" parent="UI/TabContainer/MainTab/Columns/Play"]
-layout_mode = 2
-focus_mode = 0
-theme_type_variation = &"ButtonLarge"
-text = "MULTIPLAYER_BUTTON"
-
-[node name="PlaySpacer" type="Control" parent="UI/TabContainer/MainTab/Columns/Play"]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="SettingsButton" type="Button" parent="UI/TabContainer/MainTab/Columns/Play"]
-layout_mode = 2
-focus_mode = 0
-theme_override_font_sizes/font_size = 32
-text = "SETTINGS_BUTTON"
-
-[node name="CreditsButton" type="Button" parent="UI/TabContainer/MainTab/Columns/Play"]
-layout_mode = 2
-focus_mode = 0
-theme_override_font_sizes/font_size = 32
-text = "CREDITS_BUTTON"
-
-[node name="Spacer" type="Control" parent="UI/TabContainer/MainTab/Columns/Play"]
-custom_minimum_size = Vector2(0, 12)
-layout_mode = 2
-
-[node name="QuitButton" type="Button" parent="UI/TabContainer/MainTab/Columns/Play"]
-layout_mode = 2
-focus_mode = 0
-theme_override_font_sizes/font_size = 32
-text = "QUIT_BUTTON"
-
-[node name="Divider" type="VSeparator" parent="UI/TabContainer/MainTab/Columns"]
-layout_mode = 2
-
-[node name="Progress" type="VBoxContainer" parent="UI/TabContainer/MainTab/Columns"]
-custom_minimum_size = Vector2(420, 0)
-layout_mode = 2
-theme_override_constants/separation = 8
-
-[node name="ProfileName" type="Label" parent="UI/TabContainer/MainTab/Columns/Progress"]
-layout_mode = 2
-theme_type_variation = &"LabelLarge"
-theme_override_colors/font_color = Color(1, 0.84, 0, 1)
-text = "Profile"
-horizontal_alignment = 1
-
-[node name="Stats" type="GridContainer" parent="UI/TabContainer/MainTab/Columns/Progress"]
-layout_mode = 2
-theme_override_constants/h_separation = 20
-theme_override_constants/v_separation = 4
-columns = 2
-
-[node name="ProgressSpacer" type="Control" parent="UI/TabContainer/MainTab/Columns/Progress"]
-custom_minimum_size = Vector2(0, 8)
-layout_mode = 2
-
-[node name="Buttons" type="GridContainer" parent="UI/TabContainer/MainTab/Columns/Progress"]
-layout_mode = 2
-theme_override_constants/h_separation = 8
-theme_override_constants/v_separation = 8
-columns = 2
-
-[node name="WorkersButton" type="Button" parent="UI/TabContainer/MainTab/Columns/Progress/Buttons"]
-layout_mode = 2
-focus_mode = 0
-theme_override_font_sizes/font_size = 30
-size_flags_horizontal = 3
-text = "Workers"
-
-[node name="ParagonButton" type="Button" parent="UI/TabContainer/MainTab/Columns/Progress/Buttons"]
-layout_mode = 2
-focus_mode = 0
-theme_override_font_sizes/font_size = 30
-size_flags_horizontal = 3
-text = "Paragon"
-
-[node name="ScoreboardButton" type="Button" parent="UI/TabContainer/MainTab/Columns/Progress/Buttons"]
-layout_mode = 2
-focus_mode = 0
-theme_override_font_sizes/font_size = 30
-size_flags_horizontal = 3
-text = "Scoreboard"
-
-[node name="EncyclopediaButton" type="Button" parent="UI/TabContainer/MainTab/Columns/Progress/Buttons"]
-layout_mode = 2
-focus_mode = 0
-theme_override_font_sizes/font_size = 30
-size_flags_horizontal = 3
-text = "ENCYCLOPEDIA_BUTTON"
-
-[node name="ProfileButton" type="Button" parent="UI/TabContainer/MainTab/Columns/Progress"]
-layout_mode = 2
-focus_mode = 0
-theme_override_font_sizes/font_size = 30
-text = "Profile"
 
 [node name="ConfigureSingleplayerMenu" parent="UI/TabContainer" instance=ExtResource("6_nj3u5")]
 visible = false
@@ -272,41 +143,25 @@ layout_mode = 2
 
 [node name="MarginContainer2" type="MarginContainer" parent="UI"]
 layout_mode = 1
-anchors_preset = 3
+anchors_preset = 1
 anchor_left = 1.0
-anchor_top = 1.0
 anchor_right = 1.0
-anchor_bottom = 1.0
 offset_left = -40.0
-offset_top = -40.0
+offset_bottom = 40.0
 grow_horizontal = 0
-grow_vertical = 0
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 20
+mouse_filter = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 48
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 48
 
 [node name="NotificationPanel" parent="UI/MarginContainer2" instance=ExtResource("17_whg35")]
 visible = false
 layout_mode = 2
 
-[node name="PanelContainer" type="PanelContainer" parent="UI"]
-layout_mode = 0
-offset_right = 4.0
-offset_bottom = 4.0
-
-[connection signal="pressed" from="UI/TabContainer/MainTab/Columns/Play/SingleplayerButton" to="." method="_on_singleplayer_button_pressed"]
-[connection signal="pressed" from="UI/TabContainer/MainTab/Columns/Progress/Buttons/WorkersButton" to="." method="_on_workers_button_pressed"]
 [connection signal="close_pressed" from="UI/TabContainer/WorkersMenu" to="." method="_on_generic_tab_cancel_pressed"]
-[connection signal="pressed" from="UI/TabContainer/MainTab/Columns/Progress/Buttons/ParagonButton" to="." method="_on_paragon_button_pressed"]
 [connection signal="close_pressed" from="UI/TabContainer/ParagonMenu" to="." method="_on_generic_tab_cancel_pressed"]
-[connection signal="pressed" from="UI/TabContainer/MainTab/Columns/Progress/Buttons/ScoreboardButton" to="." method="_on_scoreboard_button_pressed"]
 [connection signal="close_pressed" from="UI/TabContainer/ScoreboardMenu" to="." method="_on_generic_tab_cancel_pressed"]
-[connection signal="pressed" from="UI/TabContainer/MainTab/Columns/Progress/ProfileButton" to="." method="_on_profile_button_pressed"]
-[connection signal="pressed" from="UI/TabContainer/MainTab/Columns/Progress/Buttons/EncyclopediaButton" to="." method="_on_encyclopedia_button_pressed"]
-[connection signal="pressed" from="UI/TabContainer/MainTab/Columns/Play/SettingsButton" to="." method="_on_settings_button_pressed"]
-[connection signal="pressed" from="UI/TabContainer/MainTab/Columns/Play/CreditsButton" to="." method="_on_credits_button_pressed"]
-[connection signal="pressed" from="UI/TabContainer/MainTab/Columns/Play/QuitButton" to="." method="_on_quit_button_pressed"]
 [connection signal="cancel_pressed" from="UI/TabContainer/ConfigureSingleplayerMenu" to="." method="_on_generic_tab_cancel_pressed"]
 [connection signal="start_button_pressed" from="UI/TabContainer/ConfigureSingleplayerMenu" to="." method="_on_configure_singleplayer_menu_start_button_pressed"]
 [connection signal="cancel_pressed" from="UI/TabContainer/LanConnectMenu" to="." method="_on_generic_tab_cancel_pressed"]
@@ -316,7 +171,6 @@ offset_bottom = 4.0
 [connection signal="back_pressed" from="UI/TabContainer/LanLobbyMenu" to="SetupLanGame" method="_on_lan_lobby_menu_back_pressed"]
 [connection signal="start_pressed" from="UI/TabContainer/LanLobbyMenu" to="SetupLanGame" method="_on_lan_lobby_menu_start_pressed"]
 [connection signal="close_pressed" from="UI/TabContainer/ProfileMenu" to="." method="_on_profile_menu_close_pressed"]
-[connection signal="pressed" from="UI/TabContainer/MainTab/Columns/Play/MultiplayerButton" to="." method="_on_multiplayer_button_pressed"]
 [connection signal="close_pressed" from="UI/TabContainer/EncyclopediaMenu" to="." method="_on_encyclopedia_menu_close_pressed"]
 [connection signal="cancel_pressed" from="UI/TabContainer/SettingsMenu" to="." method="_on_generic_tab_cancel_pressed"]
 [connection signal="ok_pressed" from="UI/TabContainer/SettingsMenu" to="." method="_on_settings_menu_ok_pressed"]

@@ -30,8 +30,9 @@ func _ready():
 
 func set_position_wc3(value: Vector3):
 	_position_wc3 = value
-	position.x = Utils.to_pixels(_position_wc3.x)
-	position.y = Utils.to_pixels(_position_wc3.y / 2)
+#	NOTE: set once, each change of position is passed on to all
+#	child nodes
+	position = Vector2(value.x * Constants.WC3_DISTANCE_TO_PIXELS, value.y / 2 * Constants.WC3_DISTANCE_TO_PIXELS)
 
 
 func set_position_wc3_2d(value: Vector2):
@@ -161,6 +162,9 @@ func _cleanup():
 # 4.166 * 0.3 = 1.25
 # And we get the desired end result
 func _get_mod_for_size(target: Unit) -> float:
+	if _damage_bonus_to_size_map.is_empty():
+		return 1.0
+
 	if !target is Creep:
 		return 1.0
 

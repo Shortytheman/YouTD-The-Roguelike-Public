@@ -184,6 +184,13 @@ func apply_unit_range_extension(range_original: float, target_type: TargetType) 
 	return range_extended
 
 
+# Rich text without its tags, for plain labels
+func strip_bbcode(string: String) -> String:
+	var regex: RegEx = RegEx.create_from_string("\\[/?[a-zA-Z][^\\]]*\\]")
+
+	return regex.sub(string, "", true)
+
+
 # This function is needed to prevent user inputted strings
 # from being parsed. Should be applied to all strings coming
 # from players: user names, chat messages, etc.
@@ -900,10 +907,10 @@ func get_units_in_range(caster: Unit, type: TargetType, center: Vector2, radius:
 #	NOTE: the distance is checked first because it's the
 #	cheapest check and rules out the most units. This is one of
 #	the most called functions late in a run.
-	for node in node_list:
-		var unit: Unit = node as Unit
-
-		if center.distance_squared_to(unit.get_position_wc3_2d()) > radius_squared:
+#	That's also why it reads the position without the getter.
+	for unit: Unit in node_list:
+		var unit_position: Vector3 = unit._position_wc3
+		if center.distance_squared_to(Vector2(unit_position.x, unit_position.y)) > radius_squared:
 			continue
 
 		if unit.is_queued_for_deletion():
@@ -987,6 +994,32 @@ class AttackTargetSorter:
 			less_than = level_a < level_b
 
 		return less_than
+
+# Returns the creep which sort_creep_list_for_targeting() would
+# put first, without sorting the others
+func get_first_creep_for_targeting(creep_list: Array, position: Vector2) -> Creep:
+	var first: Creep = null
+	var first_level: int = 0
+	var first_distance: float = 0.0
+
+	for creep: Creep in creep_list:
+		var level: int = creep.get_spawn_level()
+		if first != null && level > first_level:
+			continue
+
+		var distance: float = creep.get_position_wc3_2d().distance_to(position)
+		if first != null && level == first_level:
+			var is_tie: bool = absf(distance - first_distance) < 0.01
+			var is_first: bool = creep.get_uid() < first.get_uid() if is_tie else distance < first_distance
+			if !is_first:
+				continue
+
+		first = creep
+		first_level = level
+		first_distance = distance
+
+	return first
+
 
 func sort_creep_list_for_targeting(unit_list: Array, position: Vector2):
 	var sorter: AttackTargetSorter = AttackTargetSorter.new()
@@ -1247,7 +1280,33 @@ func sort_objects_for_multiplayer(object_list: Array):
 	var is_multiplayer: bool = player_mode == PlayerMode.enm.MULTIPLAYER
 
 	if is_multiplayer:
+		_sort_by_uid(object_list)
+
+
+# NOTE: sorts the plain numbers and then looks up the objects,
+# because sort_custom() calls a script function for every
+# comparison. This runs on every tick for all timers, over a
+# thousand late in a run.
+func _sort_by_uid(object_list: Array):
+	if object_list.size() < 2:
+		return
+
+	var uid_list: PackedInt64Array = []
+	var object_map: Dictionary = {}
+	for object in object_list:
+		var uid: int = object.get_uid()
+		uid_list.append(uid)
+		object_map[uid] = object
+
+	var uids_are_unique: bool = object_map.size() == object_list.size()
+	if !uids_are_unique:
 		object_list.sort_custom(func(a, b): return a.get_uid() < b.get_uid())
+
+		return
+
+	uid_list.sort()
+	for i in range(uid_list.size()):
+		object_list[i] = object_map[uid_list[i]]
 
 
 # Converts time in seconds to game ticks

@@ -30,7 +30,7 @@
 				{"name": "cobweb_spider", "size": 80, "place": "wall", "raise": 10, "flat": true, "grey": true},
 				{"name": "web_strands", "size": 60, "place": "wall", "raise": 40, "flat": true, "grey": true},
 				{"name": "spider_eggs", "size": 70, "place": "wall"},
-				{"name": "egg_nest", "size": 80, "place": "wall", "stand_out": 10},
+				{"name": "egg_nest", "size": 80, "place": "wall"},
 				{"name": "egg_cracked", "size": 60, "place": "wall"},
 				{"name": "slime_eggs", "size": 65, "place": "wall", "light": "#7dff4a"},
 				{"name": "torch", "size": 90, "place": "wall", "raise": 70, "light": "#ffa040"},
@@ -40,7 +40,7 @@
 				{"name": "skull_pile", "size": 80, "place": "wall"},
 				{"name": "candles", "size": 45, "place": "wall", "light": "#ffa040"},
 				{"name": "barrel", "size": 65, "place": "wall"},
-				{"name": "crates", "size": 85, "place": "wall", "stand_out": 30}
+				{"name": "crates", "size": 85, "place": "wall"}
 			]
 		},
 		{

@@ -44,12 +44,12 @@ func _process(_delta: float):
 	_stats_label.clear()
 	_stats_label.append_text(player_stats_text)
 	_stats_label.append_text(" \n")
-	_stats_label.append_text("[color=GOLD]%s[/color]\n" % tr("GAME_STATS_YOUR_BEST_TOWERS"))
+	_stats_label.append_text("[color=#e8c36a]%s[/color]\n" % tr("GAME_STATS_YOUR_BEST_TOWERS"))
 	_stats_label.append_text(your_best_towers_text)
 	
 	if Globals.get_player_mode() == PlayerMode.enm.MULTIPLAYER:
 		_stats_label.append_text("\n")
-		_stats_label.append_text("[color=GOLD]%s[/color]\n" % tr("GAME_STATS_OVERALL_BEST_TOWERS"))
+		_stats_label.append_text("[color=#e8c36a]%s[/color]\n" % tr("GAME_STATS_OVERALL_BEST_TOWERS"))
 		_stats_label.append_text(overall_best_towers_text)
 
 
@@ -67,7 +67,7 @@ func _get_player_stats_text() -> String:
 	var text: String = ""
 
 	text += "[table=7]"
-	text += "[cell][color=GOLD]%s[/color][/cell][cell][color=GOLD]%s[/color][/cell][cell][color=GOLD]%s[/color][/cell][cell][color=GOLD]%s[/color][/cell][cell][color=GOLD]%s[/color][/cell][cell][color=GOLD]%s[/color][/cell][cell][color=GOLD]%s[/color][/cell]" % [tr("GAME_STATS_COLUMN_NAME"), tr("GAME_STATS_COLUMN_TEAM"), tr("GAME_STATS_COLUMN_SCORE"), tr("GAME_STATS_COLUMN_LIVES"), tr("GAME_STATS_COLUMN_LEVEL"), tr("GAME_STATS_COLUMN_TOTAL_DAMAGE"), tr("GAME_STATS_COLUMN_GOLD")]
+	text += "[cell][color=#e8c36a]%s[/color][/cell][cell][color=#e8c36a]%s[/color][/cell][cell][color=#e8c36a]%s[/color][/cell][cell][color=#e8c36a]%s[/color][/cell][cell][color=#e8c36a]%s[/color][/cell][cell][color=#e8c36a]%s[/color][/cell][cell][color=#e8c36a]%s[/color][/cell]" % [tr("GAME_STATS_COLUMN_NAME"), tr("GAME_STATS_COLUMN_TEAM"), tr("GAME_STATS_COLUMN_SCORE"), tr("GAME_STATS_COLUMN_LIVES"), tr("GAME_STATS_COLUMN_LEVEL"), tr("GAME_STATS_COLUMN_TOTAL_DAMAGE"), tr("GAME_STATS_COLUMN_GOLD")]
 
 	player_list.sort_custom(
 		func(a, b) -> bool:

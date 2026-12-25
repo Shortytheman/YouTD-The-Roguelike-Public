@@ -7,20 +7,13 @@ signal close_pressed()
 var _regex_allowed_chars: RegEx
 
 
-@export var _name_edit: LineEdit
+const FIELD_HEIGHT: float = 56
 
-enum PendingConfirm {
-	NONE,
-	DELETE,
-	RESET,
-}
-
+var _name_edit: LineEdit
 var _profile_option_button: OptionButton
 var _delete_profile_button: Button
-var _new_profile_dialog: ConfirmationDialog
+var _new_profile_window: MenuModal
 var _new_profile_name_edit: LineEdit
-var _confirm_dialog: ConfirmationDialog
-var _pending_confirm: PendingConfirm = PendingConfirm.NONE
 
 
 #########################
@@ -31,11 +24,16 @@ func _ready():
 	_regex_allowed_chars = RegEx.new()
 	_regex_allowed_chars.compile(Constants.PLAYER_NAME_ALLOWED_CHARS)
 
-	var player_name: String = Settings.get_setting(Settings.PLAYER_NAME)
-	_name_edit.text = player_name
+	var frame: MenuFrame = MenuFrame.create(self, "Profile", MenuFrame.SIZE_M)
+	_create_profile_controls(frame)
+	frame.body.add_child(RecordsPanel.new())
+	frame.add_back(_on_close_button_pressed)
+	_delete_profile_button = frame.add_danger("Delete profile", _on_delete_profile_pressed)
+	frame.add_danger("Reset profile", _on_reset_profile_pressed)
+	_create_new_profile_window()
 
-	_create_profile_controls()
-	_add_records_panel()
+	_update_profile_controls()
+	_reload_profile_values()
 	Progression.changed.connect(_on_progression_changed)
 
 
@@ -43,66 +41,58 @@ func _ready():
 ###      Private      ###
 #########################
 
-# Shows the profile's records next to the name
-func _add_records_panel():
-	var records_panel: RecordsPanel = RecordsPanel.new()
-	$VBoxContainer/HBoxContainer3.add_child(records_panel)
-
-
-# Creates the row for switching, creating, deleting and
-# resetting profiles. Inserted below the menu title.
-func _create_profile_controls():
+# Which profile is used, a new one, and the name of this one
+func _create_profile_controls(frame: MenuFrame):
 	var row: HBoxContainer = HBoxContainer.new()
-	row.add_theme_constant_override("separation", 10)
+	row.add_theme_constant_override("separation", 16)
+	frame.body.add_child(row)
 
-	var label: Label = Label.new()
-	label.text = "Profile:"
-	row.add_child(label)
-
+	row.add_child(MenuFrame.make_label("Profile", MenuFrame.FONT_BODY, MenuFrame.COLOR_MUTED))
 	_profile_option_button = OptionButton.new()
 	_profile_option_button.focus_mode = Control.FOCUS_NONE
-	_profile_option_button.custom_minimum_size = Vector2(220, 0)
+	_profile_option_button.custom_minimum_size.y = FIELD_HEIGHT
+	_profile_option_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_profile_option_button.clip_text = true
 	_profile_option_button.item_selected.connect(_on_profile_option_selected)
 	row.add_child(_profile_option_button)
 
-	var new_button: Button = Button.new()
-	new_button.text = "New"
-	new_button.focus_mode = Control.FOCUS_NONE
+	var new_button: Button = MenuFrame.make_button("New", &"", 130, FIELD_HEIGHT)
 	new_button.pressed.connect(_on_new_profile_pressed)
 	row.add_child(new_button)
 
-	_delete_profile_button = Button.new()
-	_delete_profile_button.text = "Delete"
-	_delete_profile_button.focus_mode = Control.FOCUS_NONE
-	_delete_profile_button.pressed.connect(_on_delete_profile_pressed)
-	row.add_child(_delete_profile_button)
+	var gap: Control = Control.new()
+	gap.custom_minimum_size.x = 16
+	row.add_child(gap)
 
-	var reset_button: Button = Button.new()
-	reset_button.text = "Reset profile"
-	reset_button.focus_mode = Control.FOCUS_NONE
-	reset_button.pressed.connect(_on_reset_profile_pressed)
-	row.add_child(reset_button)
+	row.add_child(MenuFrame.make_label("Rename", MenuFrame.FONT_BODY, MenuFrame.COLOR_MUTED))
+	_name_edit = _make_name_edit()
+	_name_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_name_edit.text_changed.connect(_on_name_edit_text_changed.bind(_name_edit))
+	row.add_child(_name_edit)
 
-	var vbox: VBoxContainer = $VBoxContainer
-	vbox.add_child(row)
-	vbox.move_child(row, 1)
 
-	_new_profile_dialog = ConfirmationDialog.new()
-	_new_profile_dialog.title = "New profile"
-	_new_profile_dialog.ok_button_text = "Create"
-	_new_profile_name_edit = LineEdit.new()
+func _make_name_edit() -> LineEdit:
+	var name_edit: LineEdit = LineEdit.new()
+	name_edit.custom_minimum_size.y = FIELD_HEIGHT
+	name_edit.max_length = Constants.PLAYER_NAME_LENGTH_MAX
+	name_edit.context_menu_enabled = false
+	name_edit.caret_blink = true
+	name_edit.add_theme_font_size_override("font_size", MenuFrame.FONT_BODY)
+
+	return name_edit
+
+
+func _create_new_profile_window():
+	_new_profile_window = MenuModal.new()
+	add_child(_new_profile_window)
+	var frame: MenuFrame = _new_profile_window.create_frame("New profile", MenuFrame.SIZE_S)
+	_new_profile_name_edit = _make_name_edit()
 	_new_profile_name_edit.placeholder_text = "Profile name"
-	_new_profile_name_edit.max_length = Constants.PLAYER_NAME_LENGTH_MAX
-	_new_profile_dialog.add_child(_new_profile_name_edit)
-	_new_profile_dialog.register_text_enter(_new_profile_name_edit)
-	_new_profile_dialog.confirmed.connect(_on_new_profile_confirmed)
-	add_child(_new_profile_dialog)
-
-	_confirm_dialog = ConfirmationDialog.new()
-	_confirm_dialog.confirmed.connect(_on_confirm_dialog_confirmed)
-	add_child(_confirm_dialog)
-
-	_update_profile_controls()
+	_new_profile_name_edit.text_changed.connect(_on_name_edit_text_changed.bind(_new_profile_name_edit))
+	_new_profile_name_edit.text_submitted.connect(func(_text: String): _on_new_profile_confirmed())
+	frame.body.add_child(_new_profile_name_edit)
+	frame.add_back(_new_profile_window.hide)
+	frame.add_main("Create", _on_new_profile_confirmed)
 
 
 func _update_profile_controls():
@@ -142,16 +132,16 @@ func _validate_profile_name(profile_name: String) -> String:
 ###     Callbacks     ###
 #########################
 
-func _on_name_edit_text_changed(new_text: String):
-	var old_caret_column: int = _name_edit.get_caret_column()
+func _on_name_edit_text_changed(new_text: String, name_edit: LineEdit):
+	var old_caret_column: int = name_edit.get_caret_column()
 
 	var regexed_text: String = ""
 	for valid_character in _regex_allowed_chars.search_all(new_text):
 		regexed_text += valid_character.get_string()
 	
-	_name_edit.set_text(regexed_text)
+	name_edit.set_text(regexed_text)
 
-	_name_edit.set_caret_column(old_caret_column)
+	name_edit.set_caret_column(old_caret_column)
 
 
 func _on_close_button_pressed():
@@ -188,7 +178,7 @@ func _on_profile_option_selected(index: int):
 
 func _on_new_profile_pressed():
 	_new_profile_name_edit.text = ""
-	_new_profile_dialog.popup_centered(Vector2i(400, 120))
+	_new_profile_window.open()
 	_new_profile_name_edit.grab_focus()
 
 
@@ -204,26 +194,21 @@ func _on_new_profile_confirmed():
 
 		return
 
+	_new_profile_window.hide()
 	Progression.create_profile(profile_name)
 
 
 func _on_delete_profile_pressed():
-	_pending_confirm = PendingConfirm.DELETE
-	_confirm_dialog.title = "Delete profile"
-	_confirm_dialog.dialog_text = "Delete profile \"%s\"? All of its progress will be lost." % Progression.get_active_profile_name()
-	_confirm_dialog.popup_centered()
+	var popup: ConfirmPopup = ConfirmPopup.ask(self, "Delete the profile \"%s\"?\nAll of its progress is lost." % Progression.get_active_profile_name(),
+		func(): Progression.delete_profile(Progression.get_active_profile_name()),
+		"Delete profile", "Keep it"
+	)
+	popup.make_danger()
 
 
 func _on_reset_profile_pressed():
-	_pending_confirm = PendingConfirm.RESET
-	_confirm_dialog.title = "Reset profile"
-	_confirm_dialog.dialog_text = "Reset profile \"%s\"? All of its unlocks and progress will be lost." % Progression.get_active_profile_name()
-	_confirm_dialog.popup_centered()
-
-
-func _on_confirm_dialog_confirmed():
-	match _pending_confirm:
-		PendingConfirm.DELETE: Progression.delete_profile(Progression.get_active_profile_name())
-		PendingConfirm.RESET: Progression.reset_active_profile()
-
-	_pending_confirm = PendingConfirm.NONE
+	var popup: ConfirmPopup = ConfirmPopup.ask(self, "Reset the profile \"%s\"?\nAll of its unlocks and progress are lost." % Progression.get_active_profile_name(),
+		func(): Progression.reset_active_profile(),
+		"Reset profile", "Keep it"
+	)
+	popup.make_danger()

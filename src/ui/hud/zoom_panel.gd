@@ -10,7 +10,7 @@ class_name ZoomPanel extends VBoxContainer
 #
 # NOTE: UI is created programmatically in make().
 
-const BUTTON_SIZE: Vector2 = Vector2(42, 34)
+const BUTTON_SIZE: Vector2 = Vector2(60, 44)
 const FONT_SIZE: int = 20
 # The Auto list's items, bigger to be easy to hit
 const POPUP_FONT_SIZE: int = 26
@@ -19,12 +19,22 @@ const HOVER_ALPHA: float = 1.0
 # Under the banner in the top left corner, left of the wave
 # panel
 const POSITION: Vector2 = Vector2(6, 116)
-const CURRENT_COLOR: Color = Color.GOLD
+const CURRENT_COLOR: Color = MenuFrame.COLOR_TITLE
 # See RoguelikeHud, which keeps its buttons under this panel
 const GROUP: String = "zoom_panel"
 # Seconds after a wave has spawned until the next one is sent
 const AUTOSPAWN_MAX: int = 15
-const AUTOSPAWN_WIDTH: float = 78
+const AUTOSPAWN_WIDTH: float = 104
+# Around the text, less than on the big buttons of the theme
+const ZOOM_PADDING: float = 6
+const ACTION_PADDING: float = 10
+const ARROW_SPACE: float = 34
+const BUTTON_STYLES: Dictionary = {
+	"normal": "res://resources/theme/unit_button/small_button_normal.tres",
+	"hover": "res://resources/theme/unit_button/small_button_hover.tres",
+	"pressed": "res://resources/theme/menu/button_pressed.tres",
+	"hover_pressed": "res://resources/theme/menu/button_pressed.tres",
+}
 # The pick takes effect once the game has run its action, until
 # then the dropdown keeps showing it
 const AUTOSPAWN_SYNC_DELAY_MSEC: int = 1000
@@ -89,6 +99,7 @@ static func make(camera_controller: CameraController) -> ZoomPanel:
 		var button: Button = Button.new()
 		button.text = str(level)
 		button.custom_minimum_size = BUTTON_SIZE
+		_set_padding(button, ZOOM_PADDING, ZOOM_PADDING)
 		button.focus_mode = Control.FOCUS_NONE
 		button.add_theme_font_size_override("font_size", FONT_SIZE)
 		button.tooltip_text = "Zoom level %d" % level
@@ -107,6 +118,7 @@ static func make(camera_controller: CameraController) -> ZoomPanel:
 
 	var action_button: Button = Button.new()
 	action_button.text = "Action"
+	_set_padding(action_button, ACTION_PADDING, ACTION_PADDING)
 	action_button.custom_minimum_size = Vector2(AUTOSPAWN_WIDTH, BUTTON_SIZE.y)
 	action_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	action_button.focus_mode = Control.FOCUS_NONE
@@ -132,6 +144,7 @@ static func make(camera_controller: CameraController) -> ZoomPanel:
 	panel.add_child(auto_title)
 
 	var autospawn_button: OptionButton = OptionButton.new()
+	_set_padding(autospawn_button, ACTION_PADDING, ARROW_SPACE)
 	autospawn_button.custom_minimum_size = Vector2(AUTOSPAWN_WIDTH, BUTTON_SIZE.y)
 	autospawn_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	autospawn_button.focus_mode = Control.FOCUS_NONE
@@ -154,6 +167,16 @@ static func make(camera_controller: CameraController) -> ZoomPanel:
 #########################
 ###      Private      ###
 #########################
+
+static func _set_padding(button: Button, left: float, right: float):
+	for style_name in BUTTON_STYLES:
+		var style: StyleBox = load(BUTTON_STYLES[style_name]).duplicate()
+		style.content_margin_left = left
+		style.content_margin_right = right
+		style.content_margin_top = 4
+		style.content_margin_bottom = 4
+		button.add_theme_stylebox_override(style_name, style)
+
 
 func _set_hovered(hovered: bool):
 	modulate.a = HOVER_ALPHA if hovered else IDLE_ALPHA

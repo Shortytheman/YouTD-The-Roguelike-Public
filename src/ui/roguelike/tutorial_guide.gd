@@ -13,7 +13,7 @@ class_name TutorialGuide extends Control
 
 const BOX_WIDTH: float = 760
 const BOX_TOP: float = 130
-const FRAME_COLOR: Color = Color.GOLD
+const FRAME_COLOR: Color = MenuFrame.COLOR_TITLE
 const FRAME_MARGIN: float = 6
 const LAST_WAVE: int = 8
 # Lives never go below this in the tutorial
@@ -41,18 +41,18 @@ enum Wait {
 # what to point at]
 var _steps: Array = [
 	["Welcome!", "Creeps walk along the road to your portal. Every creep that gets through costs lives. Build towers next to the road to stop them.\n \nThis tutorial takes about 5 minutes and 8 waves.", Wait.NEXT, 0, ""],
-	["Elements", "You don't pick your towers here: you get random towers of the elements you research. Open the [color=GOLD]Elements[/color] menu (or press [color=GOLD]E[/color]) and research any element. It costs knowledge tomes, the blue books at the top.", Wait.RESEARCH, 0, "elements"],
-	["Roll your towers", "Now press [color=GOLD]Roll towers[/color], the dice at the start of the Elements menu, to get your starting towers. Don't like them? You can roll again a few times, until you build your first tower.", Wait.ROLL, 0, "roll"],
-	["Build a tower", "Open your [color=GOLD]Towers[/color] (or press [color=GOLD]T[/color]) and drag a tower onto the stone floor next to the road. Hover a tower to see what it does.\n \nTip: hold [color=GOLD]Shift[/color] while you build to place another one of the same.", Wait.BUILD, 0, "towers"],
-	["Send the first wave", "Press [color=GOLD]Start game[/color] (or [color=GOLD]N[/color]) to send the first wave. You can also wait, it starts by itself after a while.", Wait.START, 0, "start"],
-	["Waves and armor", "The [color=GOLD]Wave[/color] panel shows the next waves: how many creeps, their race, their [color=GOLD]armor[/color] and specials.\n \nEvery tower has an attack type, and each attack type deals more damage to some armor types and less to others. Hover the attack type in a tower's tooltip to see which.", Wait.NEXT, 0, "wave"],
-	["Wave 1", "Let your towers handle the first wave. Use the zoom buttons on the left, or press [color=GOLD]F[/color] to jump to where your towers are shooting.", Wait.WAVE_FINISHED, 1, "action"],
-	["New towers every wave", "After each wave you get new random towers of your elements, look in your [color=GOLD]Towers[/color]. You also get gold, knowledge tomes and interest on the gold you keep.\n \nHigher element levels give you better towers, so keep researching.", Wait.NEXT, 0, "towers"],
-	["Items", "Creeps drop items. They fly to your [color=GOLD]Items[/color] stash (or press [color=GOLD]I[/color]). Drag an item onto a tower to give it to that tower. Oils are used up and stay on the tower for good.\n \nSend the next waves with [color=GOLD]Next wave (N)[/color] until an item drops.", Wait.ITEM_ON_TOWER, ITEM_STEP_LAST_WAVE, "items"],
-	["Levels and upgrades", "Towers get experience from their kills (the green +exp) and level up, which makes them stronger.\n \nLater in the run, a tower can be [color=GOLD]upgraded[/color] into its stronger version: click it and use the green Upgrade button (or [color=GOLD]U[/color]). It lights up once the wave and your element level are high enough.", Wait.NEXT, 0, ""],
-	["Bosses and challenges", "Some waves have champions and bosses, they are much tougher. Every 8th wave is a [color=GOLD]challenge[/color]: a challenge boss or a swarm, with its own armor.\n \nPlay on and beat wave 8.", Wait.WAVE_FINISHED, LAST_WAVE, "wave"],
-	["Choose a boon", "After every boss wave you choose a [color=GOLD]boon[/color], a bonus for all your towers that lasts the whole run. Rarer boons are stronger, and cursed ones have a downside.\n \nPick one of the cards.", Wait.BOON, 0, "boons"],
-	["Your run and the merchant", "This button shows the boons and relics you have, and how many waves are left until the next one.\n \nThe [color=GOLD]merchant[/color] visits every 24 waves and sells items and rerolls for gold. After a run, spend [color=GOLD]Paragon[/color] points in the main menu on lasting bonuses.", Wait.NEXT, 0, "boons"],
+	["Elements", "You don't pick your towers here: you get random towers of the elements you research. Open the [color=#e8c36a]Elements[/color] menu (or press [color=#e8c36a]E[/color]) and research any element. It costs knowledge tomes, the blue books at the top.", Wait.RESEARCH, 0, "elements"],
+	["Roll your towers", "Now press [color=#e8c36a]Roll towers[/color], the dice at the start of the Elements menu, to get your starting towers. Don't like them? You can roll again a few times, until you build your first tower.", Wait.ROLL, 0, "roll"],
+	["Build a tower", "Open your [color=#e8c36a]Towers[/color] (or press [color=#e8c36a]T[/color]) and drag a tower onto the stone floor next to the road. Hover a tower to see what it does.\n \nTip: hold [color=#e8c36a]Shift[/color] while you build to place another one of the same.", Wait.BUILD, 0, "towers"],
+	["Send the first wave", "Press [color=#e8c36a]Start game[/color] (or [color=#e8c36a]N[/color]) to send the first wave. You can also wait, it starts by itself after a while.", Wait.START, 0, "start"],
+	["Waves and armor", "The [color=#e8c36a]Wave[/color] panel shows the next waves: how many creeps, their race, their [color=#e8c36a]armor[/color] and specials.\n \nEvery tower has an attack type, and each attack type deals more damage to some armor types and less to others. Hover the attack type in a tower's tooltip to see which.", Wait.NEXT, 0, "wave"],
+	["Wave 1", "Let your towers handle the first wave. Use the zoom buttons on the left, or press [color=#e8c36a]F[/color] to jump to where your towers are shooting.", Wait.WAVE_FINISHED, 1, "action"],
+	["New towers every wave", "After each wave you get new random towers of your elements, look in your [color=#e8c36a]Towers[/color]. You also get gold, knowledge tomes and interest on the gold you keep.\n \nHigher element levels give you better towers, so keep researching.", Wait.NEXT, 0, "towers"],
+	["Items", "Creeps drop items. They fly to your [color=#e8c36a]Items[/color] stash (or press [color=#e8c36a]I[/color]). Drag an item onto a tower to give it to that tower. Oils are used up and stay on the tower for good.\n \nSend the next waves with [color=#e8c36a]Next wave (N)[/color] until an item drops.", Wait.ITEM_ON_TOWER, ITEM_STEP_LAST_WAVE, "items"],
+	["Levels and upgrades", "Towers get experience from their kills (the green +exp) and level up, which makes them stronger.\n \nLater in the run, a tower can be [color=#e8c36a]upgraded[/color] into its stronger version: click it and use the green Upgrade button (or [color=#e8c36a]U[/color]). It lights up once the wave and your element level are high enough.", Wait.NEXT, 0, ""],
+	["Bosses and challenges", "Some waves have champions and bosses, they are much tougher. Every 8th wave is a [color=#e8c36a]challenge[/color]: a challenge boss or a swarm, with its own armor.\n \nPlay on and beat wave 8.", Wait.WAVE_FINISHED, LAST_WAVE, "wave"],
+	["Choose a boon", "After every boss wave you choose a [color=#e8c36a]boon[/color], a bonus for all your towers that lasts the whole run. Rarer boons are stronger, and cursed ones have a downside.\n \nPick one of the cards.", Wait.BOON, 0, "boons"],
+	["Your run and the merchant", "This button shows the boons and relics you have, and how many waves are left until the next one.\n \nThe [color=#e8c36a]merchant[/color] visits every 24 waves and sells items and rerolls for gold. After a run, spend [color=#e8c36a]Paragon[/color] points in the main menu on lasting bonuses.", Wait.NEXT, 0, "boons"],
 ]
 
 var _game_scene: GameScene
@@ -117,7 +117,7 @@ func _ready():
 	_box.add_child(vbox)
 
 	_title_label = Label.new()
-	_title_label.add_theme_color_override("font_color", Color.GOLD)
+	_title_label.add_theme_color_override("font_color", MenuFrame.COLOR_TITLE)
 	_title_label.add_theme_font_size_override("font_size", 32)
 	vbox.add_child(_title_label)
 
@@ -148,7 +148,7 @@ func _ready():
 	_next_button.text = "Next"
 	_next_button.focus_mode = Control.FOCUS_NONE
 	_next_button.custom_minimum_size = Vector2(110, 0)
-	_next_button.add_theme_color_override("font_color", Color.GOLD)
+	_next_button.add_theme_color_override("font_color", MenuFrame.COLOR_TITLE)
 	_next_button.pressed.connect(_next_step)
 	buttons.add_child(_next_button)
 
@@ -297,14 +297,14 @@ func _finish():
 	var title: Label = Label.new()
 	title.text = "Tutorial complete!"
 	title.theme_type_variation = &"LabelLarge"
-	title.add_theme_color_override("font_color", Color.GOLD)
+	title.add_theme_color_override("font_color", MenuFrame.COLOR_TITLE)
 	title.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	vbox.add_child(title)
 
 	var text: RichTextLabel = RichTextLabel.new()
 	text.bbcode_enabled = true
 	text.fit_content = true
-	text.text = "You know the basics. In a real run you start with a few towers and unlock more by winning.\n \nMore to find: the [color=GOLD]Horadric Cube[/color] in the item stash merges items, [color=GOLD]hybrid towers[/color] use two elements, and towers at max level can [color=GOLD]ascend[/color], and some boons give [color=GOLD]relics[/color]. The Encyclopedia has every tower and item."
+	text.text = "You know the basics. In a real run you start with a few towers and unlock more by winning.\n \nMore to find: the [color=#e8c36a]Horadric Cube[/color] in the item stash merges items, [color=#e8c36a]hybrid towers[/color] use two elements, and towers at max level can [color=#e8c36a]ascend[/color], and some boons give [color=#e8c36a]relics[/color]. The Encyclopedia has every tower and item."
 	vbox.add_child(text)
 
 	var menu_button: Button = Button.new()

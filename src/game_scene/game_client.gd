@@ -25,6 +25,11 @@ signal received_first_timeslot()
 const TIMESLOT_BUFFER_SIZE_LOWERING_FACTOR: float = 0.4
 const PING_HISTORY_SIZE: int = 10
 const TICKS_PER_SECOND: int = 30
+# How much of a physics step (33ms) ticks may take before
+# fast forward slows down, see take_tick_count()
+const TICK_BUDGET_USEC: float = 25000.0
+# How fast the average time per tick follows the latest ticks
+const TICK_TIME_SMOOTHING: float = 0.1
 const CHECKSUM_PERIOD_TICKS: int = TICKS_PER_SECOND * GameHost.MULTIPLAYER_TURN_LENGTH
 
 
@@ -45,6 +50,9 @@ var _time_when_sent_ping: int = 0
 var _ping_history: Array = [0]
 var _received_any_timeslots: bool = false
 var _paused_by_host: bool = false
+var _average_tick_usec: float = 0.0
+# Part of a tick which is left over for the next physics step
+var _tick_allowance: float = 0.0
 var _last_received_timeslot_list: Array = []
 # Store checksum data for desync debugging: {tick -> checksum_data_dict}
 var _checksum_data_map: Dictionary = {}
@@ -101,6 +109,30 @@ func set_paused_by_host(value: bool):
 func add_action(action: Action):
 	var serialized_action: Dictionary = action.serialize()
 	_game_host.receive_action.rpc_id(1, serialized_action)
+
+
+# Returns how many ticks to do in this physics step: as many as
+# the game speed says, or fewer when they take too long. Late in
+# a run the PC can't always keep up with fast forward. Then the
+# game ran slower than the picked speed anyway, but with a few
+# frames per second, because all ticks were crammed into them.
+# Never less than 1, normal speed.
+# NOTE: only in singleplayer, in multiplayer all players have to
+# tick at the same speed. The result of the ticks doesn't
+# depend on how they are spread over time.
+func take_tick_count() -> int:
+	var speed: int = mini(Globals.get_update_ticks_per_physics_tick(), Constants.MAX_UPDATE_TICKS_PER_PHYSICS_TICK)
+	var is_singleplayer: bool = Globals.get_player_mode() == PlayerMode.enm.SINGLEPLAYER
+	if !is_singleplayer || speed <= 1 || _average_tick_usec * speed <= TICK_BUDGET_USEC:
+		_tick_allowance = 0.0
+
+		return speed
+
+	_tick_allowance += maxf(1.0, TICK_BUDGET_USEC / _average_tick_usec)
+	var tick_count: int = mini(floori(_tick_allowance), speed)
+	_tick_allowance -= tick_count
+
+	return tick_count
 
 
 # Returns current tick number. Used for deterministic
@@ -264,7 +296,10 @@ func _do_tick():
 			var checksum: PackedByteArray = _calculate_game_state_checksum()
 			_game_host.receive_timeslot_checksum.rpc_id(1, _current_tick, checksum)
 
+	var start_usec: int = Time.get_ticks_usec()
 	_update_state()
+	if !_paused_by_host:
+		_average_tick_usec = lerpf(_average_tick_usec, Time.get_ticks_usec() - start_usec, TICK_TIME_SMOOTHING)
 	_current_tick += 1
 
 
@@ -462,7 +497,6 @@ func _update_state():
 
 	var tower_list: Array[Tower] = Utils.get_tower_list()
 	var node_list: Array = []
-	node_list.append_array(timer_list)
 	node_list.append_array(creep_list)
 	node_list.append_array(projectile_list)
 	node_list.append_array(tower_list)
@@ -473,17 +507,29 @@ func _update_state():
 # 	triggers an explosion which kills a creep which carries
 # 	timer B. Timer B is now outside tree but still inside
 # 	timer_list!
-	for node in node_list:
-		var should_update: bool = node.is_inside_tree() && !node.is_queued_for_deletion()
-		if !should_update:
+	for timer: ManualTimer in timer_list:
+#		NOTE: about half of the timers are stopped, for example
+#		the ones of permanent buffs
+		if timer._stopped:
 			continue
 
-		if PerfProbe.enabled:
-			var start_usec: int = Time.get_ticks_usec()
-			node.update(_tick_delta)
-			PerfProbe.add_time(PerfProbe.get_update_key(node), Time.get_ticks_usec() - start_usec)
-		else:
-			node.update(_tick_delta)
+		_update_node(timer)
+
+	for node in node_list:
+		_update_node(node)
+
+
+func _update_node(node: Node):
+	var should_update: bool = node.is_inside_tree() && !node.is_queued_for_deletion()
+	if !should_update:
+		return
+
+	if PerfProbe.enabled:
+		var start_usec: int = Time.get_ticks_usec()
+		node.update(_tick_delta)
+		PerfProbe.add_time(PerfProbe.get_update_key(node), Time.get_ticks_usec() - start_usec)
+	else:
+		node.update(_tick_delta)
 
 
 func _get_ping_average() -> float:

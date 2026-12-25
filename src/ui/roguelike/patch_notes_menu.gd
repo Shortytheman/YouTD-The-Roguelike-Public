@@ -2,8 +2,7 @@ class_name PatchNotesMenu extends PanelContainer
 
 
 # What changed in each update, newest first. Opened with the
-# Patch notes button in the bottom left corner of the title
-# screen.
+# Patch notes button on the main menu.
 #
 # NOTE: UI is created programmatically in _ready(). To add an
 # update, put a new entry at the top of NOTES: the version, a
@@ -16,11 +15,23 @@ class_name PatchNotesMenu extends PanelContainer
 
 signal close_pressed()
 
-const PANEL_SIZE: Vector2 = Vector2(1100, 600)
-const TITLE_COLOR: Color = Color.GOLD
-const VERSION_COLOR: Color = Color.WHITE
+const TEXT_WIDTH: float = 1060
+const TITLE_COLOR: Color = MenuFrame.COLOR_TITLE
+const VERSION_COLOR: Color = MenuFrame.COLOR_MUTED
 
 const NOTES: Array = [
+	["1.10.1", "Smoother late game", [
+		"Late waves with many fast towers run a lot smoother, also on fast forward",
+		"Extra damage against undead works on undead monsters, as the towers, items and workers say",
+	]],
+	["1.10.0", "New menus", [
+		"A new main menu, with a painting that moves: fire, lightning, mist and embers",
+		"Continue run is the big button when you have a saved run, with its wave and worker",
+		"Every menu has a new look, with the same frame, buttons and layout everywhere, also in the game",
+		"Workers: all portraits on one page with the details next to them. Double click to select",
+		"Profile: your victories, milestones and unique towers as easy to read lists",
+		"Everything on the maps, and every monster, stands firmly on the ground now, with a fitting shadow",
+	]],
 	["1.9.0", "Living maps", [
 		"Every map has its own land around the road: forests, camps, farms, graveyards, mines, ruins and more",
 		"The paving by the road fades softly into nature",
@@ -191,31 +202,9 @@ const NOTES: Array = [
 #########################
 
 func _ready():
-	theme_type_variation = &"MainPanelContainer"
-
-	var vbox: VBoxContainer = VBoxContainer.new()
-	vbox.add_theme_constant_override("separation", 16)
-	add_child(vbox)
-
-	var title: Label = Label.new()
-	title.text = "Patch notes"
-	title.theme_type_variation = &"LabelLarge"
-	title.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	vbox.add_child(title)
-
-	var label: RichTextLabel = RichTextLabel.new()
-	label.bbcode_enabled = true
-	label.scroll_active = true
-	label.custom_minimum_size = PANEL_SIZE
-	label.text = get_text()
-	vbox.add_child(label)
-
-	var close_button: Button = Button.new()
-	close_button.text = tr("CLOSE_BUTTON")
-	close_button.focus_mode = Control.FOCUS_NONE
-	close_button.size_flags_horizontal = Control.SIZE_SHRINK_END
-	close_button.pressed.connect(func(): close_pressed.emit())
-	vbox.add_child(close_button)
+	var frame: MenuFrame = MenuFrame.create(self, "Patch notes", MenuFrame.SIZE_M)
+	frame.body.add_child(MenuFrame.make_text_page(get_text(), TEXT_WIDTH))
+	frame.add_back(func(): close_pressed.emit())
 
 
 #########################
@@ -229,7 +218,7 @@ static func get_current_version() -> String:
 static func get_text() -> String:
 	var text: String = ""
 	for entry in NOTES:
-		text += "[b][color=%s]%s[/color]  [color=%s]%s[/color][/b]\n" % [VERSION_COLOR.to_html(), entry[0], TITLE_COLOR.to_html(), entry[1]]
+		text += "[font_size=%d][color=%s]%s[/color]   [color=%s]%s[/color][/font_size]\n" % [MenuFrame.FONT_SECTION, TITLE_COLOR.to_html(), entry[1], VERSION_COLOR.to_html(), entry[0]]
 #		NOTE: a list, so long lines wrap under their text, not
 #		under the bullet
 		text += "[ul]%s[/ul]\n" % "\n".join(entry[2])

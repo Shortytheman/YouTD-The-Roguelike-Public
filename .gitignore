@@ -446,8 +446,7 @@ art/map/textures/
 art/effects/singles/
 art/**/sheets/
 
-# All game assets are in the repo (it's private), so a friend
-# can pull and play.
+# All game assets are in the repo, so anyone can pull and play.
 !/assets/
 !/assets/**
 *.translation

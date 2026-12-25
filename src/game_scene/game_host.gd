@@ -222,7 +222,7 @@ func _update_state_running():
 		return
 
 #	Advance ticks on host and save completed timeslots
-	var update_tick_count: int = min(Globals.get_update_ticks_per_physics_tick(), Constants.MAX_UPDATE_TICKS_PER_PHYSICS_TICK)
+	var update_tick_count: int = _game_client.take_tick_count()
 
 	for i in range(0, update_tick_count):
 		var turn_ended: int = _current_tick % _turn_length == 0

@@ -4,6 +4,8 @@ class_name ConfigureSinglePlayerMenu extends PanelContainer
 signal cancel_pressed()
 signal start_button_pressed()
 
+const WINDOW_SIZE: Vector2 = Vector2(1400, 800)
+
 
 @export var _match_config_panel: MatchConfigPanel
 
@@ -32,22 +34,28 @@ func _ready():
 
 #	Two columns: settings and worker on the left, the map
 #	on the right
-	var vbox: VBoxContainer = _match_config_panel.get_parent()
+	var frame: MenuFrame = MenuFrame.create(self, "New run", WINDOW_SIZE)
 	var columns: HBoxContainer = HBoxContainer.new()
-	columns.add_theme_constant_override("separation", 24)
-	vbox.add_child(columns)
-	vbox.move_child(columns, _match_config_panel.get_index())
+	columns.add_theme_constant_override("separation", 48)
+	frame.body.add_child(columns)
 	var left_column: VBoxContainer = VBoxContainer.new()
-	left_column.custom_minimum_size = Vector2(560, 0)
-	left_column.add_theme_constant_override("separation", 10)
+	left_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	left_column.add_theme_constant_override("separation", 16)
 	columns.add_child(left_column)
-	columns.add_child(VSeparator.new())
-
-	_match_config_panel.reparent(left_column)
+	left_column.add_child(MenuFrame.make_heading_row("Settings"))
+	_match_config_panel.reparent(left_column, false)
+	var gap: Control = Control.new()
+	gap.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	left_column.add_child(gap)
+	left_column.add_child(MenuFrame.make_heading_row("Worker"))
 	_worker_button = SelectedWorkerButton.add_to_container(left_column, left_column.get_child_count())
 
 	_map_picker = MapPicker.new()
+	_map_picker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	columns.add_child(_map_picker)
+
+	frame.add_back(_on_cancel_button_pressed)
+	frame.add_main("Start", _on_start_button_pressed)
 	_map_picker.set_allow_classic(true)
 	_map_picker.set_team_unlocks(Progression.get_unlocked_map_count(), {})
 	_map_picker.set_selected(int(Settings.get_setting(Settings.CACHED_MAP_INDEX)))
@@ -93,7 +101,8 @@ func _on_progression_changed():
 # for a second click first
 func _on_start_button_pressed():
 	if SavedRun.exists():
-		ConfirmPopup.ask(self, "You have a run to continue. Start a new one and replace it?", func(): start_button_pressed.emit())
+		var popup: ConfirmPopup = ConfirmPopup.ask(self, "You have a saved run.\nA new run replaces it.", func(): start_button_pressed.emit(), "Start new run", "Keep my run")
+		popup.make_danger()
 
 		return
 

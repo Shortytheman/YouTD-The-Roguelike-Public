@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://src/ui/tower_stash_menu/tower_stash_menu.gd" id="1_3360v"]
 [ext_resource type="PackedScene" uid="uid://8xsklkw4jhlw" path="res://src/ui/buttons/empty_unit_button.tscn" id="3_egows"]
 [ext_resource type="Texture2D" path="res://art/ui/misc3.png" id="3_o2dlo"]
-[ext_resource type="StyleBox" uid="uid://cwmhuo2ppjfx2" path="res://resources/theme/common/rect_container_m.tres" id="4_jlt7a"]
+[ext_resource type="StyleBox" path="res://resources/theme/menu/title_plate.tres" id="4_jlt7a"]
 [ext_resource type="PackedScene" uid="uid://qcct52drete4" path="res://src/ui/filter_buttons/rarity_filter.tscn" id="6_x6hx1"]
 [ext_resource type="PackedScene" uid="uid://l8hrrql7ne16" path="res://src/ui/filter_buttons/element_filter.tscn" id="7_s88kh"]
 
@@ -164,7 +164,7 @@ layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
 mouse_filter = 2
-theme_override_constants/margin_left = -30
+theme_override_constants/margin_left = -62
 theme_override_constants/margin_top = 40
 
 [node name="RarityFilter" parent="MarginContainer3" instance=ExtResource("6_x6hx1")]

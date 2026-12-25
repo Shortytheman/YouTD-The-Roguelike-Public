@@ -13,6 +13,7 @@ var multiboard: MultiboardValues
 var aura_bt: BuffType
 var orb_pt: ProjectileType
 var lesser_orb_pt: ProjectileType
+var _orb_target_type: TargetType = TargetType.new(TargetType.CREEPS)
 var _tower_creation_time: float = 0.0
 var _dark_shroud_damage_dealt: float = 0.0
 
@@ -105,7 +106,8 @@ func lesser_orb_pt_periodic(p: Projectile):
 
 func orb_pt_periodic_generic(p: Projectile):
 	var caster: Unit = p.get_caster()
-	var it: Iterate = Iterate.over_units_in_range_of(caster, TargetType.new(TargetType.CREEPS), Vector2(p.get_x(), p.get_y()), 450)
+	var it: Iterate = Iterate.over_units_in_range_of(caster, _orb_target_type, Vector2(p.get_x(), p.get_y()), 450)
+	var start_pos: Vector3 = Vector3(p.get_x(), p.get_y(), 0)
 
 	while true:
 		var next: Unit = it.next()
@@ -113,7 +115,6 @@ func orb_pt_periodic_generic(p: Projectile):
 		if next == null:
 			break
 
-		var start_pos: Vector3 = Vector3(p.get_x(), p.get_y(), 0)
 		var lightning: InterpolatedSprite = InterpolatedSprite.create_from_point_to_unit(InterpolatedSprite.LIGHTNING, start_pos, next)
 		lightning.modulate = Color.PURPLE
 		lightning.set_lifetime(0.1)

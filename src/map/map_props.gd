@@ -96,8 +96,16 @@ const SWAYING: Array[String] = ["dark_tree", "dead_tree", "leafy_tree", "autumn_
 const TREES: Array[String] = ["dark_tree", "dead_tree", "leafy_tree", "autumn_tree", "pine_tall", "pine_small"]
 # Green things that take the color of dead land
 const PLANTS: Array[String] = ["bush", "grass_tuft", "boulder", "ferns", "thorn_bush", "weeds"]
-# A round shadow doesn't suit these
-const NO_SHADOW: Array[String] = ["pond", "broken_wall", "broken_corner", "fence", "palisade", "archway"]
+# A shadow for each prop in the shape of its base, all in one
+# picture. Made by tools/map_art/make_shadows.py.
+const SHADOWS_TEXTURE: Texture2D = preload("res://art/map/shadows/props.png")
+const SHADOWS_PATH: String = "res://data/map_prop_shadows.json"
+# How far from the foot of a wall the lowest point of a prop is,
+# part of the width of its base. Enough for all of the base to be
+# in front of the wall, which runs at an angle.
+const WALL_DISTANCE: float = 0.58
+# Nothing stands on the portal's ring
+const PORTAL_DISTANCE: float = 500.0
 const LAMP: String = "lamp_post"
 const LAMP_DISTANCE: float = 900.0
 const SWAY_SHADER: Shader = preload("res://src/map/map_sway.gdshader")
@@ -124,6 +132,8 @@ var _keep_visible: Array = []
 # [name, center] of each place
 var _places: Array = []
 var _props: Dictionary = {}
+# See SHADOWS_PATH
+var _prop_shadows: Dictionary = {}
 var _lights: Array = []
 var _time: float = 0.0
 var _dirt: Image
@@ -139,15 +149,23 @@ static var _shadow_texture: Texture2D = null
 static var _glow_texture: Texture2D = null
 
 
-# All shadows in one node, they all have the same picture
+# All shadows of the plateau tops in one node, two pictures in
+# all
 class PropShadows extends Node2D:
 	var texture: Texture2D
 #	Sprite -> its shadow's Rect2
 	var rects: Dictionary = {}
+#	Sprite -> [part of SHADOWS_TEXTURE, middle, scale]
+	var bases: Dictionary = {}
 
 	func _draw():
 		for sprite in rects:
 			draw_texture_rect(texture, rects[sprite], false)
+		for sprite in bases:
+			var base: Array = bases[sprite]
+			var size: Vector2 = base[0].size
+			draw_set_transform(base[1], 0, base[2])
+			draw_texture_rect_region(SHADOWS_TEXTURE, Rect2(-size / 2, size), base[0])
 
 
 # Adds props to the map. Does nothing if the prop art isn't
@@ -195,6 +213,7 @@ func clear_for_tower(pos: Vector2):
 			continue
 		sprite.set_meta("cleared", true)
 		_shadows.rects.erase(sprite)
+		_shadows.bases.erase(sprite)
 		_shadows.queue_redraw()
 		_lights = _lights.filter(func(light: Array) -> bool: return light[0].get_parent() != sprite)
 		var tween: Tween = sprite.create_tween()
@@ -248,6 +267,7 @@ func _load_props():
 func _make_layers():
 #	NOTE: on plateau tops, like towers. The shadows are just
 #	below, so no shadow falls on another prop.
+	_prop_shadows = JSON.parse_string(FileAccess.get_file_as_string(SHADOWS_PATH))
 	_shadows = PropShadows.new()
 	if _shadow_texture == null:
 		_shadow_texture = _make_radial_texture(Color(0, 0, 0, 0.6))
@@ -842,8 +862,12 @@ func _add_to_wall(prop_name: String, wall: Array, along: float, area_rect: Rect2
 	if !is_web && (along < WALL_END_MARGIN || along > wall[2] - WALL_END_MARGIN):
 		return
 	var is_hanging: bool = _is_hanging(prop_name)
-	var pos: Vector2 = wall[0] + wall[1] * along + Vector2(0, 8 if is_hanging else 16 + _props[prop_name].get("stand_out", 0))
+	var pos: Vector2 = wall[0] + wall[1] * along + Vector2(0, 8)
+	if !is_hanging:
+		pos.y += _get_base_width(prop_name, size_factor) * WALL_DISTANCE
 	if !area_rect.has_point(pos) || !_is_open_road(pos + Vector2(0, 4)):
+		return
+	if !is_hanging && _get_path_ends().any(func(end: Vector2) -> bool: return _ground_distance(pos, end) < PORTAL_DISTANCE):
 		return
 
 	var placement: Dictionary = _make_placement(prop_name, pos, size_factor)
@@ -891,6 +915,16 @@ func _add_corner_web(wall: Array, area_rect: Rect2):
 	sprite.z_index = 10
 	add_child(sprite)
 	_wall_rects.append(Rect2(wall[0] + Vector2(-60 if is_left else 0, -120), Vector2(60, 150)))
+
+
+# How wide the prop is where it stands on the ground
+func _get_base_width(prop_name: String, size_factor: float) -> float:
+	var placement: Dictionary = _make_placement(prop_name, Vector2.ZERO, size_factor)
+	if !_prop_shadows.has(prop_name):
+		return placement["rect"].size.x
+	var base: Array = _prop_shadows[prop_name]["base"]
+
+	return (base[1] - base[0]) * placement["scale"]
 
 
 func _is_hanging(prop_name: String) -> bool:
@@ -1007,26 +1041,30 @@ func _add_prop(placement: Dictionary):
 		"road":
 			sprite.z_index = 9
 			add_child(sprite)
+			_add_shadow_child(sprite, prop_name)
 #		NOTE: sorted with the creeps and walls on the road
 		"wall":
 			sprite.z_index = 10
 			add_child(sprite)
-			if raise == 0.0:
-				_add_shadow_child(sprite, texture.get_width())
+			_add_shadow_child(sprite, prop_name)
 #		NOTE: below the build area's marking and the towers
 		"stone":
 			sprite.z_index = 11
 			add_child(sprite)
+			_add_shadow_child(sprite, prop_name)
 #		NOTE: on plateau tops, like towers
 		_:
 			sprite.z_index = 20
 			sprite.set_meta("foot", _get_foot(placement))
 			var is_in_build_area: bool = _build_cells.has(_tile_map.local_to_map(pos)) || _build_cells.has(_tile_map.local_to_map(pos - Vector2(0, 128)))
 			(_build_layer if is_in_build_area else _wild_layer).add_child(sprite)
-			var width: float = placement["rect"].size.x * (0.6 if TREES.has(prop_name) else 1.0)
-			var shadow_size: Vector2 = Vector2(width * 1.05, width * 0.45)
-			if !NO_SHADOW.has(prop_name):
+			if TREES.has(prop_name):
+#				Soft, from the crown
+				var shadow_size: Vector2 = placement["rect"].size.x * Vector2(0.75, 0.34)
 				_shadows.rects[sprite] = Rect2(pos - Vector2(shadow_size.x * 0.5, shadow_size.y * 0.62), shadow_size)
+			if _prop_shadows.has(prop_name):
+				var shadow_scale: float = scale * _prop_shadows["shrink"]
+				_shadows.bases[sprite] = [_get_shadow_region(prop_name), pos + sprite.offset * scale, Vector2(-shadow_scale if sprite.flip_h else shadow_scale, shadow_scale)]
 	if SWAYING.has(prop_name):
 		sprite.material = _sway_material
 
@@ -1036,11 +1074,23 @@ func _add_prop(placement: Dictionary):
 		_add_smoke(sprite, texture.get_height(), Color(0.55, 0.75, 0.5) if prop_name == "cooking_pot" else Color(0.6, 0.6, 0.62))
 
 
-func _add_shadow_child(sprite: Sprite2D, width: float):
+func _get_shadow_region(prop_name: String) -> Rect2:
+	var region: Array = _prop_shadows[prop_name]["region"]
+
+	return Rect2(region[0], region[1], region[2], region[3])
+
+
+func _add_shadow_child(sprite: Sprite2D, prop_name: String):
+	if !_prop_shadows.has(prop_name):
+		return
 	var shadow: Sprite2D = Sprite2D.new()
-	shadow.texture = _shadow_texture
+	shadow.texture = SHADOWS_TEXTURE
+	shadow.region_enabled = true
+	shadow.region_rect = _get_shadow_region(prop_name)
 	shadow.show_behind_parent = true
-	shadow.scale = Vector2(width * 0.9, width * 0.36) / _shadow_texture.get_width()
+	shadow.position = sprite.offset
+	shadow.scale = Vector2.ONE * float(_prop_shadows["shrink"])
+	shadow.flip_h = sprite.flip_h
 	sprite.add_child(shadow)
 
 

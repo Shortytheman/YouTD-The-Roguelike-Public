@@ -1,94 +1,125 @@
-class_name RecordsPanel extends PanelContainer
+class_name RecordsPanel extends VBoxContainer
 
 
 # Shows the achievements of the active profile: which game
 # lengths were won on which difficulty and with which
 # workers, the best infinite run and unlocked towers.
 #
-# NOTE: UI is created programmatically. The panel has a
-# fixed size and scrolls, so it never changes size when the
-# profile changes.
+# NOTE: UI is created programmatically. The panel fills the menu
+# and scrolls, so it never changes size when the profile changes.
 
-const PANEL_SIZE: Vector2 = Vector2(760, 640)
 const WIN_MODES: Array[int] = [Constants.WAVE_COUNT_TRIAL, Constants.WAVE_COUNT_FULL, Constants.WAVE_COUNT_LONG, Constants.WAVE_COUNT_EPIC]
+const FONT_SIZE: int = 24
+const ROW_HEIGHT: float = 38
+const NAME_WIDTH: float = 260
+const CHECK_WIDTH: float = 28
+const MILESTONE_COUNT: int = 6
 
-var _label: RichTextLabel
+var _content: VBoxContainer
 
 
 func _ready():
-	custom_minimum_size = PANEL_SIZE
+	size_flags_vertical = Control.SIZE_EXPAND_FILL
+	var card: PanelContainer = MenuFrame.make_card(24)
+	card.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	add_child(card)
 
-	var vbox: VBoxContainer = VBoxContainer.new()
-	add_child(vbox)
+	var scroll: ScrollContainer = ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	card.add_child(MenuFrame.add_scroll_fade(scroll, MenuFrame.COLOR_CARD))
 
-	var title: Label = Label.new()
-	title.text = "Records"
-	title.theme_type_variation = &"LabelLarge"
-	title.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	vbox.add_child(title)
-
-	_label = RichTextLabel.new()
-	_label.bbcode_enabled = true
-	_label.fit_content = false
-	_label.scroll_active = true
-	_label.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	vbox.add_child(_label)
+	var margin: MarginContainer = MarginContainer.new()
+	margin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	margin.add_theme_constant_override("margin_right", 24)
+#	The last line can be scrolled out from under the fade
+	margin.add_theme_constant_override("margin_bottom", 32)
+	scroll.add_child(margin)
+	_content = VBoxContainer.new()
+	_content.add_theme_constant_override("separation", 4)
+	margin.add_child(_content)
 
 	update_records()
 	Progression.changed.connect(update_records)
 
 
 func update_records():
-	var text: String = ""
+	for child in _content.get_children():
+		_content.remove_child(child)
+		child.queue_free()
 
-	text += "[color=GOLD]Victories[/color]\n"
-	text += _get_victory_table()
-	text += " \n"
+	_add_heading("Victories")
+	_add_victories()
 
-	var record_list: Array = Progression.get_all_infinite_records()
 	var active_profile: String = Progression.get_active_profile_name()
 	var best_wave: int = 0
-	for record in record_list:
+	for record in Progression.get_all_infinite_records():
 		if record.get("profile", "") == active_profile:
 			best_wave = maxi(best_wave, int(record.get("wave", 0)))
-	if Progression.is_wave_count_unlocked(Constants.WAVE_COUNT_INFINITE):
-		text += "[color=GOLD]Best infinite run:[/color] %s\n \n" % ("wave %d" % best_wave if best_wave > 0 else "none yet")
-		text += "[color=GOLD]Endless milestones[/color] (unlocks in the infinite mode)\n%s\n \n" % RoguelikeRewards.get_endless_overview(6, best_wave)
+	var infinite_is_unlocked: bool = Progression.is_wave_count_unlocked(Constants.WAVE_COUNT_INFINITE)
 
-	var hero_line: Array[int] = Progression.get_hero_line()
-	text += "[color=GOLD]Workers unlocked:[/color] %d / %d\n" % [Progression.get_hero_unlock_count(), hero_line.size()]
-	text += "[color=GOLD]Paragon points:[/color] %d\n \n" % Progression.get_paragon_points()
+	_add_heading("Progress")
+	_add_row("Workers", "%d of %d unlocked" % [Progression.get_hero_unlock_count(), Progression.get_hero_line().size()])
+	_add_row("Paragon points", "%d to spend" % Progression.get_paragon_points())
+	if infinite_is_unlocked:
+		_add_row("Best infinite run", "Wave %d" % best_wave if best_wave > 0 else "None yet")
 
-	text += "[color=GOLD]Unlocked unique towers[/color]\n"
-	text += _get_unlocked_towers_text()
+		_add_heading("Infinite milestones")
+		_add_milestones(best_wave)
 
-	_label.text = text
+	_add_heading("Unique towers")
+	_add_unlocked_towers()
 
 
 #########################
 ###      Private      ###
 #########################
 
-func _get_victory_table() -> String:
+func _add_heading(text: String):
+	if _content.get_child_count() > 0:
+		var gap: Control = Control.new()
+		gap.custom_minimum_size.y = 16
+		_content.add_child(gap)
+	_content.add_child(MenuFrame.make_label(text, MenuFrame.FONT_CARD_TITLE, MenuFrame.COLOR_TITLE))
+
+
+# A name in a quiet color, and next to it what it's about. Long
+# texts wrap in their own column.
+func _add_row(row_name: String, text: String, name_color: Color = MenuFrame.COLOR_MUTED, text_color: Color = MenuFrame.COLOR_TEXT) -> HBoxContainer:
+	var row: HBoxContainer = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 16)
+	_content.add_child(row)
+	var name_label: Label = MenuFrame.make_label(row_name, FONT_SIZE, name_color)
+	name_label.custom_minimum_size.x = NAME_WIDTH
+	name_label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	name_label.size_flags_vertical = Control.SIZE_FILL
+	row.add_child(name_label)
+	var text_label: Label = MenuFrame.make_label(text, FONT_SIZE, text_color)
+	text_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	text_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(text_label)
+
+	return row
+
+
+# How often each game length was won on each difficulty
+func _add_victories():
 	var difficulty_list: Array = Difficulty.enm.values()
-	var text: String = "[table=%d]" % (difficulty_list.size() + 1)
+	var grid: GridContainer = GridContainer.new()
+	grid.columns = difficulty_list.size() + 1
+	grid.add_theme_constant_override("h_separation", 16)
+	grid.add_theme_constant_override("v_separation", 0)
+	_content.add_child(grid)
 
-	text += "[cell][color=GRAY]Mode[/color]     [/cell]"
+	_add_victory_cell(grid, "", MenuFrame.COLOR_MUTED, true)
 	for difficulty in difficulty_list:
-		text += "[cell]%s   [/cell]" % Difficulty.convert_to_colored_string(difficulty)
-
+		_add_victory_cell(grid, Difficulty.get_display_string(difficulty), MenuFrame.COLOR_MUTED)
 	for wave_count in WIN_MODES:
-		text += "[cell]%s     [/cell]" % MatchConfig.get_game_length_display_string(wave_count)
-
+		_add_victory_cell(grid, MatchConfig.get_game_length_display_string(wave_count), MenuFrame.COLOR_TEXT, true)
 		for difficulty in difficulty_list:
-			var record: Dictionary = Progression.get_win_record(wave_count, difficulty)
-			var count: int = record["count"]
-			var cell_text: String = "[color=GOLD]%dx[/color]" % count if count > 0 else "[color=GRAY]-[/color]"
-			text += "[cell]%s[/cell]" % cell_text
+			var count: int = Progression.get_win_record(wave_count, difficulty)["count"]
+			_add_victory_cell(grid, "%d" % count if count > 0 else "-", MenuFrame.COLOR_TITLE if count > 0 else MenuFrame.COLOR_OFF)
 
-	text += "[/table]\n"
-
-#	Workers which won each mode, on any difficulty
+#	Workers which won each length, on any difficulty
 	for wave_count in WIN_MODES:
 		var builder_names: Array[String] = []
 		for difficulty in difficulty_list:
@@ -98,41 +129,45 @@ func _get_victory_table() -> String:
 					builder_names.append(builder_name)
 
 		if !builder_names.is_empty():
-			text += "%s won with: %s\n" % [MatchConfig.get_game_length_display_string(wave_count), ", ".join(builder_names)]
-
-	return text
+			_add_row("%s won with" % MatchConfig.get_game_length_display_string(wave_count), ", ".join(builder_names))
 
 
-func _get_unlocked_towers_text() -> String:
-	var text: String = ""
+func _add_victory_cell(grid: GridContainer, text: String, color: Color, is_name: bool = false):
+	var label: Label = MenuFrame.make_label(text, FONT_SIZE, color)
+	label.custom_minimum_size = Vector2(NAME_WIDTH if is_name else 0.0, ROW_HEIGHT)
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	if !is_name:
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	grid.add_child(label)
 
+
+func _add_milestones(best_wave: int):
+	for line in RoguelikeRewards.get_endless_line_list(MILESTONE_COUNT):
+		var is_reached: bool = best_wave >= line["level"]
+		var row: HBoxContainer = _add_row("Wave %d" % line["level"], line["text"], MenuFrame.COLOR_GOOD if is_reached else MenuFrame.COLOR_MUTED)
+#		A green check in a column of its own
+		var check: TextureRect = MenuFrame.make_picture(preload("res://art/ui/menu/check.png") if is_reached else null, Vector2(CHECK_WIDTH, 24))
+		row.add_child(check)
+		row.move_child(check, 0)
+		row.get_child(1).custom_minimum_size.x = NAME_WIDTH - CHECK_WIDTH - 16
+	_add_row("", "And so on, every %d waves" % RoguelikeRewards.ENDLESS_MILESTONE_EVERY, MenuFrame.COLOR_MUTED, MenuFrame.COLOR_MUTED)
+
+
+func _add_unlocked_towers():
 	for element in Element.get_list():
-		var unlocked_names: Array[String] = []
-		var total: int = 0
-
+		var family_list: Array = []
 		for tower_id in TowerProperties.get_tower_id_list():
 			var is_first_tier_unique: bool = TowerProperties.get_rarity(tower_id) == Rarity.enm.UNIQUE && TowerProperties.get_tier(tower_id) == 1
-			if !is_first_tier_unique || TowerProperties.get_element(tower_id) != element || HybridTowers.is_hybrid(tower_id):
-				continue
-
-			total += 1
-			if Progression.is_family_unlocked(TowerProperties.get_family(tower_id)):
-				unlocked_names.append(TowerProperties.get_display_name(tower_id))
-
-		unlocked_names.sort()
-		text += "%s %d/%d: %s\n" % [Element.convert_to_colored_string(element), unlocked_names.size(), total, ", ".join(unlocked_names)]
+			if is_first_tier_unique && TowerProperties.get_element(tower_id) == element && !HybridTowers.is_hybrid(tower_id):
+				family_list.append(tower_id)
+		_add_tower_row(Element.get_display_string(element), family_list, Element.get_color(element))
 
 #	Unique hybrids get their own line
-	var hybrid_names: Array[String] = []
-	var hybrid_total: int = 0
-	for tower_id in HybridTowers.get_first_tier_list():
-		if TowerProperties.get_rarity(tower_id) != Rarity.enm.UNIQUE:
-			continue
+	_add_tower_row("Hybrids", HybridTowers.get_first_tier_list().filter(func(tower_id: int) -> bool: return TowerProperties.get_rarity(tower_id) == Rarity.enm.UNIQUE), MenuFrame.COLOR_MUTED)
 
-		hybrid_total += 1
-		if Progression.is_family_unlocked(TowerProperties.get_family(tower_id)):
-			hybrid_names.append(TowerProperties.get_display_name(tower_id))
-	hybrid_names.sort()
-	text += "Hybrids %d/%d: %s\n" % [hybrid_names.size(), hybrid_total, ", ".join(hybrid_names)]
 
-	return text
+func _add_tower_row(row_name: String, tower_list: Array, color: Color):
+	var name_list: Array = tower_list.filter(func(tower_id: int) -> bool: return Progression.is_family_unlocked(TowerProperties.get_family(tower_id))).map(func(tower_id: int) -> String: return TowerProperties.get_display_name(tower_id))
+	name_list.sort()
+	_add_row("%s  %d/%d" % [row_name, name_list.size(), tower_list.size()], ", ".join(name_list) if !name_list.is_empty() else "None yet", color, MenuFrame.COLOR_TEXT if !name_list.is_empty() else MenuFrame.COLOR_OFF)

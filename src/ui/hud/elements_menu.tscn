@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://bg77tobjy7jgy"]
+[gd_scene load_steps=17 format=3 uid="uid://bg77tobjy7jgy"]
 
 [ext_resource type="Script" path="res://src/ui/hud/elements_menu.gd" id="2_ge6sb"]
 [ext_resource type="PackedScene" uid="uid://bpdanpr2im0gg" path="res://src/ui/buttons/element_button.tscn" id="2_w3jvl"]
@@ -11,20 +11,10 @@
 [ext_resource type="Texture2D" uid="uid://3aghxlv6b4hb" path="res://resources/icons/elements/iron.tres" id="9_kb0cq"]
 [ext_resource type="Texture2D" uid="uid://b58m66c4f8n2n" path="res://resources/icons/elements/astral.tres" id="10_41iut"]
 [ext_resource type="Texture2D" uid="uid://c7uoycvu5ii8v" path="res://resources/icons/hud/dice.tres" id="10_qe6ob"]
-[ext_resource type="Texture2D" uid="uid://dex1xjcdq1fv7" path="res://resources/ui_textures/rect_container_m.tres" id="10_wf4k3"]
+[ext_resource type="StyleBox" path="res://resources/theme/menu/title_plate.tres" id="title_plate"]
+[ext_resource type="StyleBox" path="res://resources/theme/menu/window_small.tres" id="window_small"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_touq2"]
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_j6gup"]
-content_margin_left = 20.0
-content_margin_right = 20.0
-content_margin_bottom = 5.0
-texture = ExtResource("10_wf4k3")
-texture_margin_left = 13.9504
-texture_margin_top = 14.0
-texture_margin_right = 14.0
-texture_margin_bottom = 13.9504
-modulate_color = Color(0.588235, 0.588235, 0.588235, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wh5fy"]
 atlas = ExtResource("7_yfjau")
@@ -47,6 +37,7 @@ _roll_towers_button = NodePath("TabContainer/MainTab/MarginContainer2/GridContai
 
 [node name="TabContainer" type="TabContainer" parent="."]
 layout_mode = 2
+theme_override_styles/panel = ExtResource("window_small")
 current_tab = 0
 tabs_visible = false
 
@@ -111,8 +102,9 @@ theme_override_constants/margin_top = -15
 [node name="TitleLabel" type="Label" parent="MarginContainer"]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
+theme_override_colors/font_color = Color(0.909804, 0.764706, 0.415686, 1)
 theme_override_font_sizes/font_size = 26
-theme_override_styles/normal = SubResource("StyleBoxTexture_j6gup")
+theme_override_styles/normal = ExtResource("title_plate")
 text = "ELEMENTS_MENU_TITLE"
 horizontal_alignment = 1
 

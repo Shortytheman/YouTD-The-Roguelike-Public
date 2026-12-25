@@ -21,6 +21,10 @@ func create_animated(effect_path: String, effect_pos: Vector3, facing: float) ->
 		return 0
 
 	var id: int = effects_container.create_animated(effect_path, effect_pos, facing)
+#	The screen is too busy for more effects, see VisualBudget
+	if id == 0:
+		return 0
+
 	set_auto_destroy_enabled(id, true)
 
 #	NOTE: by default, set z_index of effect to 100 so that
@@ -51,6 +55,13 @@ func create_simple_at_unit(effect_path: String, unit: Unit, body_part: Unit.Body
 		push_error("null unit passed to Effect.create_simple_at_unit()")
 		
 		return create_animated(effect_path, Vector3.ZERO, 0.0)
+
+#	NOTE: checked here already, to not work out the position for
+#	an effect that won't be made. Late in a run that's most of
+#	them.
+	var effects_container: Node = get_tree().get_root().get_node_or_null("GameScene/World/EffectsContainer")
+	if effects_container != null && VisualBudget.is_used_up(VisualBudget.Kind.EFFECT, effect_path, effects_container.get_child_count()):
+		return 0
 
 	var effect_pos: Vector3 = unit.get_body_part_position(body_part)
 	effect_pos.z += z_offset
@@ -122,6 +133,9 @@ func set_scale(effect_id: int, scale: float):
 
 
 func set_color(effect_id: int, color: Color):
+	if effect_id == 0:
+		return
+
 	var effect: Node2D = _get_effect(effect_id)
 	if effect == null:
 		return

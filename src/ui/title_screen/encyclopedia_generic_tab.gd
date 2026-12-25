@@ -84,6 +84,9 @@ signal close_pressed()
 	Rarity.enm.UNIQUE: _unique_label,
 }
 
+var _shown_frame: Panel
+
+
 #########################
 ###     Built-in      ###
 #########################
@@ -124,12 +127,46 @@ func _ready() -> void:
 
 	for container in [_item_type_filter_container, _element_filter_container, _rarity_check_map[Rarity.enm.COMMON].get_parent()]:
 		_make_filter_chips(container)
+	_arrange()
 
 
-const FILTER_CHIP_HEIGHT: int = 52
-const FILTER_CHIP_FONT_SIZE: int = 28
+const FILTER_CHIP_HEIGHT: int = 48
+const FILTER_CHIP_FONT_SIZE: int = 26
+const GRID_COLUMNS: int = 8
+const SEARCH_SIZE: Vector2 = Vector2(480, 56)
 
 var _empty_icon: Texture2D = ImageTexture.create_from_image(Image.create_empty(1, 1, false, Image.FORMAT_RGBA8))
+
+
+# Tabs and search in one row, icons on the left, details in a
+# card on the right
+func _arrange():
+	var header: HBoxContainer = _search_text_edit.get_parent()
+	header.get_node("Label").hide()
+	var gap: Control = Control.new()
+	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	header.add_child(gap)
+	header.move_child(_search_text_edit, -1)
+	_search_text_edit.custom_minimum_size = SEARCH_SIZE
+	_search_text_edit.placeholder_text = "Search by name"
+	_search_text_edit.clear_button_enabled = true
+	_search_text_edit.add_theme_font_size_override("font_size", MenuFrame.FONT_BODY)
+	$CloseButton.hide()
+
+	_button_grid.columns = GRID_COLUMNS
+	var scroll: ScrollContainer = _button_grid.get_parent()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	var cards: HBoxContainer = $HBoxContainer
+	cards.add_theme_constant_override("separation", 24)
+	$HBoxContainer/PanelContainer.size_flags_horizontal = Control.SIZE_FILL
+	_button_grid.add_theme_constant_override("h_separation", 4)
+	_button_grid.add_theme_constant_override("v_separation", 6)
+	$HBoxContainer/PanelContainer.add_theme_stylebox_override("panel", MenuFrame.make_card_style(false, 6))
+	$HBoxContainer/PanelContainer2.add_theme_stylebox_override("panel", MenuFrame.make_card_style(false, 14))
+	_selected_name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_selected_name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_selected_name_label.add_theme_font_size_override("font_size", MenuFrame.FONT_SECTION)
+	_selected_name_label.add_theme_color_override("font_color", MenuFrame.COLOR_TITLE)
 
 
 # Turns each checkbox and its label in a filter row into one
@@ -186,6 +223,12 @@ func _make_filter_chip_style(color: Color, pressed: bool, hovered: bool) -> Styl
 ###       Public      ###
 #########################
 
+func add_tab_button(button: Button, index: int):
+	var header: HBoxContainer = _search_text_edit.get_parent()
+	header.add_child(button)
+	header.move_child(button, index)
+
+
 func set_item_type_filters_visible(value: bool):
 	_item_type_filter_container.visible = value
 
@@ -196,6 +239,24 @@ func set_element_filters_visible(value: bool):
 
 func add_button_to_grid(button: Button):
 	_button_grid.add_child(button)
+	button.pressed.connect(mark_button.bind(button))
+
+
+# A gold frame on the button whose details are shown
+func mark_button(button: Button):
+	if _shown_frame == null:
+		_shown_frame = Panel.new()
+		var style: StyleBoxFlat = StyleBoxFlat.new()
+		style.draw_center = false
+		style.border_color = MenuFrame.COLOR_TITLE
+		style.set_border_width_all(4)
+		style.set_corner_radius_all(4)
+		_shown_frame.add_theme_stylebox_override("panel", style)
+		_shown_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if _shown_frame.get_parent() != null:
+		_shown_frame.get_parent().remove_child(_shown_frame)
+	button.add_child(_shown_frame)
+	_shown_frame.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 
 func set_selected_tower_id(tower_id: int, not_unlocked: bool = false):

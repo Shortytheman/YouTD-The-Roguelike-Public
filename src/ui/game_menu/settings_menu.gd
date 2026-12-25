@@ -35,9 +35,13 @@ var _setting_to_slider_map: Dictionary
 # While the controls are filled in, their signals change nothing
 var _is_loading: bool = false
 var _sfx_volume: HSlider
+var _columns: HBoxContainer
 
-const COLUMN_SEPARATION: int = 20
-const SIZE_BUTTON_SIZE: Vector2 = Vector2(130, 44)
+const WINDOW_SIZE: Vector2 = Vector2(1400, 1060)
+const COLUMN_SEPARATION: int = 24
+const SECTION_PADDING: float = 24
+const COMBO_SIZE: Vector2 = Vector2(0, 54)
+const SIZE_BUTTON_SIZE: Vector2 = Vector2(0, 50)
 
 # Shown at the bottom of the menu, for reading only
 const CONTROLS_LIST: Array = [
@@ -108,9 +112,10 @@ func _ready():
 	_sfx_volume.value_changed.connect(_on_sfx_volume_changed)
 
 #	Every change applies right away, so there is only Back
-	$MarginContainer/VBoxContainer/HBoxContainer/OkButton.text = "Back"
-	$MarginContainer/VBoxContainer/HBoxContainer/CancelButton.hide()
-	_apply_button.hide()
+	var frame: MenuFrame = MenuFrame.create(self, "Settings", WINDOW_SIZE)
+	_columns.reparent(frame.body, false)
+	$MarginContainer.hide()
+	frame.add_back(func(): ok_pressed.emit())
 
 
 #########################
@@ -147,32 +152,17 @@ func _hide_removed_settings():
 	var section_display: Node = _display_mode_combo.get_parent()
 	section_display.get_node("ProjectileDensityLabel").hide()
 
-#	Framed buttons, the chosen size has a gold frame
+#	The chosen size has a gold frame
 	for button in _interface_size_button_to_size_map.keys():
 		button.flat = false
 		button.custom_minimum_size = SIZE_BUTTON_SIZE
-		button.add_theme_color_override("font_pressed_color", Color.GOLD)
-		button.add_theme_color_override("font_hover_pressed_color", Color.GOLD)
-		button.add_theme_stylebox_override("normal", _make_size_button_style(Color(0.4, 0.4, 0.45), 0.35))
-		button.add_theme_stylebox_override("hover", _make_size_button_style(Color(0.75, 0.75, 0.8), 0.35))
-		button.add_theme_stylebox_override("pressed", _make_size_button_style(Color.GOLD, 0.6))
-		button.add_theme_stylebox_override("hover_pressed", _make_size_button_style(Color.GOLD, 0.6))
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		button.remove_theme_color_override("font_color")
+		button.add_theme_color_override("font_pressed_color", MenuFrame.COLOR_TITLE)
+		button.add_theme_color_override("font_hover_pressed_color", MenuFrame.COLOR_TITLE)
 
 	_damage_numbers.text = "Damage numbers"
 	_damage_numbers.tooltip_text = "Show damage numbers over creeps for critical hits and spells"
-
-
-# NOTE: the frame has the same width in every state, so the
-# buttons never change size
-func _make_size_button_style(border_color: Color, opacity: float) -> StyleBoxFlat:
-	var style: StyleBoxFlat = StyleBoxFlat.new()
-	style.bg_color = Color(0, 0, 0, opacity)
-	style.border_color = border_color
-	style.set_border_width_all(2)
-	style.set_corner_radius_all(4)
-	style.set_content_margin_all(8)
-
-	return style
 
 
 # The misc section only has the sound volume
@@ -197,6 +187,7 @@ func _arrange_in_columns():
 	var columns: HBoxContainer = HBoxContainer.new()
 	columns.add_theme_constant_override("separation", COLUMN_SEPARATION)
 	content.add_child(columns)
+	_columns = columns
 
 	var controls_section: Control = content.get_node("SectionControls")
 	for section_list in [
@@ -210,6 +201,45 @@ func _arrange_in_columns():
 		columns.add_child(column)
 		for section in section_list:
 			section.reparent(column, false)
+			_style_section(section)
+
+
+func _style_section(section: PanelContainer):
+#	The lowest box of each column reaches the bottom
+	section.size_flags_vertical = Control.SIZE_EXPAND_FILL if section.get_child(0).get_children().any(func(child: Node) -> bool: return child is GridContainer) else Control.SIZE_FILL
+	section.add_theme_stylebox_override("panel", MenuFrame.make_card_style(false, SECTION_PADDING))
+	for child in section.get_child(0).get_children():
+		if child is Label && child.theme_type_variation == &"LabelLarge":
+			child.theme_type_variation = &""
+			child.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+			child.add_theme_font_size_override("font_size", MenuFrame.FONT_SECTION)
+			child.add_theme_color_override("font_color", MenuFrame.COLOR_TITLE)
+		elif child is Label:
+			child.add_theme_color_override("font_color", MenuFrame.COLOR_MUTED)
+		elif child is OptionButton:
+			child.size_flags_horizontal = Control.SIZE_FILL
+			child.custom_minimum_size = COMBO_SIZE
+		elif child is HSlider && child.visible:
+			_add_slider_value(child)
+
+
+# The slider fills the row, with its value in percent behind it
+func _add_slider_value(slider: HSlider):
+	var row: HBoxContainer = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 16)
+	slider.get_parent().add_child(row)
+	row.get_parent().move_child(row, slider.get_index())
+	slider.reparent(row, false)
+	slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	slider.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	slider.custom_minimum_size.y = 36
+	var value_label: Label = MenuFrame.make_label("", MenuFrame.FONT_BODY)
+	value_label.custom_minimum_size.x = 80
+	value_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	row.add_child(value_label)
+	var show_value: Callable = func(value: float): value_label.text = "%d%%" % roundi(value * 100)
+	slider.value_changed.connect(show_value)
+	show_value.call(slider.value)
 
 
 func _get_section(control: Control) -> Control:
@@ -219,10 +249,9 @@ func _get_section(control: Control) -> Control:
 func _add_controls_list():
 	var section: PanelContainer = PanelContainer.new()
 	section.name = "SectionControls"
-	section.add_theme_stylebox_override("panel", _display_mode_combo.get_parent().get_parent().get_theme_stylebox("panel"))
 	_display_mode_combo.get_parent().get_parent().get_parent().add_child(section)
 	var box: VBoxContainer = VBoxContainer.new()
-	box.add_theme_constant_override("separation", 10)
+	box.add_theme_constant_override("separation", 14)
 	section.add_child(box)
 
 	var title: Label = Label.new()
@@ -234,11 +263,12 @@ func _add_controls_list():
 	var grid: GridContainer = GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 30)
+	grid.add_theme_constant_override("v_separation", 6)
 	box.add_child(grid)
 	for row in CONTROLS_LIST:
 		var key_label: Label = Label.new()
 		key_label.text = row[0]
-		key_label.add_theme_color_override("font_color", Color.GOLD)
+		key_label.add_theme_color_override("font_color", MenuFrame.COLOR_TITLE)
 		grid.add_child(key_label)
 		var action_label: Label = Label.new()
 		action_label.text = row[1]

@@ -188,7 +188,7 @@ func _create_side_buttons():
 	_boons_badge = Label.new()
 	_boons_badge.text = "!"
 	_boons_badge.add_theme_font_size_override("font_size", 30)
-	_boons_badge.add_theme_color_override("font_color", Color.GOLD)
+	_boons_badge.add_theme_color_override("font_color", MenuFrame.COLOR_TITLE)
 	_boons_badge.add_theme_color_override("font_outline_color", Color.BLACK)
 	_boons_badge.add_theme_constant_override("outline_size", 8)
 	_boons_badge.position = Vector2(SIDE_BUTTON_SIZE.x - 18, -8)
@@ -197,7 +197,7 @@ func _create_side_buttons():
 
 	_merchant_button = _make_icon_button(load("res://art/portraits/merchant.png"))
 	_merchant_button.pressed.connect(_on_merchant_button_pressed)
-	_merchant_button.mouse_entered.connect(func(): ButtonTooltip.show_tooltip(_merchant_button, "[color=GOLD]Merchant[/color]\nRare item, item rerolls and boon rerolls, for gold. Visits every %d waves." % RoguelikeRun.MERCHANT_EVERY))
+	_merchant_button.mouse_entered.connect(func(): ButtonTooltip.show_tooltip(_merchant_button, "[color=#e8c36a]Merchant[/color]\nRare item, item rerolls and boon rerolls, for gold. Visits every %d waves." % RoguelikeRun.MERCHANT_EVERY))
 	column.add_child(_merchant_button)
 
 
@@ -241,7 +241,7 @@ func _make_panel() -> PanelContainer:
 func _make_title(text: String) -> Label:
 	var label: Label = Label.new()
 	label.text = text
-	label.add_theme_color_override("font_color", Color.GOLD)
+	label.add_theme_color_override("font_color", MenuFrame.COLOR_TITLE)
 	label.add_theme_font_size_override("font_size", 30)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
@@ -270,7 +270,7 @@ func _make_card_button(card_size: Vector2, border: Color = BORDER, border_hover:
 
 
 # Icon, name and text in a card, centered
-func _fill_card(card: Control, icon: Texture2D, icon_size: Vector2, title: String, text: String, bottom: String = "", bottom_color: Color = Color.GOLD, top: String = "", top_color: Color = Color.GOLD):
+func _fill_card(card: Control, icon: Texture2D, icon_size: Vector2, title: String, text: String, bottom: String = "", bottom_color: Color = MenuFrame.COLOR_TITLE, top: String = "", top_color: Color = MenuFrame.COLOR_TITLE):
 	var box: VBoxContainer = VBoxContainer.new()
 	box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	box.offset_left = 10
@@ -302,7 +302,7 @@ func _fill_card(card: Control, icon: Texture2D, icon_size: Vector2, title: Strin
 	var title_label: Label = Label.new()
 	title_label.text = title
 	title_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title_label.add_theme_color_override("font_color", Color.GOLD)
+	title_label.add_theme_color_override("font_color", MenuFrame.COLOR_TITLE)
 	title_label.add_theme_font_size_override("font_size", 25)
 	title_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.add_child(title_label)
@@ -400,7 +400,7 @@ func _create_merchant_panel():
 	header_text.add_child(greeting)
 
 	_merchant_gold_label = Label.new()
-	_merchant_gold_label.add_theme_color_override("font_color", Color.GOLD)
+	_merchant_gold_label.add_theme_color_override("font_color", MenuFrame.COLOR_TITLE)
 	_merchant_gold_label.add_theme_font_size_override("font_size", 23)
 	header_text.add_child(_merchant_gold_label)
 
@@ -428,7 +428,7 @@ func _create_owned_panel():
 	box.add_child(_make_title("Your run"))
 
 	_owned_countdown_label = Label.new()
-	_owned_countdown_label.add_theme_color_override("font_color", Color.GOLD)
+	_owned_countdown_label.add_theme_color_override("font_color", MenuFrame.COLOR_TITLE)
 	_owned_countdown_label.add_theme_font_size_override("font_size", 23)
 	_owned_countdown_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(_owned_countdown_label)
@@ -445,7 +445,7 @@ func _create_owned_panel():
 	scroll.add_child(content)
 
 	_owned_boons_title = Label.new()
-	_owned_boons_title.add_theme_color_override("font_color", Color.GOLD)
+	_owned_boons_title.add_theme_color_override("font_color", MenuFrame.COLOR_TITLE)
 	_owned_boons_title.add_theme_font_size_override("font_size", 22)
 	content.add_child(_owned_boons_title)
 
@@ -563,10 +563,10 @@ func _get_owned_text() -> String:
 		if !ascensions.is_empty():
 			ascended_lines.append("[b]%s[/b] (ascended %d %s)\n%s" % [tower.get_display_name(), ascensions.size(), "time" if ascensions.size() == 1 else "times", Ascension.get_summary(ascensions)])
 
-	text += " \n[b][color=GOLD]Relics[/color][/b]\n"
+	text += " \n[b][color=#e8c36a]Relics[/color][/b]\n"
 	text += "\n".join(relic_lines) + "\n" if !relic_lines.is_empty() else "No relics yet. Some boons give one.\n"
 
-	text += " \n[b][color=GOLD]Ascended towers[/color][/b]\n"
+	text += " \n[b][color=#e8c36a]Ascended towers[/color][/b]\n"
 	text += "\n".join(ascended_lines) + "\n" if !ascended_lines.is_empty() else "No ascended towers yet. A tower at max level can ascend with the star next to its level.\n"
 
 	return text
@@ -642,7 +642,7 @@ func _update_boons():
 		_boon_cards.add_child(card)
 
 	if offer != _hidden_offer:
-		_show_centered(_boon_panel, 110)
+		_show_centered(_boon_panel, 148)
 		if offer != _announced_offer:
 			_announced_offer = offer.duplicate()
 			SFX.play_sfx(SfxPaths.BOON_OFFER)
@@ -763,15 +763,15 @@ func _on_boons_button_pressed():
 
 	_owned_panel.hide()
 	_hidden_offer = []
-	_show_centered(_boon_panel, 110)
+	_show_centered(_boon_panel, 148)
 
 
 func _on_boons_button_mouse_entered():
-	var text: String = "[color=GOLD]Boons[/color]\nAfter every boss wave (every %d waves) you choose a boon for your towers." % RoguelikeRun.BOON_EVERY
+	var text: String = "[color=#e8c36a]Boons[/color]\nAfter every boss wave (every %d waves) you choose a boon for your towers." % RoguelikeRun.BOON_EVERY
 	if _run.get_waiting_offer_count() > 0:
-		text += "\n[color=GOLD]A boon is waiting, click to choose.[/color]"
+		text += "\n[color=#e8c36a]A boon is waiting, click to choose.[/color]"
 	else:
-		text += "\n[color=GOLD]Click to see your boons, relics and ascended towers.[/color]"
+		text += "\n[color=#e8c36a]Click to see your boons, relics and ascended towers.[/color]"
 
 	var key_counts: Dictionary = {}
 	for key in _run.get_boon_list():
@@ -786,7 +786,7 @@ func _on_boons_button_mouse_entered():
 #	The Strategist: the next offer is known
 	var next_offer: Array = _run.get_next_offer()
 	if !next_offer.is_empty():
-		text += "\n \n[color=GOLD]Next offer (Strategist):[/color]"
+		text += "\n \n[color=#e8c36a]Next offer (Strategist):[/color]"
 		for key in next_offer:
 			var tier: Boons.Tier = Boons.get_tier(key)
 			text += "\n- [color=#%s]%s (%s)[/color]: %s" % [Boons.TIER_COLORS[tier].to_html(false), Boons.get_display_name(key), Boons.TIER_NAMES[tier], Boons.get_text(key)]

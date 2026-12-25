@@ -104,7 +104,7 @@ func _show_wave_list(wave_list: Array[Wave]):
 
 	text += "[table=5]"
 
-	text += "[cell][color=GOLD]%s[/color][/cell][cell][color=GOLD]%s[/color][/cell][cell][color=GOLD]%s[/color][/cell][cell][color=GOLD]%s[/color][/cell][cell][color=GOLD]%s[/color][/cell]" % [tr("WAVE_STATUS_COLUMN_LEVEL"), tr("WAVE_STATUS_COLUMN_SIZE"), tr("WAVE_STATUS_COLUMN_RACE"), tr("WAVE_STATUS_COLUMN_ARMOR"), tr("WAVE_STATUS_COLUMN_SPECIAL")]
+	text += "[cell][color=#e8c36a]%s[/color][/cell][cell][color=#e8c36a]%s[/color][/cell][cell][color=#e8c36a]%s[/color][/cell][cell][color=#e8c36a]%s[/color][/cell][cell][color=#e8c36a]%s[/color][/cell]" % [tr("WAVE_STATUS_COLUMN_LEVEL"), tr("WAVE_STATUS_COLUMN_SIZE"), tr("WAVE_STATUS_COLUMN_RACE"), tr("WAVE_STATUS_COLUMN_ARMOR"), tr("WAVE_STATUS_COLUMN_SPECIAL")]
 
 	for wave in wave_list:
 		var level: int = wave.get_level()

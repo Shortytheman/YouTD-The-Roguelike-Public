@@ -172,7 +172,7 @@ static func summary_to_text(summary: Dictionary, list_unlocks: bool = true) -> S
 	var wave_count: int = summary["wave_count"]
 	var endless_wave: int = summary.get("endless_wave", 0)
 	if endless_wave > 0:
-		text += "[color=GOLD]Endless milestone: wave %d reached![/color]\n \n" % endless_wave
+		text += "[color=GOLD]Infinite milestone: wave %d reached![/color]\n \n" % endless_wave
 	else:
 		text += "[color=GOLD]You won the %s mode.[/color]\n \n" % MatchConfig.get_game_length_display_string(wave_count)
 
@@ -314,11 +314,10 @@ static func get_endless_reward(level: int) -> Dictionary:
 	}
 
 
-# "Wave 160: 1 main element tower, 1 random tower, 1 worker,
-# 1 hybrid tower", for the first count milestones. Milestones up
-# to best_wave are shown as reached.
-static func get_endless_overview(count: int, best_wave: int = 0) -> String:
-	var lines: Array[String] = []
+# What the first milestones give, as a list of dictionaries with
+# "level" and "text"
+static func get_endless_line_list(count: int) -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
 	for i in range(count):
 		var level: int = ENDLESS_FIRST_MILESTONE + i * ENDLESS_MILESTONE_EVERY
 		var reward: Dictionary = get_endless_reward(level)
@@ -326,9 +325,21 @@ static func get_endless_overview(count: int, best_wave: int = 0) -> String:
 		if reward["heroes"] > 0:
 			parts.append("%d worker" % reward["heroes"])
 		parts.append("1 hybrid tower")
-		var first_text: String = " (counts as a win)" if i == 0 else ""
-		var line: String = "Wave %d%s: %s" % [level, first_text, ", ".join(parts)]
-		if best_wave >= level:
+		if i == 0:
+			parts.append("counts as a win")
+		result.append({"level": level, "text": ", ".join(parts)})
+
+	return result
+
+
+# "Wave 160: 1 main element tower, 1 random tower, 1 worker,
+# 1 hybrid tower", for the first count milestones. Milestones up
+# to best_wave are shown as reached.
+static func get_endless_overview(count: int, best_wave: int = 0) -> String:
+	var lines: Array[String] = []
+	for milestone in get_endless_line_list(count):
+		var line: String = "Wave %d: %s" % [milestone["level"], milestone["text"]]
+		if best_wave >= milestone["level"]:
 			line = "[color=LIME_GREEN]%s (reached)[/color]" % line
 		lines.append(line)
 	lines.append("...and so on every %d waves." % ENDLESS_MILESTONE_EVERY)

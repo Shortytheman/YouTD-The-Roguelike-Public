@@ -13,12 +13,13 @@ const MAX_SELECTION_VISUAL_SIZE: float = 120.0
 # Soft shadow on the ground under every creep, so it doesn't
 # look like it floats. Air creeps get a smaller, fainter one
 # on the ground below them.
-const SHADOW_WIDTH_RATIO: float = 0.55
-const SHADOW_VISIBLE_RATIO: float = 0.8
-const SHADOW_ALPHA: float = 0.5
+# Made by tools/map_art/make_shadows.py
+const SHADOW_TEXTURE: Texture2D = preload("res://art/map/shadows/creep.png")
+const SHADOW_WIDTH_RATIO: float = 0.75
+const SHADOW_VISIBLE_RATIO: float = 1.05
+const SHADOW_ALPHA: float = 0.85
 const AIR_SHADOW_SCALE: float = 0.7
-const AIR_SHADOW_ALPHA: float = 0.3
-static var _shadow_texture: Texture2D = null
+const AIR_SHADOW_ALPHA: float = 0.5
 
 const slow_run_animations: Array[String] = ["slow_run_E", "slow_run_S", "slow_run_W", "slow_run_N"]
 const fly_animations: Array[String] = ["fly_E", "fly_SE", "fly_S", "fly_SW", "fly_W", "fly_NW", "fly_N", "fly_NE"]
@@ -31,6 +32,14 @@ var _category: CreepCategory.enm
 var _armor_type: ArmorType.enm
 var _current_path_index: int = 0
 var _facing_angle: float = 0.0
+# The path's points in wc3 coordinates, see _get_path_points()
+var _path_points: PackedVector2Array = []
+# The walking animation for _facing_angle, it's only looked up
+# again when the creep turns
+var _walk_animation: StringName = &""
+var _walk_animation_angle: float = -1.0
+var _speed_scale: float = -1.0
+var _shadow_width: float = 0.0
 var _spawn_level: int
 var _special_list: Array[int] = []
 var _target_height: float = 0.0
@@ -110,17 +119,19 @@ func update(delta: float):
 
 #	NOTE: need to also play animation for outline, so it
 #	matches sprite
-	var creep_animation: String = _get_creep_animation()
+	var creep_animation: StringName = _get_creep_animation()
 	var selection_outline: Node2D = get_selection_outline()
 #	NOTE: only started when it changes, not on every tick
-	if _sprite.animation != StringName(creep_animation) || !_sprite.is_playing():
+	if _sprite.animation != creep_animation || !_sprite.is_playing():
 		_sprite.play(creep_animation)
 		selection_outline.play(creep_animation)
 
 	var creep_move_speed: float = get_current_movespeed()
 	var move_speed_ratio: float = creep_move_speed / Constants.DEFAULT_MOVE_SPEED
-	_sprite.set_speed_scale(move_speed_ratio)
-	selection_outline.set_speed_scale(move_speed_ratio)
+	if move_speed_ratio != _speed_scale:
+		_speed_scale = move_speed_ratio
+		_sprite.set_speed_scale(move_speed_ratio)
+		selection_outline.set_speed_scale(move_speed_ratio)
 
 	var current_z: float = get_z()
 
@@ -135,7 +146,9 @@ func update(delta: float):
 
 		set_z(new_z)
 
-	z_index = _calculate_current_z_index()
+	var new_z_index: int = _calculate_current_z_index()
+	if z_index != new_z_index:
+		z_index = new_z_index
 
 
 #########################
@@ -146,6 +159,7 @@ func update(delta: float):
 func set_properties(path: Path2D, player: Player, size: CreepSize.enm, armor_type: ArmorType.enm, race, health: float, armor: float, level: int):
 	set_player(player)
 	_path = path
+	_path_points.clear()
 	_size = size
 	_armor_type = armor_type
 	_category = race
@@ -379,15 +393,25 @@ func _calculate_current_z_index() -> int:
 		return 10
 
 
+# NOTE: kept, because every creep needs them on every tick
+func _get_path_points() -> PackedVector2Array:
+	if _path_points.is_empty():
+		for i in range(_path.get_curve().get_point_count()):
+			_path_points.append(Utils.get_path_point_wc3(_path, i))
+
+	return _path_points
+
+
 func _move(delta):
-	var path_is_over: bool = _current_path_index >= _path.get_curve().get_point_count()
+	var path_points: PackedVector2Array = _get_path_points()
+	var path_is_over: bool = _current_path_index >= path_points.size()
 	if path_is_over:
 		_deal_damage_to_portal()
 		remove_from_game()
 
 		return
 
-	var path_point_wc3: Vector2 = Utils.get_path_point_wc3(_path, _current_path_index)
+	var path_point_wc3: Vector2 = path_points[_current_path_index]
 	var move_delta: float = get_current_movespeed() * delta
 	var old_position_2d: Vector2 = get_position_wc3_2d()
 	var new_position_2d: Vector2 = old_position_2d.move_toward(path_point_wc3, move_delta)
@@ -443,12 +467,12 @@ func _deal_damage_to_portal():
 
 # Returns current movement angle, top down and in degrees
 func _get_current_movement_angle() -> float:
-	var path_curve: Curve2D = _path.get_curve()
+	var path_points: PackedVector2Array = _get_path_points()
 
-	if _current_path_index >= path_curve.point_count:
+	if _current_path_index >= path_points.size():
 		return _facing_angle
 
-	var next_point: Vector2 = Utils.get_path_point_wc3(_path, _current_path_index)
+	var next_point: Vector2 = path_points[_current_path_index]
 	var facing_vector: Vector2 = next_point - get_position_wc3_2d()
 	var facing_angle_radians: float = facing_vector.angle()
 	var facing_angle_degrees: float = rad_to_deg(facing_angle_radians)
@@ -459,20 +483,6 @@ func _get_current_movement_angle() -> float:
 # NOTE: a child of the creep, not of its visual, so it stays
 # on the ground when the creep flies
 func _add_shadow(sprite_dimensions: Vector2, visible_width: float):
-	if _shadow_texture == null:
-		var gradient: Gradient = Gradient.new()
-		gradient.set_color(0, Color(0, 0, 0, 1))
-		gradient.set_color(1, Color(0, 0, 0, 0))
-		gradient.add_point(0.5, Color(0, 0, 0, 0.7))
-		var texture: GradientTexture2D = GradientTexture2D.new()
-		texture.gradient = gradient
-		texture.fill = GradientTexture2D.FILL_RADIAL
-		texture.fill_from = Vector2(0.5, 0.5)
-		texture.fill_to = Vector2(1.0, 0.5)
-		texture.width = 64
-		texture.height = 64
-		_shadow_texture = texture
-
 	var is_air: bool = _size == CreepSize.enm.AIR
 	var width: float = minf(sprite_dimensions.x, sprite_dimensions.y) * SHADOW_WIDTH_RATIO
 #	NOTE: frames can be much wider than the creep (rendered
@@ -481,15 +491,26 @@ func _add_shadow(sprite_dimensions: Vector2, visible_width: float):
 	width = minf(width, visible_width * SHADOW_VISIBLE_RATIO)
 	if is_air:
 		width *= AIR_SHADOW_SCALE
-	var shadow: Sprite2D = Sprite2D.new()
-	shadow.texture = _shadow_texture
-	shadow.scale = Vector2(width, width * 0.5) / _shadow_texture.get_width()
+	_shadow_width = width
+	var shadow: Sprite2D = make_shadow(width)
 	shadow.modulate.a = AIR_SHADOW_ALPHA if is_air else SHADOW_ALPHA
 	add_child(shadow)
 	move_child(shadow, 0)
 
 
-func _get_creep_animation() -> String:
+# A shadow on the ground, also used for corpses
+static func make_shadow(width: float) -> Sprite2D:
+	var shadow: Sprite2D = Sprite2D.new()
+	shadow.texture = SHADOW_TEXTURE
+	shadow.scale = Vector2(width, width * 0.5) / SHADOW_TEXTURE.get_width()
+
+	return shadow
+
+
+func _get_creep_animation() -> StringName:
+	if _facing_angle == _walk_animation_angle:
+		return _walk_animation
+
 	var animation_list: Array[String]
 	
 	if get_size() == CreepSize.enm.AIR:
@@ -497,9 +518,10 @@ func _get_creep_animation() -> String:
 	else:
 		animation_list = slow_run_animations
 
-	var animation: String = _get_animation_based_on_facing_angle(animation_list)
+	_walk_animation = StringName(_get_animation_based_on_facing_angle(animation_list))
+	_walk_animation_angle = _facing_angle
 
-	return animation
+	return _walk_animation
 
 
 func _get_death_animation() -> String:
@@ -585,6 +607,10 @@ func _on_death(_event: Event):
 ### Setters / Getters ###
 #########################
 
+func get_shadow_width() -> float:
+	return _shadow_width
+
+
 # NOTE: creep.getBaseBountyValue() in JASS
 func get_base_bounty_value() -> float:
 	var creep_size: CreepSize.enm = get_size_including_challenge_sizes()
@@ -625,9 +651,14 @@ func get_current_movespeed() -> float:
 # NOTE: SetUnitFacing() in JASS
 func set_unit_facing(angle: float):
 # 	NOTE: limit facing angle to (0, 360) range
-	_facing_angle = int(angle + 360) % 360
+	var new_facing_angle: float = int(angle + 360) % 360
+#	NOTE: update() makes sure that the animation plays
+	if new_facing_angle == _facing_angle:
+		return
 
-	var animation: String = _get_creep_animation()
+	_facing_angle = new_facing_angle
+
+	var animation: StringName = _get_creep_animation()
 	if animation != "":
 		_sprite.play(animation)
 		var selection_outline: Node2D = get_selection_outline()

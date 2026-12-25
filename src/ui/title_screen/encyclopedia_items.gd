@@ -88,6 +88,8 @@ func _build() -> void:
 		_button_list.append(button)
 		
 		button.pressed.connect(_on_button_pressed.bind(item_id))
+		if item_id == item_id_list[0]:
+			_generic_tab.mark_button(button)
 		
 		var item_name: String = ItemProperties.get_display_name(item_id)
 		button.tooltip_text = item_name

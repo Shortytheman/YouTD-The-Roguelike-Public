@@ -4,91 +4,10 @@
 [ext_resource type="Theme" uid="uid://bql5sxaowafw3" path="res://resources/theme/wc3_theme.tres" id="1_sgqs1"]
 [ext_resource type="PackedScene" uid="uid://dc67simk1xfp4" path="res://src/ui/title_screen/match_config_panel.tscn" id="2_mcp"]
 
-[node name="LanLobbyMenu" type="PanelContainer" node_paths=PackedStringArray("_player_list", "_match_config_panel", "_left_column", "_right_column", "_host_address_container", "_host_address_line_edit", "_start_button")]
+[node name="LanLobbyMenu" type="PanelContainer" node_paths=PackedStringArray("_match_config_panel")]
 theme = ExtResource("1_sgqs1")
-theme_type_variation = &"MainPanelContainer"
 script = ExtResource("1_gou4l")
-_player_list = NodePath("VBoxContainer/Columns/RightColumn/PlayerList")
-_match_config_panel = NodePath("VBoxContainer/Columns/LeftColumn/MatchConfigPanel")
-_left_column = NodePath("VBoxContainer/Columns/LeftColumn")
-_right_column = NodePath("VBoxContainer/Columns/RightColumn")
-_host_address_container = NodePath("VBoxContainer/Columns/RightColumn/HostAddressContainer")
-_host_address_line_edit = NodePath("VBoxContainer/Columns/RightColumn/HostAddressContainer/HostAddressLineEdit")
-_start_button = NodePath("VBoxContainer/HBoxContainer/StartButton")
+_match_config_panel = NodePath("MatchConfigPanel")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
+[node name="MatchConfigPanel" parent="." instance=ExtResource("2_mcp")]
 layout_mode = 2
-theme_override_constants/separation = 10
-
-[node name="Header" type="Label" parent="VBoxContainer"]
-layout_mode = 2
-theme_type_variation = &"LabelLarge"
-text = "Match lobby"
-horizontal_alignment = 1
-
-[node name="Columns" type="HBoxContainer" parent="VBoxContainer"]
-layout_mode = 2
-theme_override_constants/separation = 24
-
-[node name="LeftColumn" type="VBoxContainer" parent="VBoxContainer/Columns"]
-custom_minimum_size = Vector2(600, 0)
-layout_mode = 2
-theme_override_constants/separation = 10
-
-[node name="SettingsTitle" type="Label" parent="VBoxContainer/Columns/LeftColumn"]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.843137, 0, 1)
-theme_override_font_sizes/font_size = 28
-text = "Game settings"
-
-[node name="MatchConfigPanel" parent="VBoxContainer/Columns/LeftColumn" instance=ExtResource("2_mcp")]
-layout_mode = 2
-
-[node name="VSeparator" type="VSeparator" parent="VBoxContainer/Columns"]
-layout_mode = 2
-
-[node name="RightColumn" type="VBoxContainer" parent="VBoxContainer/Columns"]
-custom_minimum_size = Vector2(600, 0)
-layout_mode = 2
-theme_override_constants/separation = 10
-
-[node name="HostAddressContainer" type="HBoxContainer" parent="VBoxContainer/Columns/RightColumn"]
-visible = false
-layout_mode = 2
-
-[node name="HostAddressLabelLeft" type="Label" parent="VBoxContainer/Columns/RightColumn/HostAddressContainer"]
-layout_mode = 2
-text = "Host address:"
-
-[node name="HostAddressLineEdit" type="LineEdit" parent="VBoxContainer/Columns/RightColumn/HostAddressContainer"]
-layout_mode = 2
-placeholder_text = "192.168.0.12"
-editable = false
-expand_to_text_length = true
-
-[node name="PlayersLabel" type="Label" parent="VBoxContainer/Columns/RightColumn"]
-layout_mode = 2
-text = "Connected players:"
-
-[node name="PlayerList" type="ItemList" parent="VBoxContainer/Columns/RightColumn"]
-custom_minimum_size = Vector2(0, 120)
-layout_mode = 2
-allow_search = false
-auto_height = true
-
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
-layout_mode = 2
-size_flags_horizontal = 8
-
-[node name="BackButton" type="Button" parent="VBoxContainer/HBoxContainer"]
-layout_mode = 2
-focus_mode = 0
-text = "Back"
-
-[node name="StartButton" type="Button" parent="VBoxContainer/HBoxContainer"]
-layout_mode = 2
-focus_mode = 0
-text = "Start"
-
-[connection signal="pressed" from="VBoxContainer/HBoxContainer/BackButton" to="." method="_on_back_button_pressed"]
-[connection signal="pressed" from="VBoxContainer/HBoxContainer/StartButton" to="." method="_on_start_button_pressed"]

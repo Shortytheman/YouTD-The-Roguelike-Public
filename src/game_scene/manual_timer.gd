@@ -12,12 +12,17 @@ var _uid: int = 0
 
 # NOTE: need all of these getsets to have same API as native
 # Timer
-var time_left: float = 0.0: get = get_time_left
+var time_left: float: get = get_time_left
 @export var wait_time: float = 1.0: get = get_wait_time, set = set_wait_time
 @export var one_shot: bool = false: get = is_one_shot, set = set_one_shot
 @export var autostart: bool = false: get = has_autostart, set = set_autostart
 var _stopped: bool = true
-var paused: bool = false: get = is_paused, set = set_paused
+var paused: bool: get = is_paused, set = set_paused
+# NOTE: update() uses these directly, going through the getters
+# above is slow and there are over a thousand timers late in a
+# run
+var _time_left: float = 0.0
+var _paused: bool = false
 
 
 #########################
@@ -62,44 +67,44 @@ func is_one_shot() -> bool:
 
 
 func set_paused(value: bool):
-	paused = value
+	_paused = value
 
 
 func is_paused() -> bool:
-	return paused
+	return _paused
 
 
 func start(new_wait_time: float = wait_time):
 	wait_time = new_wait_time
-	time_left = new_wait_time
+	_time_left = new_wait_time
 	_stopped = false
 
 
 func stop():
-	time_left = wait_time
+	_time_left = wait_time
 	_stopped = true
 
 
 func update(delta: float):
-	if _stopped || paused:
+	if _stopped || _paused:
 		return
 
-	time_left -= delta
+	_time_left -= delta
 
-#	NOTE: need to use is_zero_approx() to handle floats
-#	being off from 0 by a small amount
-	if is_zero_approx(time_left):
-		time_left = 0
-	
-	var reached_timeout: bool = time_left <= 0 
-	
-	if reached_timeout:
-		if one_shot:
-			_stopped = true
-		else:
-			time_left = wait_time
+#	NOTE: floats can be off from 0 by a small amount, this is
+#	the amount that is_zero_approx() uses
+	if _time_left >= 0.00001:
+		return
 
-		timeout.emit()
+	if is_zero_approx(_time_left):
+		_time_left = 0
+
+	if one_shot:
+		_stopped = true
+	else:
+		_time_left = wait_time
+
+	timeout.emit()
 
 
 func is_stopped() -> bool:
@@ -107,7 +112,7 @@ func is_stopped() -> bool:
 
 
 func get_time_left() -> float:
-	return time_left
+	return _time_left
 
 
 func get_uid() -> int:

@@ -24,7 +24,12 @@ var _unlocked_difficulty: int = -1
 @export var _team_mode_combo: OptionButton
 
 
+const ROW_HEIGHT: float = 56
+const COMBO_WIDTH: float = 420
+
+
 func _ready():
+	_style_rows()
 	_update_game_length_options()
 	_team_mode_combo.item_selected.connect(func(_index: int): team_mode_changed.emit())
 	for combo in [_difficulty_combo, _game_length_combo, _game_mode_combo, _team_mode_combo]:
@@ -32,6 +37,21 @@ func _ready():
 	_game_length_combo.item_selected.connect(func(_index: int): _update_difficulty_lock())
 	Progression.changed.connect(_update_game_length_options)
 	_update_difficulty_lock()
+
+
+# Names in a quiet color on the left, equally wide dropdowns on
+# the right
+func _style_rows():
+	add_theme_constant_override("h_separation", 24)
+	add_theme_constant_override("v_separation", 12)
+	for child in get_children():
+		if child is OptionButton:
+			child.custom_minimum_size = Vector2(COMBO_WIDTH, ROW_HEIGHT)
+		elif child is Label:
+			child.text = tr(child.text).trim_suffix(":")
+			child.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			child.add_theme_font_size_override("font_size", MenuFrame.FONT_BODY)
+			child.add_theme_color_override("font_color", MenuFrame.COLOR_MUTED)
 
 
 func _update_game_length_options():
@@ -48,7 +68,7 @@ func _update_game_length_options():
 		_game_length_combo.add_item(MatchConfig.get_game_length_display_string(game_length), i)
 		_combo_index_to_game_length[i] = game_length
 		if game_length == Constants.WAVE_COUNT_INFINITE:
-			_game_length_combo.set_item_tooltip(i, "Endless milestones give unlocks:\n" + RoguelikeRewards.get_endless_overview(6))
+			_game_length_combo.set_item_tooltip(i, "Infinite milestones give unlocks:\n" + RoguelikeRewards.get_endless_overview(6))
 
 	set_game_length(previous_game_length)
 

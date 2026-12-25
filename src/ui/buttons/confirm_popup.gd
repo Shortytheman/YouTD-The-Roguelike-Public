@@ -13,7 +13,7 @@ class_name ConfirmPopup extends CanvasLayer
 # NOTE: UI is created programmatically in ask().
 
 const LAYER: int = 120
-const BOX_WIDTH: float = 460
+const BOX_WIDTH: float = 680
 const BACKDROP_COLOR: Color = Color(0, 0, 0, 0.5)
 
 var _on_yes: Callable
@@ -52,19 +52,19 @@ static func ask(node: Node, question: String, on_yes: Callable, yes_text: String
 
 	var box: PanelContainer = PanelContainer.new()
 	box.theme = preload("res://resources/theme/wc3_theme.tres")
-	box.theme_type_variation = &"MainPanelContainer"
+	box.theme_type_variation = &"MenuWindow"
 	box.custom_minimum_size = Vector2(BOX_WIDTH, 0)
 	center.add_child(box)
 
 	var vbox: VBoxContainer = VBoxContainer.new()
-	vbox.add_theme_constant_override("separation", 20)
+	vbox.add_theme_constant_override("separation", 32)
 	box.add_child(vbox)
 
 	var label: Label = Label.new()
 	label.text = question
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	label.add_theme_font_size_override("font_size", 28)
+	label.add_theme_font_size_override("font_size", 30)
 	vbox.add_child(label)
 
 	var buttons: HBoxContainer = HBoxContainer.new()
@@ -76,15 +76,15 @@ static func ask(node: Node, question: String, on_yes: Callable, yes_text: String
 	popup._no_button = Button.new()
 	popup._no_button.text = no_text
 	popup._no_button.focus_mode = Control.FOCUS_NONE
-	popup._no_button.custom_minimum_size = Vector2(140, 0)
+	popup._no_button.custom_minimum_size = Vector2(240, 60)
 	popup._no_button.pressed.connect(popup._close)
 	buttons.add_child(popup._no_button)
 
 	popup._yes_button = Button.new()
 	popup._yes_button.text = yes_text
 	popup._yes_button.focus_mode = Control.FOCUS_NONE
-	popup._yes_button.custom_minimum_size = Vector2(140, 0)
-	popup._yes_button.add_theme_color_override("font_color", Color.GOLD)
+	popup._yes_button.custom_minimum_size = Vector2(240, 60)
+	popup._yes_button.theme_type_variation = &"ButtonPrimary"
 	popup._yes_button.pressed.connect(popup._confirm)
 	buttons.add_child(popup._yes_button)
 
@@ -94,12 +94,17 @@ static func ask(node: Node, question: String, on_yes: Callable, yes_text: String
 	return popup
 
 
+# For answers that throw something away: Yes is red, not gold
+func make_danger():
+	_yes_button.theme_type_variation = &"ButtonDanger"
+
+
 # Adds a button between No and Yes
 func add_choice(text: String, on_pressed: Callable) -> Button:
 	var button: Button = Button.new()
 	button.text = text
 	button.focus_mode = Control.FOCUS_NONE
-	button.custom_minimum_size = Vector2(140, 0)
+	button.custom_minimum_size = Vector2(240, 60)
 	button.pressed.connect(
 		func():
 			_on_yes = on_pressed

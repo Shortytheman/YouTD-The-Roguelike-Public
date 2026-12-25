@@ -86,7 +86,7 @@ static func convert_to_colored_string(type: CreepCategory.enm) -> String:
 
 static func convert_to_mod_dmg_type(category: CreepCategory.enm) -> ModificationType.enm:
 	const creep_category_to_mod_map: Dictionary = {
-		CreepCategory.enm.UNDEAD: ModificationType.enm.MOD_DMG_TO_MASS,
+		CreepCategory.enm.UNDEAD: ModificationType.enm.MOD_DMG_TO_UNDEAD,
 		CreepCategory.enm.MAGIC: ModificationType.enm.MOD_DMG_TO_MAGIC,
 		CreepCategory.enm.NATURE: ModificationType.enm.MOD_DMG_TO_NATURE,
 		CreepCategory.enm.ORC: ModificationType.enm.MOD_DMG_TO_ORC,

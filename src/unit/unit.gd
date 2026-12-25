@@ -854,6 +854,10 @@ func _add_floating_text_for_damage(damage: float, crit_count: int, damage_source
 # If crits deal 125% of normal damage and crit ratio is 1.50
 # Then crit count = (1.50 - 1.0) / (1.25 - 1.0) = 0.50 / 0.25 = 2
 func _derive_crit_count_from_crit_ratio(crit_ratio: float, damage_source: DamageSource) -> int:
+#	No crit, the most common case
+	if crit_ratio == 1.0:
+		return 0
+
 	var crit_damage_mod: float
 	match damage_source:
 		DamageSource.Attack:
@@ -924,8 +928,6 @@ func _do_damage(target: Unit, damage_base: float, crit_ratio: float, damage_sour
 	var creep_category: CreepCategory.enm = target.get_category()
 	var category_mod: float = get_damage_to_category(creep_category)
 	var armor_type: ArmorType.enm = target.get_armor_type()
-	var armor_type_mod: float = AttackType.get_damage_against(attack_type, armor_type)
-	var spell_damage_multiplier: float = ArmorType.get_spell_damage_taken(armor_type)
 
 	var damage: float = damage_base * size_mod * category_mod
 	
@@ -938,8 +940,8 @@ func _do_damage(target: Unit, damage_base: float, crit_ratio: float, damage_sour
 		damage *= element_mod
 
 	match damage_source:
-		DamageSource.Attack: damage *= armor_type_mod
-		DamageSource.Spell: damage *= spell_damage_multiplier
+		DamageSource.Attack: damage *= AttackType.get_damage_against(attack_type, armor_type)
+		DamageSource.Spell: damage *= ArmorType.get_spell_damage_taken(armor_type)
 
 # 	Immune creeps take 0 damage from spells
 	if damage_source == DamageSource.Spell && target.is_immune():
@@ -974,7 +976,8 @@ func _do_damage(target: Unit, damage_base: float, crit_ratio: float, damage_sour
 
 	var attacker: Unit = self
 
-	if attacker is Tower:
+#	NOTE: most hits have nothing listening, then no event is made
+	if attacker is Tower && target.damaged.has_connections():
 		var damaged_event: Event = Event.new(attacker)
 		damaged_event.damage = damage
 		damaged_event._is_main_target = is_main_target
@@ -1386,14 +1389,15 @@ func get_position_wc3() -> Vector3:
 func set_position_wc3(value: Vector3):
 	_position_wc3 = value
 
-	position.x = Utils.to_pixels(_position_wc3.x)
-	position.y = Utils.to_pixels(_position_wc3.y / 2)
+#	NOTE: set once, each change of position is passed on to all
+#	child nodes
+	position = Vector2(value.x * Constants.WC3_DISTANCE_TO_PIXELS, value.y / 2 * Constants.WC3_DISTANCE_TO_PIXELS)
 
 #	NOTE: it would be more correct to convert z to pixels
 #	and then multiply by some constant based on isometric
 #	perspective. By luck, it works by using z without
 #	conversion.
-	if _visual_node != null:
+	if _visual_node != null && _visual_node.position.y != -_position_wc3.z:
 		_visual_node.position.y = -_position_wc3.z
 
 
@@ -1551,11 +1555,11 @@ func get_prop_multicrit_count() -> int:
 
 # NOTE: "getProp_SpellDmgDealt()" in JASS
 func get_prop_spell_damage_dealt() -> float:
-	return max(0, _mod_value_map[ModificationType.enm.MOD_SPELL_DAMAGE_DEALT])
+	return maxf(0.0, _mod_value_map[ModificationType.enm.MOD_SPELL_DAMAGE_DEALT])
 
 # NOTE: "getProp_SpellDmgReceived()" in JASS
 func get_prop_spell_damage_received() -> float:
-	return max(0, _mod_value_map[ModificationType.enm.MOD_SPELL_DAMAGE_RECEIVED])
+	return maxf(0.0, _mod_value_map[ModificationType.enm.MOD_SPELL_DAMAGE_RECEIVED])
 
 # NOTE: "getProp_SpellCritChance()" in JASS
 func get_spell_crit_chance() -> float:
@@ -1923,7 +1927,7 @@ func get_dps_bonus() -> float:
 
 func get_damage_from_element(element: Element.enm) -> float:
 	var mod_type: ModificationType.enm = Element.convert_to_dmg_from_element_mod(element)
-	var damage_mod: float = max(0, _mod_value_map[mod_type])
+	var damage_mod: float = maxf(0.0, _mod_value_map[mod_type])
 
 	return damage_mod
 
@@ -1931,7 +1935,7 @@ func get_damage_from_element(element: Element.enm) -> float:
 # NOTE: unit.getDamageToCategory() in JASS
 func get_damage_to_category(category: CreepCategory.enm) -> float:
 	var mod_type: ModificationType.enm = CreepCategory.convert_to_mod_dmg_type(category)
-	var damage_mod: float = max(0, _mod_value_map[mod_type])
+	var damage_mod: float = maxf(0.0, _mod_value_map[mod_type])
 
 	return damage_mod
 
@@ -1939,12 +1943,12 @@ func get_damage_to_category(category: CreepCategory.enm) -> float:
 # NOTE: unit.getDamageToSize() in JASS
 func get_damage_to_size(creep_size: CreepSize.enm) -> float:
 	var mod_type: ModificationType.enm = CreepSize.convert_to_mod_dmg_type(creep_size)
-	var damage_mod: float = max(0, _mod_value_map[mod_type])
+	var damage_mod: float = maxf(0.0, _mod_value_map[mod_type])
 
 	return damage_mod
 
 func get_total_damage_multiplier() -> float:
-	return max(0, _mod_value_map[ModificationType.enm.MOD_DMG_TOTAL_MULTIPLIER])
+	return maxf(0.0, _mod_value_map[ModificationType.enm.MOD_DMG_TOTAL_MULTIPLIER])
 
 func get_attack_type() -> AttackType.enm:
 	return AttackType.enm.PHYSICAL

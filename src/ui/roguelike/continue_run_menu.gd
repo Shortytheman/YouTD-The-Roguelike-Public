@@ -2,18 +2,25 @@ class_name ContinueRunMenu extends PanelContainer
 
 
 # The saved run, opened with Continue run on the title screen:
-# wave, worker, mode, elements, lives and towers, with Continue,
-# Delete save and Back. See SavedRun.
+# worker, wave, settings, elements, lives and towers, with Back,
+# Delete save and Continue. See SavedRun.
 #
 # NOTE: UI is created programmatically in _ready().
 
 signal close_pressed()
 signal continue_pressed(data: Dictionary)
-signal save_deleted()
 
-const PANEL_WIDTH: float = 620
+const WINDOW_SIZE: Vector2 = Vector2(960, 0)
+const PORTRAIT_SIZE: Vector2 = Vector2(150, 150)
+const ELEMENT_ICON_SIZE: Vector2 = Vector2(48, 48)
 
-var _summary_label: RichTextLabel
+var _portrait: TextureRect
+var _wave_label: Label
+var _wave_bar: ProgressBar
+var _worker_label: Label
+var _settings_label: Label
+var _elements_row: HBoxContainer
+var _state_label: Label
 var _delete_button: Button
 var _data: Dictionary = {}
 
@@ -23,53 +30,45 @@ var _data: Dictionary = {}
 #########################
 
 func _ready():
-	theme_type_variation = &"MainPanelContainer"
-	custom_minimum_size = Vector2(PANEL_WIDTH, 0)
-	size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var frame: MenuFrame = MenuFrame.create(self, "Continue your run", WINDOW_SIZE)
 
-	var vbox: VBoxContainer = VBoxContainer.new()
-	vbox.add_theme_constant_override("separation", 16)
-	add_child(vbox)
+	var row: HBoxContainer = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 32)
+	frame.body.add_child(row)
+	_portrait = MenuFrame.make_portrait(PORTRAIT_SIZE)
+	row.add_child(_portrait)
 
-	var title: Label = Label.new()
-	title.text = "Continue your run"
-	title.theme_type_variation = &"LabelLarge"
-	title.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	vbox.add_child(title)
+	var texts: VBoxContainer = VBoxContainer.new()
+	texts.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	texts.alignment = BoxContainer.ALIGNMENT_CENTER
+	texts.add_theme_constant_override("separation", 8)
+	row.add_child(texts)
+	_wave_label = MenuFrame.make_section_title("")
+	texts.add_child(_wave_label)
+	_wave_bar = ProgressBar.new()
+	_wave_bar.show_percentage = false
+	_wave_bar.custom_minimum_size = Vector2(0, 14)
+	texts.add_child(_wave_bar)
+	_worker_label = MenuFrame.make_label("")
+	texts.add_child(_worker_label)
+	_settings_label = MenuFrame.make_label("", MenuFrame.FONT_SMALL, MenuFrame.COLOR_MUTED)
+	texts.add_child(_settings_label)
 
-	_summary_label = RichTextLabel.new()
-	_summary_label.bbcode_enabled = true
-	_summary_label.fit_content = true
-	_summary_label.scroll_active = false
-	vbox.add_child(_summary_label)
+	var card: PanelContainer = MenuFrame.make_card()
+	frame.body.add_child(card)
+	var card_row: HBoxContainer = HBoxContainer.new()
+	card.add_child(card_row)
+	_elements_row = HBoxContainer.new()
+	_elements_row.custom_minimum_size.y = ELEMENT_ICON_SIZE.y
+	_elements_row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_elements_row.add_theme_constant_override("separation", 10)
+	card_row.add_child(_elements_row)
+	_state_label = MenuFrame.make_label("")
+	card_row.add_child(_state_label)
 
-	var buttons: HBoxContainer = HBoxContainer.new()
-	buttons.add_theme_constant_override("separation", 12)
-	vbox.add_child(buttons)
-
-	_delete_button = Button.new()
-	_delete_button.text = "Delete save"
-	_delete_button.focus_mode = Control.FOCUS_NONE
-	_delete_button.pressed.connect(_on_delete_pressed)
-	buttons.add_child(_delete_button)
-
-	var spacer: Control = Control.new()
-	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	buttons.add_child(spacer)
-
-	var back_button: Button = Button.new()
-	back_button.text = "Back"
-	back_button.focus_mode = Control.FOCUS_NONE
-	back_button.pressed.connect(func(): close_pressed.emit())
-	buttons.add_child(back_button)
-
-	var continue_button: Button = Button.new()
-	continue_button.text = "Continue"
-	continue_button.focus_mode = Control.FOCUS_NONE
-	continue_button.add_theme_color_override("font_color", Color.GOLD)
-	continue_button.pressed.connect(func(): continue_pressed.emit(_data))
-	buttons.add_child(continue_button)
+	frame.add_back(func(): close_pressed.emit())
+	_delete_button = frame.add_danger("Delete save", _on_delete_pressed)
+	frame.add_main("Continue", func(): continue_pressed.emit(_data))
 
 	visibility_changed.connect(_load)
 
@@ -88,13 +87,41 @@ func _load():
 
 		return
 
-	_summary_label.text = SavedRun.get_summary_text(_data)
+	var builder_id: int = int(_data["builder_id"])
+	var wave: int = int(_data["finished_level"]) + 1
+	var wave_count: int = int(_data["wave_count"])
+	var is_infinite: bool = wave_count == Constants.WAVE_COUNT_INFINITE
+	_portrait.texture = load(BuilderProperties.get_icon_path(builder_id))
+	_wave_label.text = "Wave %d of an infinite run" % wave if is_infinite else "Wave %d of %d" % [wave, wave_count]
+	_wave_bar.visible = !is_infinite
+	_wave_bar.max_value = maxi(1, wave_count)
+	_wave_bar.value = wave - 1
+	_worker_label.text = BuilderProperties.get_display_name(builder_id)
+	_settings_label.text = "%s  ·  %s" % [Difficulty.get_display_string(Difficulty.from_string(_data["difficulty"])), GameMode.convert_to_display_string(GameMode.from_string(_data["game_mode"]))]
+	if !_data["roguelike_mode"]:
+		_settings_label.text += "  ·  without boons and merchant"
+	_state_label.text = "%s%% lives      %d towers" % [Utils.format_float_trimmed(float(_data["lives"]), 1), _data["towers"].size()]
+
+	for child in _elements_row.get_children():
+		_elements_row.remove_child(child)
+		child.queue_free()
+	for element in Element.DISPLAY_ORDER:
+		var level: int = int(_data["element_levels"].get(str(element), 0))
+		if level == 0:
+			continue
+		_elements_row.add_child(MenuFrame.make_picture(load("res://resources/icons/elements/%s.tres" % Element.convert_to_string(element)), ELEMENT_ICON_SIZE))
+		var level_label: Label = MenuFrame.make_label(str(level))
+		level_label.custom_minimum_size.x = 40
+		_elements_row.add_child(level_label)
+	if _elements_row.get_child_count() == 0:
+		_elements_row.add_child(MenuFrame.make_label("No elements yet", MenuFrame.FONT_BODY, MenuFrame.COLOR_MUTED))
 
 
 func _on_delete_pressed():
-	ConfirmPopup.ask(self, "Delete your saved run? It can't be continued after this.",
+	var popup: ConfirmPopup = ConfirmPopup.ask(self, "Delete your saved run? It can't be continued after this.",
 		func():
 			SavedRun.delete()
-			save_deleted.emit()
-			close_pressed.emit()
+			close_pressed.emit(),
+		"Delete save", "Keep it"
 	)
+	popup.make_danger()

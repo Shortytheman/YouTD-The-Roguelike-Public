@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://src/ui/top_left_menu/top_left_menu.gd" id="2_j6xl1"]
 [ext_resource type="PackedScene" uid="uid://4tcjyre0hoji" path="res://src/ui/top_left_menu/wave_status.tscn" id="3_8qtkf"]
 [ext_resource type="PackedScene" uid="uid://jm3vhrboca8b" path="res://src/ui/top_left_menu/game_stats.tscn" id="4_8lyyh"]
+[ext_resource type="StyleBox" path="res://resources/theme/menu/window_hud.tres" id="5_hud"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hwtay"]
 
@@ -15,9 +16,9 @@ _wave_status = NodePath("TabContainer/TOP_LEFT_MENU_WAVE")
 _game_stats = NodePath("TabContainer/TOP_LEFT_MENU_GAME")
 
 [node name="TabContainer" type="TabContainer" parent="."]
-self_modulate = Color(1, 1, 1, 0.705882)
-custom_minimum_size = Vector2(640, 250)
+custom_minimum_size = Vector2(752, 250)
 layout_mode = 2
+theme_override_styles/panel = ExtResource("5_hud")
 current_tab = 0
 tab_focus_mode = 0
 

@@ -45,7 +45,7 @@ const TITLES: Dictionary = {
 }
 
 const TITLE_COLORS: Dictionary = {
-	Result.VICTORY: Color.GOLD,
+	Result.VICTORY: MenuFrame.COLOR_TITLE,
 	Result.DEFEAT: Color(0.9, 0.3, 0.25),
 	Result.INFINITE_OVER: Color(0.6, 0.8, 1.0),
 }
@@ -77,7 +77,7 @@ static func make_victory(summary: Dictionary) -> RunEndPanel:
 		panel._add_icon(TowerProperties.get_icon(family_id), _get_tower_tooltip(family_id, "New tower"))
 
 	for family_id in summary.get("hybrids", []):
-		panel._add_icon(TowerProperties.get_icon(family_id), "[color=GOLD]New hybrid tower:[/color] %s (%s)" % [TowerProperties.get_display_name(family_id), HybridTowers.get_elements_colored_string(family_id)])
+		panel._add_icon(TowerProperties.get_icon(family_id), "[color=#e8c36a]New hybrid tower:[/color] %s (%s)" % [TowerProperties.get_display_name(family_id), HybridTowers.get_elements_colored_string(family_id)])
 
 	for builder_id in summary["heroes"]:
 		panel._add_icon(load(BuilderProperties.get_icon_path(builder_id)), _get_builder_tooltip(builder_id, "New worker"))
@@ -85,7 +85,7 @@ static func make_victory(summary: Dictionary) -> RunEndPanel:
 #	A newly unlocked map, as its picture (wider than the icons)
 	var new_map: int = summary.get("new_map", -1)
 	if new_map != -1:
-		panel._add_icon(MapPreview.get_texture(new_map), "[color=GOLD]New map:[/color] %s" % MapLadder.get_display_name(new_map))
+		panel._add_icon(MapPreview.get_texture(new_map), "[color=#e8c36a]New map:[/color] %s" % MapLadder.get_display_name(new_map))
 		panel._icon_row.get_child(-1).custom_minimum_size = Vector2(ICON_SIZE.y * 1.8, ICON_SIZE.y)
 
 	if panel._icon_row.get_child_count() > 0:
@@ -126,7 +126,7 @@ static func make_defeat(info: Dictionary) -> RunEndPanel:
 	panel._text_label.text = RoguelikeRewards.defeat_info_to_text(info)
 	if !endless_list.is_empty():
 		var waves: Array = endless_list.map(func(summary: Dictionary) -> String: return str(summary["endless_wave"]))
-		panel._text_label.text += "\n \n[color=GOLD]Endless milestones reached:[/color] waves %s" % ", ".join(waves)
+		panel._text_label.text += "\n \n[color=#e8c36a]Infinite milestones reached:[/color] waves %s" % ", ".join(waves)
 
 	return panel
 
@@ -186,13 +186,13 @@ static func get_run_stats_text(player: Player) -> String:
 	text += "[/table]\n \n"
 
 	if !towers.is_empty():
-		text += "[color=GOLD]Best towers[/color]\n[table=4]"
+		text += "[color=#e8c36a]Best towers[/color]\n[table=4]"
 		text += "[cell][color=GRAY]Tower[/color]   [/cell][cell][color=GRAY]Damage[/color]   [/cell][cell][color=GRAY]Kills[/color]   [/cell][cell][color=GRAY]Best hit[/color][/cell]"
 		for tower in towers.slice(0, TOP_TOWER_COUNT):
 			text += "[cell]%s   [/cell][cell]%s   [/cell][cell]%d   [/cell][cell]%s[/cell]" % [tower.get_display_name(), TowerDetails.int_format(floorf(tower.get_total_damage())), tower.get_kills(), TowerDetails.int_format(floorf(tower.get_best_hit()))]
 		text += "[/table]\n \n"
 
-	text += "[color=GOLD]Where lives were lost[/color]\n"
+	text += "[color=#e8c36a]Where lives were lost[/color]\n"
 	if leaks.is_empty():
 		text += "Nowhere, no creep reached the portal!"
 	else:
@@ -253,7 +253,7 @@ func _build(result: Result):
 
 #	Says what the icons are, see _set_icon_title()
 	_icon_title = Label.new()
-	_icon_title.add_theme_color_override("font_color", Color.GOLD)
+	_icon_title.add_theme_color_override("font_color", MenuFrame.COLOR_TITLE)
 	_icon_title.add_theme_font_size_override("font_size", 22)
 	_icon_title.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_icon_title.hide()
@@ -276,7 +276,7 @@ func _build(result: Result):
 
 	var button_row: HBoxContainer = HBoxContainer.new()
 	button_row.alignment = BoxContainer.ALIGNMENT_END
-	button_row.add_theme_constant_override("separation", 10)
+	button_row.add_theme_constant_override("separation", 12)
 	vbox.add_child(button_row)
 
 	_stats_button = Button.new()
@@ -307,6 +307,7 @@ func _build(result: Result):
 	if Globals.get_player_mode() == PlayerMode.enm.SINGLEPLAYER:
 		var again_button: Button = Button.new()
 		again_button.text = "Play again"
+		again_button.theme_type_variation = &"ButtonPrimary"
 		again_button.focus_mode = Control.FOCUS_NONE
 		again_button.pressed.connect(func(): EventBus.player_requested_restart_run.emit())
 		button_row.add_child(again_button)
@@ -351,11 +352,11 @@ func _set_icon_title(text: String):
 
 
 static func _get_builder_tooltip(builder_id: int, heading: String) -> String:
-	return "[color=GOLD]%s[/color]\n[b]%s[/b]\n%s" % [heading, BuilderProperties.get_display_name(builder_id), BuilderProperties.get_description(builder_id)]
+	return "[color=#e8c36a]%s[/color]\n[b]%s[/b]\n%s" % [heading, BuilderProperties.get_display_name(builder_id), BuilderProperties.get_description(builder_id)]
 
 
 static func _get_tower_tooltip(family_id: int, heading: String) -> String:
-	return "[color=GOLD]%s:[/color] %s (%s)" % [heading, TowerProperties.get_display_name(family_id), Element.convert_to_colored_string(TowerProperties.get_element(family_id))]
+	return "[color=#e8c36a]%s:[/color] %s (%s)" % [heading, TowerProperties.get_display_name(family_id), Element.convert_to_colored_string(TowerProperties.get_element(family_id))]
 
 
 func _add_icon(texture: Texture2D, tooltip: String):

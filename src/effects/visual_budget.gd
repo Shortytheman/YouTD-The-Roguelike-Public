@@ -50,6 +50,18 @@ static var _made_of_type_this_frame: Dictionary = {}
 # now.
 # NOTE: called very often, so it doesn't build any strings
 static func allow(kind: Kind, type: Variant, alive: int) -> bool:
+	if is_used_up(kind, type, alive):
+		return false
+
+	_made_this_frame[kind] = _made_this_frame.get(kind, 0) + 1
+	var made_of_type_map: Dictionary = _made_of_type_this_frame[kind]
+	made_of_type_map[type] = made_of_type_map.get(type, 0) + 1
+
+	return true
+
+
+# Returns true if one more of this kind can't be made now
+static func is_used_up(kind: Kind, type: Variant, alive: int) -> bool:
 	var frame: int = Engine.get_physics_frames()
 	if frame != _frame:
 		_frame = frame
@@ -62,13 +74,8 @@ static func allow(kind: Kind, type: Variant, alive: int) -> bool:
 	var made: int = _made_this_frame.get(kind, 0)
 	var made_of_type_map: Dictionary = _made_of_type_this_frame[kind]
 	var made_of_type: int = made_of_type_map.get(type, 0)
-	if made >= limits[0] || made_of_type >= limits[1] || alive >= limits[2]:
-		if PerfProbe.enabled:
-			PerfProbe.add_count("skipped %s %s" % [Kind.keys()[kind], type])
+	var used_up: bool = made >= limits[0] || made_of_type >= limits[1] || alive >= limits[2]
+	if used_up && PerfProbe.enabled:
+		PerfProbe.add_count("skipped %s %s" % [Kind.keys()[kind], type])
 
-		return false
-
-	_made_this_frame[kind] = made + 1
-	made_of_type_map[type] = made_of_type + 1
-
-	return true
+	return used_up

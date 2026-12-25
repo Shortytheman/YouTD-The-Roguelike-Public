@@ -242,6 +242,11 @@ func _ready():
 
 		return
 
+	if _role == "titles":
+		_run_title_pictures()
+
+		return
+
 	if _role == "screenshot":
 		_run_screenshot(args.get("lan-test-screenshot-path", "user://screenshot.png"))
 
@@ -560,17 +565,15 @@ func _run_ui_test():
 	title_screen.switch_to_tab(TitleScreen.Tab.MAIN)
 	await get_tree().create_timer(0.3).timeout
 	await _save_screenshot(_screenshot_base + "_main_menu.png")
-	var logo: TextureRect = title_screen._title_logo
-	var logo_center: float = logo.get_global_rect().get_center().x
-	var screen_center: float = logo.get_viewport_rect().size.x / 2
-	var logo_texture: Texture2D = logo.texture
-	var drawn_height: float = minf(logo.size.y, logo.size.x * logo_texture.get_height() / logo_texture.get_width())
-	_check("title logo is centered on the screen (%.1f vs %.1f)" % [logo_center, screen_center], absf(logo_center - screen_center) <= 1)
-	_check("title logo is above the menu (%.0f, menu at %.0f)" % [logo.get_global_rect().position.y + drawn_height, title_screen._tab_container.get_global_rect().position.y], logo.get_global_rect().position.y + drawn_height < title_screen._tab_container.get_current_tab_control().get_global_rect().position.y)
+	var logo: TextureRect = title_screen._main_menu.logo
+	var logo_rect: Rect2 = logo.get_global_rect()
+	var buttons_rect: Rect2 = title_screen._main_menu.start_button.get_parent().get_global_rect()
+	var main_screen: Rect2 = logo.get_viewport_rect()
+	_check("title logo is above the buttons, all on the screen (%s, %s)" % [logo_rect, buttons_rect], logo_rect.end.y < buttons_rect.position.y && main_screen.encloses(logo_rect) && main_screen.encloses(buttons_rect))
 
 	var workers: WorkersMenu = _find_node_of_type(title_screen, WorkersMenu)
-	_check("workers menu shows first hero", workers._name_label_map[1].text == BuilderProperties.get_display_name(1))
-	_check("workers menu hides locked hero", workers._name_label_map[21].text == "???")
+	_check("workers menu shows first hero", workers._browser.name_label_map[1].text == BuilderProperties.get_display_name(1))
+	_check("workers menu hides locked hero", workers._browser.name_label_map[21].text == "???")
 
 	var portrait_ok: bool = true
 	for builder_id in Progression.get_hero_line():
@@ -589,9 +592,9 @@ func _run_ui_test():
 	picker_button._open_picker()
 	await get_tree().create_timer(0.5).timeout
 	var newest_heroes: Array[int] = Progression.get_newest_heroes()
-	var tags_ok: bool = Progression.get_hero_line().all(func(id): return picker_button._picker_tag_map[id].visible == newest_heroes.has(id))
-	var hint_ok: bool = newest_heroes.all(func(id): return picker_button._picker_hint_label.text.contains(BuilderProperties.get_display_name(id)))
-	_check("worker picker tags the newest workers (%s): %s" % [newest_heroes, picker_button._picker_hint_label.text], newest_heroes.size() == 2 && tags_ok && hint_ok)
+	var tags_ok: bool = Progression.get_hero_line().all(func(id): return picker_button._browser.tag_map[id].visible == newest_heroes.has(id))
+	var hint_ok: bool = newest_heroes.all(func(id): return picker_button._browser.hint_label.tooltip_text.contains(BuilderProperties.get_display_name(id)))
+	_check("worker picker tags the newest workers (%s): %s" % [newest_heroes, picker_button._browser.hint_label.tooltip_text], newest_heroes.size() == 2 && tags_ok && hint_ok)
 	await _save_screenshot(OS.get_user_data_dir().path_join("test_worker_picker.png"))
 	picker_button._picker.hide()
 	Progression.reset_active_profile()
@@ -603,7 +606,7 @@ func _run_ui_test():
 	var menu_size: Vector2 = workers.size
 	var size_is_stable: bool = true
 	for builder_id in Progression.get_hero_line():
-		workers._show_info(builder_id)
+		workers._browser.show_info(builder_id)
 		await get_tree().process_frame
 		await get_tree().process_frame
 		if workers.size != menu_size:
@@ -720,7 +723,7 @@ func _run_infinite_test():
 	_check("waves generated beyond first batch", generated_count > Constants.INFINITE_WAVE_GENERATE_AHEAD)
 	_check("no final wave in infinite", !team.finished_the_game() || team.get_lives_percent() <= 0)
 
-#	Endless milestones: wave 160 counts as a win and unlocks,
+#	Infinite milestones: wave 160 counts as a win and unlocks,
 #	then every 40 waves more
 	var milestone_ok: bool = RoguelikeRewards.get_endless_reward(159).is_empty() && !RoguelikeRewards.get_endless_reward(160).is_empty() && RoguelikeRewards.get_endless_reward(180).is_empty() && !RoguelikeRewards.get_endless_reward(200).is_empty() && !RoguelikeRewards.get_endless_reward(400).is_empty()
 	_check("endless milestones at 160, then every 40 waves", milestone_ok)
@@ -734,7 +737,7 @@ func _run_infinite_test():
 	var unlocked_after: int = Progression.get_unlocked_unique_families().size()
 	_check("a later milestone unlocks more towers (%d -> %d) and is no extra win" % [unlocked_before, unlocked_after], unlocked_after > unlocked_before && Progression.get_win_count(Constants.WAVE_COUNT_INFINITE) == wins_before)
 	var over_panel: RunEndPanel = RunEndPanel.make_defeat(RoguelikeRewards.get_defeat_info(player))
-	_check("the run over panel shows the unlocks (%d icons)" % over_panel._icon_row.get_child_count(), over_panel._icon_row.get_child_count() > 2 && over_panel._text_label.text.contains("Endless milestones"))
+	_check("the run over panel shows the unlocks (%d icons)" % over_panel._icon_row.get_child_count(), over_panel._icon_row.get_child_count() > 2 && over_panel._text_label.text.contains("Infinite milestones"))
 	game_scene._hud.add_child(over_panel)
 	over_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 	await get_tree().create_timer(0.5).timeout
@@ -1288,6 +1291,108 @@ func _run_display_test():
 # Starts a singleplayer game and saves screenshots of the
 # HUD. Must be run without --headless. Run with
 # "--lan-test=screenshot --lan-test-screenshot-path=<path>".
+# Pictures of every title screen menu with example progress, for
+# working on how they look. Run with "--lan-test=titles", the
+# pictures are saved as title_XX_name.png in the user folder.
+# "--lan-test-size=0" or 2 is the Small or Large interface.
+var _title_shot_index: int = 0
+
+func _title_shot(shot_name: String):
+	await get_tree().create_timer(0.45).timeout
+	await _save_screenshot(OS.get_user_data_dir().path_join("title_%02d_%s.png" % [_title_shot_index, shot_name]))
+	_title_shot_index += 1
+
+
+func _run_title_pictures():
+	var title_screen: TitleScreen = await _wait_for_node_of_type(TitleScreen)
+	Progression.reset_active_profile()
+	SavedRun.delete()
+	Settings.set_setting(Settings.INTERFACE_SIZE, int(_parse_user_args().get("lan-test-size", "1")))
+	Settings.flush()
+	await get_tree().create_timer(1.2).timeout
+	await _title_shot("main_new_player")
+	for tab in [TitleScreen.Tab.SCOREBOARD, TitleScreen.Tab.PROFILE]:
+		title_screen.switch_to_tab(tab)
+		await _title_shot("new_player_%s" % TitleScreen.Tab.keys()[tab].to_lower())
+	title_screen.switch_to_tab(TitleScreen.Tab.MAIN)
+
+#	A profile that has played for a while
+	Progression.add_paragon_points(30)
+	for i in range(0, 8):
+		Progression.buy_paragon_rank("damage")
+	Progression.buy_paragon_rank("start_gold")
+	for i in range(0, 3):
+		Progression.add_win(Constants.WAVE_COUNT_TRIAL, Difficulty.enm.EASY, 1)
+	Progression.add_win(Constants.WAVE_COUNT_TRIAL, Difficulty.enm.HARD, 5)
+	Progression.unlock_family(372)
+	Progression.unlock_next_heroes(9)
+	Progression.set_selected_builder(5)
+	for wave_count in Constants.WAVE_COUNT_LIST:
+		Progression.unlock_wave_count(wave_count)
+	for i in range(0, 5):
+		Progression.unlock_map_after(i)
+	for i in range(0, 6):
+		Progression.add_infinite_record({"wave": 412 - i * 37, "score": 1845220 - i * 211000, "builder": BuilderProperties.get_display_name(i + 1), "difficulty": "medium", "game_mode": "random_with_upgrades", "player_count": 1 + i % 2, "date": "2026-12-%02d" % (22 - i)})
+	Progression.set_last_unlocks_text("[color=GOLD]Last unlocks[/color]\nNew workers unlocked:\n    %s\nNew map unlocked: Crooked Stair" % BuilderProperties.get_display_name(9))
+	var save_file: FileAccess = FileAccess.open(SavedRun._get_path(), FileAccess.WRITE)
+	save_file.store_string(JSON.stringify({"version": SavedRun.VERSION, "profile": Progression.get_active_profile_name(), "wave_count": 120, "finished_level": 46, "builder_id": 5, "difficulty": "medium", "game_mode": "random_with_upgrades", "roguelike_mode": true, "map_index": 3, "element_levels": {"0": 4, "2": 7, "5": 2}, "lives": 83.5, "towers": range(0, 21)}))
+	save_file.close()
+	Progression.changed.emit()
+	await _title_shot("main")
+#	How buttons look under the mouse and held down
+	var main_menu: MainMenu = title_screen._main_menu
+	for hovered in [main_menu.continue_button, main_menu.start_button, main_menu.patch_notes_button]:
+		await _hover_control(hovered)
+		await _title_shot("main_hover")
+	var press: InputEventMouseButton = InputEventMouseButton.new()
+	press.button_index = MOUSE_BUTTON_LEFT
+	press.position = get_viewport().get_screen_transform() * main_menu.start_button.get_global_rect().get_center()
+	press.global_position = press.position
+	press.pressed = true
+	Input.parse_input_event(press)
+	await _title_shot("main_pressed")
+#	NOTE: let go outside the button, so it isn't clicked
+	var release: InputEventMouseButton = press.duplicate()
+	release.pressed = false
+	release.position = Vector2(2, 2)
+	release.global_position = release.position
+	Input.parse_input_event(release)
+
+	var tab_list: Array = [TitleScreen.Tab.CONTINUE_RUN, TitleScreen.Tab.WORKERS, TitleScreen.Tab.PARAGON, TitleScreen.Tab.SCOREBOARD, TitleScreen.Tab.PROFILE, TitleScreen.Tab.SETTINGS, TitleScreen.Tab.CREDITS, TitleScreen.Tab.PATCH_NOTES, TitleScreen.Tab.LAN_CONNECT_MENU, TitleScreen.Tab.ENCYCLOPEDIA, TitleScreen.Tab.CONFIGURE_SINGLEPLAYER]
+	for tab in tab_list:
+		title_screen.switch_to_tab(tab)
+		await _title_shot(TitleScreen.Tab.keys()[tab].to_lower())
+#	The run setup is still open: its popups
+	var setup_menu: ConfigureSinglePlayerMenu = _find_node_of_type(title_screen, ConfigureSinglePlayerMenu)
+	setup_menu._map_picker._open_popup()
+	await _title_shot("map_picker")
+	setup_menu._map_picker._popup.hide()
+	setup_menu._worker_button._open_picker()
+	await _title_shot("worker_picker")
+	setup_menu._worker_button._browser.inspect(9)
+	await _hover_control(setup_menu._worker_button._picker_select_button)
+	await _title_shot("worker_picker_other")
+	setup_menu._worker_button._picker.hide()
+	setup_menu._on_start_button_pressed()
+	await _title_shot("confirm")
+	var popup: ConfirmPopup = _find_node_of_type(get_tree().root, ConfirmPopup)
+	if popup != null:
+		popup._close()
+
+	title_screen.switch_to_tab(TitleScreen.Tab.LAN_LOBBY)
+	var lobby_menu: LanLobbyMenu = _find_node_of_type(title_screen, LanLobbyMenu)
+	lobby_menu.set_editable(true)
+	lobby_menu.set_player_list([Settings.get_setting(Settings.PLAYER_NAME), "Rasmus"] as Array[String])
+	lobby_menu.display_match_config(MatchConfig.new(GameMode.enm.RANDOM_WITH_UPGRADES, Difficulty.enm.EASY, Constants.WAVE_COUNT_TRIAL, TeamMode.enm.TWO_PLAYERS_PER_TEAM, MatchConfig.SHARE_TOWERS | MatchConfig.SHARE_ITEMS))
+	lobby_menu.set_host_address_visible(true)
+	lobby_menu.set_host_address("192.168.1.20")
+	await _title_shot("lobby")
+
+	SavedRun.delete()
+	_check("%d pictures of the title screen" % _title_shot_index, _title_shot_index == 24)
+	get_tree().quit()
+
+
 func _run_screenshot(path: String):
 	_screenshot_base = path.get_basename()
 	var title_screen: TitleScreen = await _wait_for_node_of_type(TitleScreen)
@@ -1351,10 +1456,10 @@ func _run_screenshot(path: String):
 	var worker_button: SelectedWorkerButton = _find_node_of_type(title_screen._configure_singleplayer_menu, SelectedWorkerButton)
 	worker_button._open_picker()
 	await get_tree().create_timer(0.5).timeout
-	var picker_size: Vector2i = worker_button._picker.size
+	var picker_size: Vector2 = worker_button._picker.size
 	var picker_size_stable: bool = true
 	for builder_id in Progression.get_hero_line():
-		worker_button._show_picker_info(builder_id)
+		worker_button._browser.show_info(builder_id)
 		await get_tree().process_frame
 		if worker_button._picker.size != picker_size:
 			picker_size_stable = false
@@ -1363,14 +1468,14 @@ func _run_screenshot(path: String):
 #	Select picks it
 	Progression.unlock_next_heroes(5)
 	worker_button._update_state()
-	worker_button._picker_button_map[3].pressed.emit()
+	worker_button._browser.button_map[3].pressed.emit()
 	await get_tree().process_frame
-	var shows_clicked: bool = worker_button._picker_info_label.text.contains(BuilderProperties.get_display_name(3))
+	var shows_clicked: bool = worker_button._browser._name_label.text.contains(BuilderProperties.get_display_name(3))
 	var locked_id: int = Progression.get_hero_line().back()
-	worker_button._picker_button_map[locked_id].mouse_entered.emit()
+	worker_button._browser.button_map[locked_id].mouse_entered.emit()
 	await get_tree().process_frame
-	var still_shows: bool = worker_button._picker_info_label.text.contains(BuilderProperties.get_display_name(3))
-	_check("clicking a worker shows it, hovering a locked one changes nothing", shows_clicked && still_shows && worker_button._picker_inspect_frame_map[3].visible)
+	var still_shows: bool = worker_button._browser._name_label.text.contains(BuilderProperties.get_display_name(3))
+	_check("clicking a worker shows it, hovering a locked one changes nothing", shows_clicked && still_shows && worker_button._browser.inspect_frame_map[3].visible)
 	await _save_screenshot(path.get_basename() + "_worker_picker.png")
 	_check("selected worker not picked before Select", Progression.get_selected_builder() != 3)
 	worker_button._picker_select_button.pressed.emit()
@@ -1382,7 +1487,7 @@ func _run_screenshot(path: String):
 #	like a player would
 	const NAGA_ID: int = 17
 	Progression.unlock_next_heroes(NAGA_ID - 1)
-	worker_button._inspect(NAGA_ID)
+	worker_button._browser.inspect(NAGA_ID)
 	worker_button._on_picker_select_pressed()
 	var naga_portrait_path: String = BuilderProperties.get_icon_path(NAGA_ID)
 
@@ -2011,6 +2116,22 @@ func _run_seeker_oil_test():
 		distances.append("%s %.0f" % [cell, tower_grid[cell].get_position_wc3_2d().distance_to(middle.get_position_wc3_2d())])
 	_log("distances from the oiled tower: %s (oil reaches %.0f)" % [", ".join(distances), SeekersOil.SEEKER_OIL_RANGE + Constants.RANGE_CHECK_BONUS_FOR_TOWERS])
 	_check("one Seeker's Oil goes to the tower and the towers around it, once each (%s)" % ", ".join(wrong), wrong.is_empty())
+
+#	Extra damage against each kind of monster counts for that
+#	kind only
+	var wrong_bonus: Array = []
+	for category in CreepCategory.enm.values():
+		var category_name: String = CreepCategory.enm.keys()[category]
+		var mod_type: ModificationType.enm = ModificationType.enm["MOD_DMG_TO_" + category_name]
+		middle.modify_property(mod_type, 0.5)
+		for other in CreepCategory.enm.values():
+			if !is_equal_approx(middle.get_damage_to_category(other), 1.5 if other == category else 1.0):
+				wrong_bonus.append("%s for %s" % [category_name, CreepCategory.enm.keys()[other]])
+		for size in CreepSize.enm.values():
+			if !is_equal_approx(middle.get_damage_to_size(size), 1.0):
+				wrong_bonus.append("%s for %s" % [category_name, CreepSize.enm.keys()[size]])
+		middle.modify_property(mod_type, -0.5)
+	_check("extra damage against a kind of monster works on that kind only (%s)" % ", ".join(wrong_bonus), wrong_bonus.is_empty())
 
 	game_scene._cleanup_all_objects()
 	_log("SEEKER TEST DONE")
@@ -3255,6 +3376,10 @@ func _run_late_game_test(duration_sec: float, speed: int):
 	var game_scene: GameScene = await _wait_for_node_of_type(GameScene)
 	var game_client: GameClient = game_scene._game_client
 	await game_client.received_first_timeslot
+#	With a fixed number of ticks the test ticks the game itself
+	var fixed_tick_count: int = int(_parse_user_args().get("lan-test-ticks", "0"))
+	if fixed_tick_count > 0:
+		game_client.set_physics_process(false)
 	await get_tree().create_timer(1.0).timeout
 
 	var player: Player = PlayerManager.get_local_player()
@@ -3293,6 +3418,13 @@ func _run_late_game_test(duration_sec: float, speed: int):
 	var creep_path: Path2D = Utils.find_creep_path(player, false)
 	var creep_scene: PackedScene = Preloads.creep_scenes["OrcMass"]
 
+	if fixed_tick_count > 0:
+		await _run_late_game_ticks(fixed_tick_count, game_client, player, creep_scene, creep_path)
+		game_scene._cleanup_all_objects()
+		get_tree().quit()
+
+		return
+
 	RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(), true)
 #	NOTE: the probe slows the game down a little, so it's only on
 #	with "--lan-test-probe"
@@ -3301,6 +3433,7 @@ func _run_late_game_test(duration_sec: float, speed: int):
 	var start_time: float = Time.get_ticks_msec() / 1000.0
 	var next_log: float = 5.0
 	var last_frame_usec: int = Time.get_ticks_usec()
+	var start_tick: int = game_client.get_current_tick()
 	while Time.get_ticks_msec() / 1000.0 - start_time < duration_sec:
 		await get_tree().process_frame
 		var now_usec: int = Time.get_ticks_usec()
@@ -3351,9 +3484,54 @@ func _run_late_game_test(duration_sec: float, speed: int):
 	frame_ms_list = frame_ms_list.slice(frame_ms_list.size() / 5)
 	frame_ms_list.sort()
 	var count: int = frame_ms_list.size()
+	_log("game speed: %.2fx on average" % ((game_client.get_current_tick() - start_tick) / duration_sec / GameClient.TICKS_PER_SECOND))
 	_log("LATE DONE: frames %d, median %.1fms (%d fps), 95%% %.1fms, 99%% %.1fms, worst %.1fms" % [count, frame_ms_list[count / 2], roundi(1000.0 / frame_ms_list[count / 2]), frame_ms_list[count * 95 / 100], frame_ms_list[count * 99 / 100], frame_ms_list[-1]])
 	game_scene._cleanup_all_objects()
 	get_tree().quit()
+
+
+# Runs a fixed number of game ticks from the same seed, then
+# prints the time per tick and a fingerprint of the game state.
+# An optimization which doesn't change the gameplay gives the
+# same fingerprint as before. Run in a window, with
+# "--lan-test=late --lan-test-ticks=450".
+func _run_late_game_ticks(tick_count: int, game_client: GameClient, player: Player, creep_scene: PackedScene, creep_path: Path2D):
+	PerfProbe.enabled = _parse_user_args().has("lan-test-probe")
+	var usec_list: Array[int] = []
+	var fingerprint: int = 0
+	for tick in range(tick_count):
+		var missing: int = LATE_CREEP_TARGET - Utils.get_creep_list().size()
+		for i in range(mini(4, missing)):
+			var creep: Creep = creep_scene.instantiate()
+			creep.set_properties(creep_path, player, CreepSize.enm.MASS, ArmorType.enm.HEL, CreepCategory.enm.ORC, LATE_CREEP_HEALTH, 50.0, 200)
+			creep.set_position_wc3_2d(Utils.get_path_point_wc3(creep_path, 0))
+			Utils.add_object_to_world(creep)
+
+		var start_usec: int = Time.get_ticks_usec()
+		game_client._update_state()
+		game_client._current_tick += 1
+		usec_list.append(Time.get_ticks_usec() - start_usec)
+
+		var state: Array = [fingerprint, Globals.synced_rng.state, player.get_total_damage()]
+		for creep in Utils.get_creep_list():
+			state.append(creep.get_health())
+			state.append(creep.get_mana())
+			state.append(creep.get_position_wc3())
+			state.append(creep.get_unit_facing())
+		for projectile in get_tree().get_nodes_in_group("projectiles"):
+			state.append(projectile.get_position_wc3())
+			state.append(projectile.get_direction())
+		for tower in Utils.get_tower_list():
+			state.append(tower.get_mana())
+			state.append(tower.get_exp())
+		fingerprint = hash(state)
+		if (tick + 1) % 150 == 0:
+			var recent: Array[int] = usec_list.slice(-150)
+			_log("tick %d: %.1fms per tick, projectiles %d, fingerprint %d, damage %.0f" % [tick + 1, recent.reduce(func(sum, value): return sum + value, 0) / 150000.0, get_tree().get_nodes_in_group("projectiles").size(), fingerprint, player.get_total_damage()])
+			for line in PerfProbe.take_report(14):
+				_log("    " + line)
+
+		await get_tree().process_frame
 
 
 # Screenshots of the map at a few places, zoomed out and in, to
@@ -4865,7 +5043,7 @@ func _run_save_test():
 	SavedRun.delete()
 	var title_screen: TitleScreen = await _wait_for_node_of_type(TitleScreen)
 	await get_tree().create_timer(0.5).timeout
-	_check("no Continue run without a save", !title_screen._continue_button.visible)
+	_check("no Continue run without a save", !title_screen._main_menu.continue_button.visible)
 	var peer_id: int = multiplayer.get_unique_id()
 	var peer_unlock_map: Dictionary = {peer_id: Progression.get_unlocked_unique_families()}
 	title_screen.start_game(PlayerMode.enm.SINGLEPLAYER, Constants.WAVE_COUNT_TRIAL, GameMode.enm.BUILD, Difficulty.enm.BEGINNER, TeamMode.enm.ONE_PLAYER_PER_TEAM, 1234, Globals.ConnectionType.ENET, [peer_id], {}, peer_unlock_map, 0, -1, true)
@@ -4918,12 +5096,12 @@ func _run_save_test():
 	EventBus.player_requested_quit_to_title.emit()
 	title_screen = await _wait_for_node_of_type(TitleScreen)
 	await get_tree().create_timer(1.0).timeout
-	_check("Continue run on the main menu", title_screen._continue_button.is_visible_in_tree())
-	title_screen._continue_button.pressed.emit()
+	_check("Continue run on the main menu", title_screen._main_menu.continue_button.is_visible_in_tree())
+	title_screen._main_menu.continue_button.pressed.emit()
 	await get_tree().create_timer(0.5).timeout
 	await _save_screenshot(OS.get_user_data_dir().path_join("test_save_continue_menu.png"))
 	var menu: ContinueRunMenu = _find_node_of_type(title_screen, ContinueRunMenu)
-	_check("the overview shows the wave and worker", menu._summary_label.get_parsed_text().contains("Wave 7") && menu._summary_label.get_parsed_text().contains("Worker"))
+	_check("the overview shows the wave and worker", menu._wave_label.text.contains("Wave 7") && menu._worker_label.text == BuilderProperties.get_display_name(int(menu._data["builder_id"])))
 
 	menu.continue_pressed.emit(menu._data)
 	game_scene = await _wait_for_node_of_type(GameScene)
@@ -5085,16 +5263,16 @@ func _run_qol_test():
 func _run_patch_notes_test():
 	var title_screen: TitleScreen = await _wait_for_node_of_type(TitleScreen)
 	await get_tree().create_timer(1.0).timeout
-	var button: Button = title_screen._patch_notes_button
+	var button: Button = title_screen._main_menu.patch_notes_button
 	_check("patch notes button on the main menu", button != null && button.visible)
 	var screen_size: Vector2 = get_viewport().get_visible_rect().size
-	_check("button in the bottom left corner", button.get_global_rect().position.x < 100 && button.get_global_rect().end.y > screen_size.y - 100)
+	_check("button in the column on the left, on the screen", button.get_global_rect().end.x < screen_size.x / 3 && button.get_global_rect().end.y <= screen_size.y)
 	await _save_screenshot(OS.get_user_data_dir().path_join("test_patch_notes_button.png"))
 
 	button.pressed.emit()
 	await get_tree().create_timer(0.5).timeout
 	var menu: PatchNotesMenu = _find_node_of_type(title_screen, PatchNotesMenu)
-	_check("patch notes open", menu != null && menu.is_visible_in_tree() && !button.visible)
+	_check("patch notes open", menu != null && menu.is_visible_in_tree() && !button.is_visible_in_tree())
 	_check("patch notes fit on the screen", menu.get_global_rect().end.y <= screen_size.y && menu.get_global_rect().position.y >= 0)
 	await _save_screenshot(OS.get_user_data_dir().path_join("test_patch_notes_menu.png"))
 
@@ -5852,10 +6030,10 @@ func _run_worker_screens_test():
 
 	var bad_list: Array = []
 	for builder_id in Progression.get_hero_line():
-		picker_button._inspect(builder_id)
+		picker_button._browser.inspect(builder_id)
 		await get_tree().process_frame
 		await get_tree().process_frame
-		var info: RichTextLabel = picker_button._picker_info_label
+		var info: RichTextLabel = picker_button._browser.info_label
 		var select_rect: Rect2 = picker_button._picker_select_button.get_global_rect()
 		var picker_rect: Rect2 = Rect2(picker_button._picker.position, picker_button._picker.size)
 		var on_screen: bool = screen.encloses(picker_rect) && picker_rect.encloses(select_rect)
@@ -5865,7 +6043,7 @@ func _run_worker_screens_test():
 		await _save_screenshot(shot_dir.path_join("picker_%02d_%s.png" % [builder_id, BuilderProperties.get_short_name(builder_id)]))
 	_check("worker picker: every worker's info fits and Select is on screen (bad: %s)" % [bad_list], bad_list.is_empty())
 
-	picker_button._inspect(25)
+	picker_button._browser.inspect(25)
 	await get_tree().process_frame
 	_check("every unlocked worker can be selected", !picker_button._picker_select_button.disabled)
 	picker_button._picker.hide()
@@ -5876,12 +6054,12 @@ func _run_worker_screens_test():
 	var workers: WorkersMenu = _find_node_of_type(title_screen, WorkersMenu)
 	bad_list.clear()
 	for builder_id in Progression.get_hero_line():
-		workers._show_info(builder_id)
+		workers._browser.show_info(builder_id)
 		await get_tree().process_frame
 		await get_tree().process_frame
-		var info_fits: bool = workers._info_label.get_content_height() <= workers._info_label.size.y + 1
+		var info_fits: bool = workers._browser.info_label.get_content_height() <= workers._browser.info_label.size.y + 1
 		if !screen.encloses(workers.get_global_rect()) || !info_fits:
-			bad_list.append("%d (menu %s, screen %s, info %d/%d)" % [builder_id, workers.get_global_rect(), screen, workers._info_label.get_content_height(), workers._info_label.size.y])
+			bad_list.append("%d (menu %s, screen %s, info %d/%d)" % [builder_id, workers.get_global_rect(), screen, workers._browser.info_label.get_content_height(), workers._browser.info_label.size.y])
 		if builder_id >= 22:
 			await _save_screenshot(shot_dir.path_join("workers_menu_%02d.png" % builder_id))
 	_check("Workers menu: every worker's info fits without scrolling, on screen (bad: %s)" % [bad_list], bad_list.is_empty())
@@ -6180,8 +6358,8 @@ func _ux_title(title_screen: TitleScreen):
 	await get_tree().create_timer(0.3).timeout
 
 #	Hover the Tutorial and Start buttons
-	var start_button: Button = title_screen.get_node_or_null("UI/TabContainer/MainTab/Columns/Play/SingleplayerButton")
-	if start_button != null:
+	var start_button: Button = title_screen._main_menu.start_button
+	if start_button.is_visible_in_tree():
 		await _hover_control(start_button)
 		await get_tree().create_timer(0.8).timeout
 		await _ux_shot("title_hover_start")

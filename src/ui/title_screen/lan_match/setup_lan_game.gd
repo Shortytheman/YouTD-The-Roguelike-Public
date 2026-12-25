@@ -42,6 +42,8 @@ func _update_player_list_in_lobby_menu():
 	var peer_id_list: Array = multiplayer.get_peers()
 	var local_peer_id: int = multiplayer.get_unique_id()
 	peer_id_list.append(local_peer_id)
+#	The host is always 1, so it comes first
+	peer_id_list.sort()
 
 	var player_list: Array[String] = []
 

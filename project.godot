@@ -11,8 +11,8 @@ config_version=5
 [application]
 
 config/name="YouTD - The Roguelike"
-config/description="Discover the standalone sequel to the well-liked WC3 custom tower defense map, YouTD. This follow-up is thoughtfully crafted by the community, continuing the legacy of engaging tower defense gameplay."
-config/version="1.9.0"
+config/description="A roguelike tower defense game with LAN co-op, based on YouTD, the Warcraft 3 map by geX and the YouTD community, and built on YouTD 2."
+config/version="1.10.1"
 run/main_scene="res://src/ui/title_screen/title_screen.tscn"
 config/features=PackedStringArray("4.7")
 boot_splash/bg_color=Color(0.05, 0.045, 0.06, 1)

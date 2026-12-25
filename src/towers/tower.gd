@@ -847,10 +847,24 @@ func _update_target_list():
 		return
 
 # 	Add new targets that have entered into range
-	Utils.sort_creep_list_for_targeting(creeps_in_range, get_position_wc3_2d())
-
 	for target in _target_list:
 		creeps_in_range.erase(target)
+
+#	NOTE: most towers have one target, finding it is a lot
+#	faster than sorting all creeps in range
+	if get_target_count() - _target_list.size() == 1:
+		while !creeps_in_range.is_empty():
+			var first_target: Creep = Utils.get_first_creep_for_targeting(creeps_in_range, get_position_wc3_2d())
+			if _target_is_valid(first_target):
+				_add_target(first_target)
+
+				return
+
+			creeps_in_range.erase(first_target)
+
+		return
+
+	Utils.sort_creep_list_for_targeting(creeps_in_range, get_position_wc3_2d())
 
 	while creeps_in_range.size() > 0 && _target_list.size() < get_target_count():
 		var new_target: Creep = creeps_in_range.pop_front()

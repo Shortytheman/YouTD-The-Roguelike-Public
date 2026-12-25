@@ -19,6 +19,9 @@ var _is_built: bool = false
 # Time per frame for making buttons
 const BUILD_MSEC_PER_FRAME: int = 5
 
+# Shown before any button is clicked
+var _first_tower_id: int = 0
+
 
 #########################
 ###     Built-in      ###
@@ -102,6 +105,8 @@ func _build() -> void:
 		_generic_tab.add_button_to_grid(tower_button)
 		
 		tower_button.pressed.connect(_on_button_pressed.bind(tower_id))
+		if tower_id == _first_tower_id:
+			_generic_tab.mark_button(tower_button)
 
 #		Hybrids show under both of their elements
 		_button_to_element_map[tower_button] = HybridTowers.get_elements(tower_id)
@@ -127,6 +132,7 @@ func _select_first_tower(tower_id_list: Array):
 	for tower_id in tower_id_list:
 		if Progression.is_tower_unlocked_locally(tower_id):
 			_on_button_pressed(tower_id)
+			_first_tower_id = tower_id
 
 			return
 

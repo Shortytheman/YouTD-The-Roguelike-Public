@@ -6,7 +6,6 @@
 [ext_resource type="StyleBox" uid="uid://bw17avoi3cj5m" path="res://resources/theme/selected_unit_info/panel_container.tres" id="4_o5p4r"]
 
 [node name="SettingsMenu" type="PanelContainer" node_paths=PackedStringArray("_enable_plus_mode", "_damage_numbers", "_enable_floating_text", "_enable_vfx", "_enable_sfx", "_enable_mouse_scroll", "_show_combat_log", "_projectile_density", "_mouse_scroll", "_keyboard_scroll", "_apply_button", "_display_mode_combo", "_interface_size_button_small", "_interface_size_button_medium", "_interface_size_button_large", "_graphics_combo")]
-custom_minimum_size = Vector2(1300, 950)
 theme = ExtResource("1_73d58")
 theme_type_variation = &"MainPanelContainer"
 script = ExtResource("2_2dtmk")

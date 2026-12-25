@@ -14,14 +14,16 @@ signal back_pressed()
 signal config_changed()
 
 
-@export var _player_list: ItemList
-@export var _match_config_panel: MatchConfigPanel
-@export var _left_column: VBoxContainer
-@export var _right_column: VBoxContainer
-@export var _host_address_container: HBoxContainer
-@export var _host_address_line_edit: LineEdit
-@export var _start_button: Button
+const WINDOW_SIZE: Vector2 = Vector2(1400, 1160)
+const MAP_CARD_HEIGHT: float = 424
+const PLAYER_ROW_HEIGHT: float = 50
 
+@export var _match_config_panel: MatchConfigPanel
+
+var _player_list: GridContainer
+var _host_address_container: HBoxContainer
+var _host_address_line_edit: LineEdit
+var _start_button: Button
 var _worker_button: SelectedWorkerButton
 var _sharing_options: SharingOptions
 var _map_picker: MapPicker
@@ -33,48 +35,83 @@ var _map_hint: VBoxContainer
 #########################
 
 func _ready():
+	var frame: MenuFrame = MenuFrame.create(self, "Match lobby", WINDOW_SIZE)
+	var columns: HBoxContainer = HBoxContainer.new()
+	columns.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	columns.add_theme_constant_override("separation", 48)
+	frame.body.add_child(columns)
+
+	var left_column: VBoxContainer = _make_column(columns)
+	left_column.add_child(MenuFrame.make_heading_row("Settings"))
+	_match_config_panel.reparent(left_column, false)
 	_sharing_options = SharingOptions.new()
 	_sharing_options.changed.connect(_on_sharing_changed)
-	_left_column.add_child(_sharing_options)
+	left_column.add_child(_sharing_options)
 
-	_map_picker = MapPicker.new()
+	var right_column: VBoxContainer = _make_column(columns)
+	_map_picker = MapPicker.new(MAP_CARD_HEIGHT)
 	_map_picker.map_selected.connect(func(_map_index: int): config_changed.emit())
-	_right_column.add_child(_map_picker)
-	_right_column.move_child(_map_picker, 0)
+	right_column.add_child(_map_picker)
 
+#	Without Build together the map is always the usual one. As
+#	big as the map picker, so nothing below it moves.
 	_map_hint = VBoxContainer.new()
-	var map_title: Label = Label.new()
-	map_title.text = "Map"
-	map_title.add_theme_color_override("font_color", Color.GOLD)
-	map_title.add_theme_font_size_override("font_size", 28)
-	_map_hint.add_child(map_title)
-	var map_hint_text: Label = Label.new()
-	map_hint_text.text = "The usual map. Turn on Build together to choose one."
-	map_hint_text.add_theme_font_size_override("font_size", 22)
-	map_hint_text.add_theme_color_override("font_color", Color(0.7, 0.72, 0.78))
-	_map_hint.add_child(map_hint_text)
-	_right_column.add_child(_map_hint)
-	_right_column.move_child(_map_hint, 1)
+	_map_hint.add_theme_constant_override("separation", 12)
+	_map_hint.add_child(MenuFrame.make_heading_row("Map"))
+	var map_card: PanelContainer = MenuFrame.make_card(10)
+	map_card.custom_minimum_size.y = MAP_CARD_HEIGHT
+	_map_hint.add_child(map_card)
+	var map_box: VBoxContainer = VBoxContainer.new()
+	map_box.add_theme_constant_override("separation", 6)
+	map_card.add_child(map_box)
+	var map_name: Label = MenuFrame.make_label("Classic", MenuFrame.FONT_CARD_TITLE, MenuFrame.COLOR_TITLE)
+	map_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	map_box.add_child(map_name)
+	var map_picture: TextureRect = MenuFrame.make_picture(MapPreview.get_texture(-1), Vector2.ZERO)
+	map_picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	map_picture.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	map_box.add_child(map_picture)
+	var map_text: Label = MenuFrame.make_label("The usual map. Turn on Build together to choose one.", MenuFrame.FONT_SMALL, MenuFrame.COLOR_MUTED)
+	map_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	map_box.add_child(map_text)
+	right_column.add_child(_map_hint)
 
-	_worker_button = SelectedWorkerButton.add_to_container(_right_column, 2)
+	right_column.add_child(MenuFrame.make_heading_row("Worker"))
+	_worker_button = SelectedWorkerButton.add_to_container(right_column, right_column.get_child_count())
+	_make_player_section(right_column)
+
+	frame.add_back(func(): back_pressed.emit())
+	_start_button = frame.add_main("Start", func(): start_pressed.emit())
 
 	_match_config_panel.changed.connect(_on_match_config_panel_changed)
 
 	set_editable(false)
+	_update_availability()
 
 
 #########################
 ###       Public      ###
 #########################
 
+# NOTE: the host comes first in the list
 func set_player_list(player_list: Array[String]):
-	_player_list.clear()
+	for child in _player_list.get_children():
+		child.queue_free()
 
-	for player in player_list:
-		_player_list.add_item(player)
-
-	for i in range(0, _player_list.item_count):
-		_player_list.set_item_selectable(i, false)
+	_player_list.columns = 1 if player_list.size() <= 2 else 2
+	for i in range(0, player_list.size()):
+		var row: PanelContainer = MenuFrame.make_card(8)
+		row.custom_minimum_size.y = PLAYER_ROW_HEIGHT
+		row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_player_list.add_child(row)
+		var box: HBoxContainer = HBoxContainer.new()
+		row.add_child(box)
+		var name_label: Label = MenuFrame.make_label("  " + player_list[i])
+		name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		name_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		box.add_child(name_label)
+		if i == 0:
+			box.add_child(MenuFrame.make_label("Host  ", MenuFrame.FONT_SMALL, MenuFrame.COLOR_TITLE))
 
 
 # Shows the match config chosen by the host
@@ -123,6 +160,50 @@ func set_team_map_unlocks(team_count: int, missing_names: Dictionary):
 ###      Private      ###
 #########################
 
+func _make_column(columns: HBoxContainer) -> VBoxContainer:
+	var column: VBoxContainer = VBoxContainer.new()
+	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	column.size_flags_stretch_ratio = 1.0
+	column.add_theme_constant_override("separation", 12)
+	columns.add_child(column)
+
+	return column
+
+
+# The players, with the host's address for others to join
+func _make_player_section(column: VBoxContainer):
+	var header: HBoxContainer = HBoxContainer.new()
+	column.add_child(header)
+	var title: Label = MenuFrame.make_heading_row("Players")
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	header.add_child(title)
+
+	_host_address_container = HBoxContainer.new()
+	_host_address_container.add_theme_constant_override("separation", 12)
+	_host_address_container.visible = false
+	header.add_child(_host_address_container)
+	_host_address_container.add_child(MenuFrame.make_label("Your address", MenuFrame.FONT_SMALL, MenuFrame.COLOR_MUTED))
+	_host_address_line_edit = LineEdit.new()
+	_host_address_line_edit.editable = false
+	_host_address_line_edit.custom_minimum_size = Vector2(230, 0)
+	_host_address_line_edit.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_host_address_line_edit.tooltip_text = "Others type this address to join"
+	_host_address_line_edit.add_theme_color_override("font_uneditable_color", MenuFrame.COLOR_TEXT)
+	_host_address_container.add_child(_host_address_line_edit)
+
+#	NOTE: up to 8 players, more than two get two columns and
+#	scroll, so the window never grows
+	var scroll: ScrollContainer = ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	column.add_child(scroll)
+	_player_list = GridContainer.new()
+	_player_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_player_list.add_theme_constant_override("h_separation", 8)
+	_player_list.add_theme_constant_override("v_separation", 8)
+	scroll.add_child(_player_list)
+
+
 func _update_availability():
 	var is_coop: bool = _match_config_panel.get_team_mode() == TeamMode.enm.TWO_PLAYERS_PER_TEAM
 	_sharing_options.set_available(is_coop)
@@ -143,11 +224,3 @@ func _on_match_config_panel_changed():
 func _on_sharing_changed():
 	_update_availability()
 	config_changed.emit()
-
-
-func _on_back_button_pressed():
-	back_pressed.emit()
-
-
-func _on_start_button_pressed():
-	start_pressed.emit()
