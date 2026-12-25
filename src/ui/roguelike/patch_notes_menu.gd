@@ -45,8 +45,7 @@ const NOTES: Array = [
 		"New blood, explosion and fire effects",
 	]],
 	["1.7.0", "Sound", [
-		"The game has sound: building, items, gold, waves, bosses, boons, the merchant, winning and losing",
-		"Towers can be heard when they shoot, hit and kill, with deeper sounds for critical hits",
+		"Buttons and windows have sounds, in the menus and during a run",
 		"Settings: a sound volume, and everything fits on one page",
 	]],
 	["1.6.0", "Clearer and smoother", [

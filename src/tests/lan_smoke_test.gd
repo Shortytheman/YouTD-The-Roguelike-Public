@@ -1870,8 +1870,10 @@ func _test_wave_table_tooltips(game_scene: GameScene, when: String):
 # "Restart run" starts a new run with the same settings. Run
 # with "--lan-test=keys".
 func _run_sounds_test():
-	for sfx_path in [SfxPaths.BUTTON_CLICK, SfxPaths.WINDOW_OPEN, SfxPaths.WINDOW_CLOSE, SfxPaths.UI_ERROR, SfxPaths.PICKUP_GOLD, SfxPaths.PICKUP_ITEM, SfxPaths.DROP_ITEM, SfxPaths.BUILD_TOWER, SfxPaths.LEVEL_UP, SfxPaths.START_WAVE, SfxPaths.BOSS_WAVE, SfxPaths.BOON_OFFER, SfxPaths.BOON_CHOSEN, SfxPaths.MERCHANT, SfxPaths.VICTORY, SfxPaths.DEFEAT, SfxPaths.HUMAN_DEATH_EXPLODE, SfxPaths.HIT, SfxPaths.CRITICAL_HIT, SfxPaths.CREEP_DEATH, SfxPaths.TOWER_ATTACK_MAP[Element.enm.IRON], SfxPaths.TOWER_ATTACK_MAP[Element.enm.NATURE], SfxPaths.TOWER_ATTACK_MAP[Element.enm.STORM], SfxPaths.TOWER_ATTACK_MAP[Element.enm.ASTRAL], SfxPaths.TOWER_ATTACK_MAP[Element.enm.FIRE], SfxPaths.TOWER_ATTACK_MAP[Element.enm.ICE], SfxPaths.TOWER_ATTACK_MAP[Element.enm.DARKNESS]]:
+	for sfx_path in [SfxPaths.BUTTON_CLICK, SfxPaths.WINDOW_OPEN, SfxPaths.WINDOW_CLOSE]:
 		_check("%s is in the game" % sfx_path.get_file(), SFX._get_sfx(sfx_path).get_length() > 0)
+	var sound_file_list: Array = Array(ResourceLoader.list_directory("res://assets/sfx")).filter(func(file: String) -> bool: return file.ends_with(".ogg"))
+	_check("only the menus have sounds: %s" % [sound_file_list], sound_file_list.size() == 3)
 
 	var played: Array[String] = []
 	SFX.played.connect(func(sfx_path: String): played.append(sfx_path.get_file().get_basename()))
@@ -1890,7 +1892,7 @@ func _run_sounds_test():
 #	Volume
 	var bus: int = AudioServer.get_bus_index(SFX.BUS_NAME)
 	settings_menu._sfx_volume.value = 0.5
-	await expect.call("moving the volume slider", ["gold"])
+	await expect.call("moving the volume slider", ["click"])
 	_check("the slider sets the volume (%.1f dB)" % AudioServer.get_bus_volume_db(bus), absf(AudioServer.get_bus_volume_db(bus) - linear_to_db(0.5)) < 0.1)
 	_check("the volume is saved", is_equal_approx(Settings.get_setting(Settings.SFX_VOLUME), 0.5))
 	_check("tests are silent", AudioServer.is_bus_mute(bus))
@@ -1923,14 +1925,14 @@ func _run_sounds_test():
 
 	var position_list: Array[Vector2] = _find_build_positions(game_scene._map, game_scene._build_space, player)
 	game_scene._build_tower._build_tower(1, position_list[0])
-	await expect.call("building", ["build"])
+	await expect.call("building", [])
 	Utils.add_ui_error(player, "Test")
-	await expect.call("an error", ["error"])
+	await expect.call("an error", [])
 
 #	Many towers at once
 	for i in 20:
 		SFX.sfx_at_pos(SfxPaths.LEVEL_UP, position_list[0])
-	await expect.call("20 level ups at once", ["level_up"])
+	await expect.call("20 level ups at once", [])
 
 #	Waves
 	var team: Team = player.get_team()
@@ -1943,20 +1945,20 @@ func _run_sounds_test():
 			normal_level = level
 	team._level = normal_level
 	team._start_wave()
-	await expect.call("wave %d" % normal_level, ["wave_start"])
+	await expect.call("wave %d" % normal_level, [])
 	team._level = boss_level
 	team._start_wave()
-	await expect.call("boss wave %d" % boss_level, ["boss"])
+	await expect.call("boss wave %d" % boss_level, [])
 
 #	Boons and the merchant
 	var roguelike_hud: RoguelikeHud = _find_node_of_type(game_scene, RoguelikeHud)
 	player._on_wave_spawner_wave_finished(8)
-	await expect.call("a boon offer", ["boon_offer"])
+	await expect.call("a boon offer", [])
 	roguelike_hud._boon_cards.get_child(0).pressed.emit()
-	await expect.call("choosing a boon", ["boon_chosen"])
+	await expect.call("choosing a boon", ["click"])
 	player.get_roguelike()._merchant_level = -100
 	player._on_wave_spawner_wave_finished(9)
-	await expect.call("the merchant", ["merchant"])
+	await expect.call("the merchant", [])
 	player.add_gold(100000)
 	await get_tree().create_timer(0.3).timeout
 	played.clear()
@@ -1964,20 +1966,20 @@ func _run_sounds_test():
 		if !card.disabled:
 			card.pressed.emit()
 			break
-	await expect.call("buying", ["gold"])
+	await expect.call("buying", ["click"])
 
 #	A fight: the towers attack, hit and kill
 	roguelike_hud.close_panels()
 	for i in range(1, mini(8, position_list.size() / 3)):
 		_place_tower(1, player, position_list[i * 3])
 	await get_tree().create_timer(6.0).timeout
-	var count_map: Dictionary = {}
-	for sound in played:
-		count_map[sound] = count_map.get(sound, 0) + 1
-	_check("a fight has attack and hit sounds, 6 seconds: %s" % count_map, count_map.has("hit") && count_map.keys().any(func(sound: String) -> bool: return sound.begins_with("attack_")))
+	_check("a fight is silent, 6 seconds: %s" % [played], played.is_empty())
 	team.play_portal_damage_sfx()
 	await get_tree().create_timer(0.1).timeout
-	_check("lost lives have a sound", played.has("portal"))
+	_check("lost lives are silent: %s" % [played], played.is_empty())
+	SFX.play_sfx(SfxPaths.VICTORY)
+	SFX.play_sfx(SfxPaths.DEFEAT)
+	_check("winning and losing are silent: %s" % [played], played.is_empty())
 
 	_log("SOUNDS TEST DONE")
 	get_tree().quit()

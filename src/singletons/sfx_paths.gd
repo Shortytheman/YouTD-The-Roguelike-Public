@@ -1,8 +1,9 @@
 extends Node
 
 
-# Our own sounds, see assets/sfx/CREDITS.txt. The other paths
-# below have no file yet and play nothing.
+# Only the menus have sounds: the first three, see
+# assets/sfx/CREDITS.txt. The other paths have no file and play
+# nothing. Putting a file under one of them turns it on.
 const BUTTON_CLICK: String = "res://assets/sfx/click.ogg"
 const WINDOW_OPEN: String = "res://assets/sfx/window_open.ogg"
 const WINDOW_CLOSE: String = "res://assets/sfx/window_close.ogg"

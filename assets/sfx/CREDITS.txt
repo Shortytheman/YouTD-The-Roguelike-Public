@@ -1,4 +1,3 @@
 Every sound in this folder is CC0 (public domain, creativecommons.org/publicdomain/zero/1.0).
 
-victory.ogg: "Just a random fanfare" by Spring Spring, opengameart.org/content/just-a-random-fanfare
-All other sounds: mixed from recordings in "RPG Audio", "Interface Sounds" and "Impact Sounds" by Kenney, kenney.nl, and "80 CC0 RPG SFX" by rubberduck, opengameart.org/content/80-cc0-rpg-sfx
+All sounds: made from recordings in "RPG Audio" by Kenney, kenney.nl

@@ -388,7 +388,7 @@ func _on_slider_changed(_value: float):
 # So the new volume can be heard right away
 func _on_sfx_volume_changed(_value: float):
 	if !_is_loading:
-		SFX.play_sfx(SfxPaths.PICKUP_GOLD)
+		SFX.play_sfx(SfxPaths.BUTTON_CLICK)
 
 
 func _on_combo_changed(_index: int):
