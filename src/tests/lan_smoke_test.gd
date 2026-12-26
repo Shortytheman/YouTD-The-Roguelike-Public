@@ -1871,8 +1871,8 @@ func _test_wave_table_tooltips(game_scene: GameScene, when: String):
 # with "--lan-test=keys".
 func _run_sounds_test():
 	var sound_list: Array = [SfxPaths.BUTTON_CLICK, SfxPaths.WINDOW_OPEN, SfxPaths.WINDOW_CLOSE, SfxPaths.TOWER_ATTACK]
-#	NOTE: flying and challenge mass monsters have no sound yet
-	for size in [CreepSize.enm.MASS, CreepSize.enm.NORMAL, CreepSize.enm.CHAMPION, CreepSize.enm.BOSS, CreepSize.enm.CHALLENGE_BOSS]:
+#	NOTE: challenge mass monsters have no sound yet
+	for size in [CreepSize.enm.MASS, CreepSize.enm.NORMAL, CreepSize.enm.CHAMPION, CreepSize.enm.AIR, CreepSize.enm.BOSS, CreepSize.enm.CHALLENGE_BOSS]:
 		sound_list.append(SfxPaths.CREEP_DEATH_MAP[size])
 	for sfx_path in sound_list:
 		_check("%s is in the game" % sfx_path.get_file(), SFX._get_sfx(sfx_path).get_length() > 0)
