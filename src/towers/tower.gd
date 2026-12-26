@@ -794,10 +794,7 @@ func _attack_target(target: Unit, target_is_first: bool) -> Unit:
 		else:
 			projectile.user_int2 = 0
 
-	var element: Element.enm = get_element()
-	var sfx_path: String = SfxPaths.TOWER_ATTACK_MAP[element]
-	var random_pitch: float = Globals.local_rng.randf_range(1.0, 1.1)
-	SFX.sfx_at_unit(sfx_path, self, 0.0, random_pitch)
+	SFX.sfx_at_unit_random_pitch(SfxPaths.TOWER_ATTACK, self, 0.94, 1.08)
 
 	return target
 

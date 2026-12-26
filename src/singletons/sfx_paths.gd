@@ -1,9 +1,10 @@
 extends Node
 
 
-# Only the menus have sounds: the first three, see
-# assets/sfx/CREDITS.txt. The other paths have no file and play
-# nothing. Putting a file under one of them turns it on.
+# Only the menus (the first three), the towers' shots and the
+# deaths of monsters have sounds, see assets/sfx/CREDITS.txt.
+# The other paths have no file and play nothing. Putting a file
+# under one of them turns it on.
 const BUTTON_CLICK: String = "res://assets/sfx/click.ogg"
 const WINDOW_OPEN: String = "res://assets/sfx/window_open.ogg"
 const WINDOW_CLOSE: String = "res://assets/sfx/window_close.ogg"
@@ -15,7 +16,8 @@ const VICTORY: String = "res://assets/sfx/victory.ogg"
 const DEFEAT: String = "res://assets/sfx/defeat.ogg"
 const HIT: String = "res://assets/sfx/hit.ogg"
 const CRITICAL_HIT: String = "res://assets/sfx/critical_hit.ogg"
-const CREEP_DEATH: String = "res://assets/sfx/creep_death.ogg"
+# The same for all towers
+const TOWER_ATTACK: String = "res://assets/sfx/tower_attack.ogg"
 const BUILD_TOWER: String = "res://assets/sfx/build.ogg"
 const PICKUP_ITEM: String = "res://assets/sfx/item_pickup.ogg"
 const DROP_ITEM: String = "res://assets/sfx/item_drop.ogg"
@@ -32,17 +34,17 @@ const REPEAT_MS_MAP: Dictionary = {
 	UI_ERROR: 200,
 	HIT: 90,
 	CRITICAL_HIT: 150,
-	CREEP_DEATH: 90,
+	TOWER_ATTACK: 90,
 }
 
-const TOWER_ATTACK_MAP: Dictionary = {
-	Element.enm.NATURE: "res://assets/sfx/attack_nature.ogg",
-	Element.enm.STORM: "res://assets/sfx/attack_storm.ogg",
-	Element.enm.FIRE: "res://assets/sfx/attack_fire.ogg",
-	Element.enm.ICE: "res://assets/sfx/attack_ice.ogg",
-	Element.enm.ASTRAL: "res://assets/sfx/attack_astral.ogg",
-	Element.enm.DARKNESS: "res://assets/sfx/attack_darkness.ogg",
-	Element.enm.IRON: "res://assets/sfx/attack_iron.ogg",
+const CREEP_DEATH_MAP: Dictionary = {
+	CreepSize.enm.MASS: "res://assets/sfx/death_mass.ogg",
+	CreepSize.enm.NORMAL: "res://assets/sfx/death_normal.ogg",
+	CreepSize.enm.CHAMPION: "res://assets/sfx/death_champion.ogg",
+	CreepSize.enm.AIR: "res://assets/sfx/death_air.ogg",
+	CreepSize.enm.BOSS: "res://assets/sfx/death_boss.ogg",
+	CreepSize.enm.CHALLENGE_MASS: "res://assets/sfx/death_challenge_mass.ogg",
+	CreepSize.enm.CHALLENGE_BOSS: "res://assets/sfx/death_challenge_boss.ogg",
 }
 
 const UI_ERROR: String = "res://assets/sfx/error.ogg"

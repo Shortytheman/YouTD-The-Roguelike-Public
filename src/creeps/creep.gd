@@ -583,7 +583,7 @@ func _on_death(_event: Event):
 		var player: Player = get_player()
 		player.add_score(creep_score)
 
-	SFX.sfx_at_unit_random_pitch(SfxPaths.CREEP_DEATH, self)
+	SFX.sfx_at_unit_random_pitch(SfxPaths.CREEP_DEATH_MAP[_size], self)
 
 # 	Death visual
 	var effect_id: int = Effect.create_simple_at_unit("res://src/effects/death_explode.tscn", self)

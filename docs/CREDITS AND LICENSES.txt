@@ -17,8 +17,8 @@ game. The game engine and menus are also built on YouTD 2.
 - YouTD 2 texts, changed in places: Creative Commons
   Attribution-NonCommercial 4.0 International,
   https://creativecommons.org/licenses/by-nc/4.0/
-- Menu sounds, CC0: made from recordings by Kenney
-  (https://kenney.nl).
+- Sounds, all CC0: made from recordings by Kenney (https://kenney.nl)
+  and rubberduck (https://opengameart.org/content/80-cc0-rpg-sfx).
 - Fonts: Marcellus and Cinzel, SIL Open Font License, below.
 - Made with the Godot Engine, MIT License, below. Licenses of the
   libraries in it: https://godotengine.org/license

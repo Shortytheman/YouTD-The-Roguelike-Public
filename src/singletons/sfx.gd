@@ -171,7 +171,7 @@ func _get_sfx(sfx_path: String) -> AudioStream:
 
 	var file_exists: bool = ResourceLoader.exists(sfx_path)
 
-#	NOTE: only the menu sounds have files, see SfxPaths.
+#	NOTE: only some of the sounds have files, see SfxPaths.
 #	Missing ones play nothing.
 	if !file_exists:
 		_loaded_sfx_map[sfx_path] = AudioStreamMP3.new()

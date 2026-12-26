@@ -23,6 +23,7 @@ const NOTES: Array = [
 	["1.10.1", "Smoother late game", [
 		"Late waves with many fast towers run a lot smoother, also on fast forward",
 		"Extra damage against undead works on undead monsters, as the towers, items and workers say",
+		"All towers share one quiet sound when they shoot, and monsters have their own sounds when they die",
 	]],
 	["1.10.0", "New menus", [
 		"A new main menu, with a painting that moves: fire, lightning, mist and embers",

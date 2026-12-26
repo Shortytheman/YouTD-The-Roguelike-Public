@@ -1870,10 +1870,14 @@ func _test_wave_table_tooltips(game_scene: GameScene, when: String):
 # "Restart run" starts a new run with the same settings. Run
 # with "--lan-test=keys".
 func _run_sounds_test():
-	for sfx_path in [SfxPaths.BUTTON_CLICK, SfxPaths.WINDOW_OPEN, SfxPaths.WINDOW_CLOSE]:
+	var sound_list: Array = [SfxPaths.BUTTON_CLICK, SfxPaths.WINDOW_OPEN, SfxPaths.WINDOW_CLOSE, SfxPaths.TOWER_ATTACK]
+#	NOTE: flying and challenge mass monsters have no sound yet
+	for size in [CreepSize.enm.MASS, CreepSize.enm.NORMAL, CreepSize.enm.CHAMPION, CreepSize.enm.BOSS, CreepSize.enm.CHALLENGE_BOSS]:
+		sound_list.append(SfxPaths.CREEP_DEATH_MAP[size])
+	for sfx_path in sound_list:
 		_check("%s is in the game" % sfx_path.get_file(), SFX._get_sfx(sfx_path).get_length() > 0)
 	var sound_file_list: Array = Array(ResourceLoader.list_directory("res://assets/sfx")).filter(func(file: String) -> bool: return file.ends_with(".ogg"))
-	_check("only the menus have sounds: %s" % [sound_file_list], sound_file_list.size() == 3)
+	_check("no other sounds are in the game: %s" % [sound_file_list], sound_file_list.size() == sound_list.size())
 
 	var played: Array[String] = []
 	SFX.played.connect(func(sfx_path: String): played.append(sfx_path.get_file().get_basename()))
@@ -1973,7 +1977,33 @@ func _run_sounds_test():
 	for i in range(1, mini(8, position_list.size() / 3)):
 		_place_tower(1, player, position_list[i * 3])
 	await get_tree().create_timer(6.0).timeout
-	_check("a fight is silent, 6 seconds: %s" % [played], played.is_empty())
+	var count_map: Dictionary = {}
+	for sound in played:
+		count_map[sound] = count_map.get(sound, 0) + 1
+	_check("towers can be heard, 6 seconds: %s" % count_map, count_map.has("tower_attack"))
+	_check("monsters can be heard when they die", count_map.keys().any(func(sound: String) -> bool: return sound.begins_with("death_")))
+	_check("hits are silent", count_map.keys().all(func(sound: String) -> bool: return sound == "tower_attack" || sound.begins_with("death_")))
+
+#	Every kind of monster has its own sound
+	for tower in Utils.get_tower_list():
+		tower.remove_from_game()
+	for creep in Utils.get_creep_list():
+		creep.remove_from_game()
+	await get_tree().create_timer(0.5).timeout
+	played.clear()
+	var creep_path: Path2D = Utils.find_creep_path(player, false)
+	var killer: Tower = _place_tower(1, player, position_list[0])
+	for size in SfxPaths.CREEP_DEATH_MAP:
+		var creep: Creep = _spawn_test_creep(creep_path, player, size, 1.0e6)
+		await get_tree().create_timer(0.2).timeout
+		played.clear()
+		killer.kill_instantly(creep)
+		await get_tree().create_timer(0.3).timeout
+		var death_list: Array = played.filter(func(sound: String) -> bool: return sound != "tower_attack")
+		var death_path: String = SfxPaths.CREEP_DEATH_MAP[size]
+		var expected: Array = [death_path.get_file().get_basename()] if sound_list.has(death_path) else []
+		_check("%s dies with %s (%s)" % [CreepSize.convert_to_string(size), expected, death_list], death_list == expected)
+	played.clear()
 	team.play_portal_damage_sfx()
 	await get_tree().create_timer(0.1).timeout
 	_check("lost lives are silent: %s" % [played], played.is_empty())
@@ -2639,7 +2669,7 @@ var _test_creep_start_index: int = 0
 
 
 func _spawn_test_creep(creep_path: Path2D, player: Player, size: CreepSize.enm, health: float) -> Creep:
-	var creep_scene: PackedScene = Preloads.creep_scenes["OrcMass"]
+	var creep_scene: PackedScene = Preloads.creep_scenes["OrcAir" if size == CreepSize.enm.AIR else "OrcMass"]
 	var creep: Creep = creep_scene.instantiate()
 	creep.set_properties(creep_path, player, size, ArmorType.enm.HEL, CreepCategory.enm.ORC, health, 0.0, 20)
 	creep.set_position_wc3_2d(Utils.get_path_point_wc3(creep_path, _test_creep_start_index))

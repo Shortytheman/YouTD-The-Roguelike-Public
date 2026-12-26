@@ -64,8 +64,9 @@ Test runs use separate save files and never touch real profiles. See
   The monsters, blood, explosions and much of the land around the
   roads are made in
   [Blender](https://www.blender.org).
-- The menu sounds are made from recordings by
-  [Kenney](https://kenney.nl) (CC0), see `assets/sfx/CREDITS.txt`.
+- The sounds are made from recordings by [Kenney](https://kenney.nl)
+  and [rubberduck](https://opengameart.org/content/80-cc0-rpg-sfx).
+  All are CC0, see `assets/sfx/CREDITS.txt`.
 - Fonts: Marcellus and Cinzel (SIL Open Font License), see
   `assets/fonts`.
 - Made with the [Godot Engine](https://godotengine.org) (MIT).
